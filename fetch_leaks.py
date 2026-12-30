@@ -41,7 +41,7 @@ HEADERS = {
 
 def load_existing_data():
     default = {
-        "version": "4.0",
+        "version": "5.0",
         "updated_at": "",
         "last_meta_sync": "",
         "status": "",
@@ -487,7 +487,8 @@ def fetch_evo_recommendations(existing_evos, now_hkt: datetime):
         "- 若路線有 2 步以上，必須寫出防呆警句 order_warning（提醒先後次序免鎖死 0 金技或評分上限）。\n"
         "- 同一條進化鏈用到嘅同一個進化，請保持相同 evo_id（小寫英文加連字號，例如 'evo-frost-layer'）。\n"
         "- 全文用香港廣東話，只輸出純 JSON Array：\n"
-        '[{"id":"evo-slug","name":"中文名 (English Name)","is_free":true,"cost":"免費 或 50,000 幣","requirements":"總評/位置/金技條件","upgrades":"主要提升與金技","due":"2027-01-10T02:00:00+08:00","url":"https://www.fut.gg/evolutions/","routes":[{"id":"r-1","label":"路線名稱","steps":[{"evo_id":"evo-slug","name":"簡稱"}],"order_warning":"⚠️ 先後次序提醒（單步留空）","players":["球員1","球員2","球員3"],"note":"簡短廣東話點評"}]}]'
+        "- 必須為每個進化準確提供 max_ovr（整數上限，如 83、85、86）同 positions（英文位置代碼陣列，如 ['CB']、['LB','RB','CB']、['ST','LW','RW']，不限位置寫 ['ANY']），方便 App 照倉篩選。\n"
+        '[{"id":"evo-slug","name":"中文名 (English Name)","is_free":true,"cost":"免費 或 50,000 幣","max_ovr":83,"positions":["CB"],"requirements":"總評/位置/金技條件","upgrades":"主要提升與金技","due":"2027-01-10T02:00:00+08:00","url":"https://www.fut.gg/evolutions/","routes":[{"id":"r-1","label":"路線名稱","steps":[{"evo_id":"evo-slug","name":"簡稱"}],"order_warning":"⚠️ 先後次序提醒（單步留空）","players":["球員1","球員2","球員3"],"note":"簡短廣東話點評"}]}]'
     )
 
     text_out = call_gemini(prompt, use_search=True, expect_json=False)
@@ -523,12 +524,34 @@ def fetch_evo_recommendations(existing_evos, now_hkt: datetime):
             if not routes:
                 continue
             due_iso = parse_date(row.get("due") or "") if row.get("due") else ""
+            req_text = (row.get("requirements") or "").strip()
+            max_ovr = row.get("max_ovr")
+            try:
+                max_ovr = int(max_ovr) if max_ovr is not None else None
+            except Exception:
+                max_ovr = None
+            if max_ovr is None:
+                m_ovr = re.search(r"(?:≤|<=|max\s*ovr|總評[^0-9]{0,6})(\d{2})", req_text, re.IGNORECASE)
+                max_ovr = int(m_ovr.group(1)) if m_ovr else 86
+            raw_pos = row.get("positions")
+            valid_pos_set = {"GK", "RB", "RWB", "CB", "LB", "LWB", "CDM", "CM", "CAM", "RM", "LM", "RW", "LW", "CF", "ST", "ANY"}
+            positions = []
+            if isinstance(raw_pos, list):
+                positions = [str(p).strip().upper() for p in raw_pos if str(p).strip().upper() in valid_pos_set]
+            if not positions:
+                if "任何" in req_text or "ANY" in req_text.upper():
+                    positions = ["ANY"]
+                else:
+                    found_pos = re.findall(r"\b(GK|RWB|LWB|RB|CB|LB|CDM|CAM|CM|RM|LM|RW|LW|CF|ST)\b", req_text.upper())
+                    positions = list(dict.fromkeys(found_pos)) or ["ANY"]
             valid_evos.append({
                 "id": evo_id,
                 "name": row["name"].strip(),
                 "is_free": bool(row.get("is_free", True)),
                 "cost": (row.get("cost") or ("免費" if row.get("is_free", True) else "付費")).strip(),
-                "requirements": (row.get("requirements") or "").strip(),
+                "max_ovr": max_ovr,
+                "positions": positions,
+                "requirements": req_text,
                 "upgrades": (row.get("upgrades") or "").strip(),
                 "due": due_iso,
                 "url": (row.get("url") or "https://www.fut.gg/evolutions/").strip(),
@@ -649,7 +672,7 @@ def main():
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
 
     output = {
-        "version": "4.0",
+        "version": "5.0",
         "updated_at": now_hkt.isoformat(),
         "last_meta_sync": last_meta_sync,
         "status": "AI 自動翻譯、進化路線與到期偵測運作正常" if ai_ok else "已保留最新情報（請檢查 GEMINI_API_KEY 額度或狀態）",

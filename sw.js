@@ -1,4 +1,4 @@
-const CACHE_NAME = "lee-leaks-v4";
+const CACHE_NAME = "lee-leaks-v5";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.png", "./icon-192.png"];
 
 self.addEventListener("install", (event) => {
@@ -25,7 +25,6 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  // leaks.json & navigations: always Network-first so latest data & updates load cleanly
   if (url.pathname.endsWith("leaks.json") || event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)

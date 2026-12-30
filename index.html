@@ -498,6 +498,157 @@
     }
     .route-note { font-size: 0.81rem; color: var(--text-2); }
 
+    
+    /* Club CSV Bar & Eligible Scanner (Direction 1 + 2) */
+    .evo-top-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .csv-upload-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(0, 202, 152, 0.4);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .club-panel {
+      background: var(--surface-2);
+      border: 1px solid rgba(0, 202, 152, 0.35);
+      border-radius: 11px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .club-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .club-panel-status { font-size: 0.76rem; font-weight: 700; color: var(--text); }
+    .club-panel-status span { color: var(--accent); }
+    .club-panel-actions { display: flex; gap: 5px; }
+    .club-toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+    .switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .switch-btn .sw-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border);
+      display: inline-block;
+    }
+    .switch-btn.on {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .switch-btn.on .sw-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 202, 152, 0.22);
+    }
+    .player-chip.in-club {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+    }
+    .club-scanner {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+    .club-scanner-head {
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .club-scanner-body {
+      padding: 10px 11px;
+      border-top: 1px solid var(--border);
+    }
+    .club-mini-search {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .club-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .club-card-row:last-child { border-bottom: none; }
+    .club-ovr {
+      min-width: 32px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .club-card-main { flex: 1; min-width: 0; }
+    .club-card-name { font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .club-card-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .mini-tag.ut { background: var(--info-soft); color: var(--info); }
+    .mini-tag.loan { background: var(--warn-soft); color: var(--warn); }
+    .club-price { font-size: 0.74rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .show-more-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Reminders Tab */
     .section-head {
       display: flex;
@@ -701,8 +852,13 @@
       <div class="evo-toolbar">
         <div class="evo-toolbar-top">
           <h2 id="evoToolbarTitle">⚡ 熱門進化路線推薦</h2>
-          <button class="del-btn" id="resetUsedEvosBtn">🔄 重設已用</button>
+          <div class="evo-top-btns">
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" />
+            <button class="csv-upload-btn" id="importCsvBtn">📂 匯入球會 CSV</button>
+            <button class="del-btn" id="resetUsedEvosBtn">🔄 重設已用</button>
+          </div>
         </div>
+        <div id="clubPanelWrap"></div>
         <div class="evo-filter-row" id="evoFilterRow"></div>
         <div class="used-hint" id="usedHintText">點選你已用過嘅進化（或直接撳路線入面嘅步驟），App 會自動剔走受阻路線並置頂最佳替代方案：</div>
         <div class="chips" id="usedEvoBar" style="margin-bottom:0;"></div>
@@ -722,7 +878,7 @@
 
       <div id="manualFormCard" class="form-card hidden">
         <div class="form-row">
-          <input id="remTitle" type="text" placeholder="自訂項目，例如：A 費 冰封後防線 III" />
+          <input id="remTitle" type="text" placeholder="自訂項目，例如：88 球員 SBC / 寒霜覆層" />
           <select id="remType">
             <option value="SBC">SBC</option>
             <option value="進化">進化</option>
@@ -739,7 +895,7 @@
     </section>
 
     <div class="app-foot">
-      <span id="footVersion">李 LEAKS v4.0</span>
+      <span id="footVersion">李 LEAKS v5.0</span>
       <button id="forceReloadBtn" class="foot-link">清快取強制更新</button>
     </div>
   </main>
@@ -752,9 +908,9 @@
 
   <script>
     // ===== 繁簡即時轉換引擎（零外部依賴）=====
-    const PHRASE_T2S = [["廣東話", "广东话"], ["睇原文", "看原文"], ["搵唔到", "找不到"], ["撳一下", "点一下"], ["簡體", "简体"], ["繁體", "繁体"], ["唔使", "不用"], ["唔好", "不要"], ["唔怕", "不怕"], ["唔會", "不会"], ["唔同", "不同"], ["唔夠", "不够"], ["唔算", "不算"], ["唔啱", "不合"], ["啱啱", "刚刚"], ["仲剩", "还剩"], ["聽晚", "明晚"], ["只睇", "只看"], ["點解", "为什么"]];
-    const T_CHARS = "撳睇搵揀冇咗喺係嘅啲個這為與於從對將後裡裏會開關門問間時長進選還過達運遠適遲連蹤導實寫審專層屬幣幫廣應彈強歸當錄徑復態總慣慘慮慶憂戰戲戶掃採換揮損搶擊擋擔據擠擬攔擴擺數敵斷無舊暫曆曉東條來極構標樣機檔檢權歡歲歷殘氣決沒測準滅滿濾滾濃濟點熱燈營愛獎獨獸獻現環產畫異發盡盤眾睜碼確礎礙離種稱穩競筆節範築簡篩簽類級約紅納純紙紛緊細組終結絕給絡統絲經綜綠維網緒線練編緩緬締緣縛縮績繳續繼罷羅義習職聯聲聽肅勝腳臉臘臨舉興艦萬葉著蓋夢蒼蓮蔭蕩蕭薩藍藝藥蘇處號虧雖蠻衛衝裝補製複襲見規視親覺覽觀觸訂計訊討訓記設許訴診註評詞詢試詩話該詳誇認語誤說誰課調談請論諦諸諾謀講謝謹證識譯議護譽讀變讓讚貝貞負財貢貧貨販貪貫責貯貴買費貼賀資賈賊賓賜賞賢賣質賬賭賴賺賽購贈贏趕趙趨跡踐踴躍車軌軍軒軟較載輔輕輛輝輩輪輸轉轟辦辭辯農邊邏郵鄉鄰鄭鄧醫釋針釣鈍鈔鈕鈞鈴鐵銀銅銘銜銷鋒錯錢錦錫鍋鍵鍾鎮鎖鏈鏡鐘閃閉閏閒閘鬧聞閥閣閱閹隊階際陸陳陰陽陣險隨隱隻雙雜雞難雲電霧靈靜響頁頂項順須頑顧頓頒預領頗頻題額顏願顛顯風飄飛飯飲飾飽餅養餌餘館馬駁駐駕駛駝駭驗騎騙騷驅驍驕驚驛驟體髮鬥鬱魚魯鮮鳥鳳鳴鴨鴻鵝鶴鷹鹽麗麥麵麼黃黨齊齋齒齡龍龜備儲傳傷傾僅價儀億優傑傘倉們偉側偵偽兒兌兩冊凍凜凱別刪則創劃劇劉劍劑動務勞勢勸勵區華協單卻廠壓厭厲參疊嘆啟吳員啞喚喪喲嗎嗚嘔嘗噴嚇嚴囉國圖團圓圍園聖場塊堅報塗塵墮壘壞壯壺壽夠夥奪奮奧妝婦媽娛嬰孫學寧寬寵寶尋爾屆岡島峽崗嵐嶺帥師帳帶幹並莊庫龐廢廳棄張彌彎彙彥徵徹恆恥悅懸悶惡惱慚憐憑憲憶懇懷戀拋擁擇擾攝攤攢斂晝暈暢書術殺楊槍樂樓樞樹橋欄歐毀畢漢沖況洩洶渾淨淺減渦溫湧湯溝漁漲漸潔潛潤潰澤濤濫濱灘灣災烏煉煙煩煥燒爐爛爭爺牆牘牽犧狀猶獄獅獲獵瑪瓊畝瘋療皚皺盧監瞞瞭矯磚礦禦禪禮禿積窮竊竅籌籃粵糞糧糾紀紡紮紳絆絞絨綁綱綴綸縫縱織繞繪纖纜罰翹聰脅脈脫脹腦腫膚膠膩膽臟艙艱虛蝕豐籤懶檻薦橫蘭萊業賦週瀏遊";
-    const S_CHARS = "点看找选没了在是的些个这为与于从对将后里里会开关门问间时长进选还过达运远适迟连踪导实写审专层属币帮广应弹强归当录径复态总惯惨虑庆忧战戏户扫采换挥损抢击挡担据挤拟拦扩摆数敌断无旧暂历晓东条来极构标样机档检权欢岁历残气决没测准灭满滤滚浓济点热灯营爱奖独兽献现环产画异发尽盘众睁码确础碍离种称稳竞笔节范筑简筛签类级约红纳纯纸纷紧细组终结绝给络统丝经综绿维网绪线练编缓缅缔缘缚缩绩缴续继罢罗义习职联声听肃胜脚脸腊临举兴舰万叶着盖梦苍莲荫荡萧萨蓝艺药苏处号亏虽蛮卫冲装补制复袭见规视亲觉览观触订计讯讨训记设许诉诊注评词询试诗话该详夸认语误说谁课调谈请论谛诸诺谋讲谢谨证识译议护誉读变让赞贝贞负财贡贫货贩贪贯责贮贵买费贴贺资贾贼宾赐赏贤卖质账赌赖赚赛购赠赢赶赵趋迹践踊跃车轨军轩软较载辅轻辆辉辈轮输转轰办辞辩农边逻邮乡邻郑邓医释针钓钝钞钮钧铃铁银铜铭衔销锋错钱锦锡锅键钟镇锁链镜钟闪闭闰闲闸闹闻阀阁阅阉队阶际陆陈阴阳阵险随隐只双杂鸡难云电雾灵静响页顶项顺须顽顾顿颁预领颇频题额颜愿颠显风飘飞饭饮饰饱饼养饵余馆马驳驻驾驶驼骇验骑骗骚驱骁骄惊驿骤体发斗郁鱼鲁鲜鸟凤鸣鸭鸿鹅鹤鹰盐丽麦面么黄党齐斋齿龄龙龟备储传伤倾仅价仪亿优杰伞仓们伟侧侦伪儿兑两册冻凛凯别删则创划剧刘剑剂动务劳势劝励区华协单却厂压厌厉参叠叹启吴员哑唤丧哟吗呜呕尝喷吓严啰国图团圆围园圣场块坚报涂尘堕垒坏壮壶寿够伙夺奋奥妆妇妈娱婴孙学宁宽宠宝寻尔届冈岛峡岗岚岭帅师帐带干并庄库庞废厅弃张弥弯汇彦征彻恒耻悦悬闷恶恼惭怜凭宪忆恳怀恋抛拥择扰摄摊攒敛昼晕畅书术杀杨枪乐楼枢树桥栏欧毁毕汉冲况泄汹浑净浅减涡温涌汤沟渔涨渐洁潜润溃泽涛滥滨滩湾灾乌炼烟烦焕烧炉烂争爷墙牍牵牺状犹狱狮获猎玛琼亩疯疗皑皱卢监瞒了矫砖矿御禅礼秃积穷窃窍筹篮粤粪粮纠纪纺扎绅绊绞绒绑纲缀纶缝纵织绕绘纤缆罚翘聪胁脉脱胀脑肿肤胶腻胆脏舱艰虚蚀丰签懒槛荐横兰莱业赋周浏游";
+    const PHRASE_T2S = [["只睇不可交易", "只看不可交易"], ["倉內現貨", "仓内现货"], ["匯入球會", "导入球会"], ["僅存本機", "仅存本机"], ["顯示全部", "显示全部"], ["廣東話", "广东话"], ["睇原文", "看原文"], ["搵唔到", "找不到"], ["撳一下", "点一下"], ["簡體", "简体"], ["繁體", "繁体"], ["唔使", "不用"], ["唔好", "不要"], ["唔怕", "不怕"], ["唔會", "不会"], ["唔同", "不同"], ["唔夠", "不够"], ["唔算", "不算"], ["唔啱", "不合"], ["啱啱", "刚刚"], ["仲剩", "还剩"], ["聽晚", "明晚"], ["只睇", "只看"], ["點解", "为什么"], ["重匯", "重导"]];
+    const T_CHARS = "撳睇搵揀冇咗喺係嘅啲個這為與於從對將後裡裏會開關門問間時長進選還過達運遠適遲連蹤導實寫審專層屬幣幫廣應彈強歸當錄徑復態總慣慘慮慶憂戰戲戶掃採換揮損搶擊擋擔據擠擬攔擴擺數敵斷無舊暫曆曉東條來極構標樣機檔檢權歡歲歷殘氣決沒測準滅滿濾滾濃濟點熱燈營愛獎獨獸獻現環產畫異發盡盤眾睜碼確礎礙離種稱穩競筆節範築簡篩簽類級約紅納純紙紛緊細組終結絕給絡統絲經綜綠維網緒線練編緩緬締緣縛縮績繳續繼罷羅義習職聯聲聽肅勝腳臉臘臨舉興艦萬葉著蓋夢蒼蓮蔭蕩蕭薩藍藝藥蘇處號虧雖蠻衛衝裝補製複襲見規視親覺覽觀觸訂計訊討訓記設許訴診註評詞詢試詩話該詳誇認語誤說誰課調談請論諦諸諾謀講謝謹證識譯議護譽讀變讓讚貝貞負財貢貧貨販貪貫責貯貴買費貼賀資賈賊賓賜賞賢賣質賬賭賴賺賽購贈贏趕趙趨跡踐踴躍車軌軍軒軟較載輔輕輛輝輩輪輸轉轟辦辭辯農邊邏郵鄉鄰鄭鄧醫釋針釣鈍鈔鈕鈞鈴鐵銀銅銘銜銷鋒錯錢錦錫鍋鍵鍾鎮鎖鏈鏡鐘閃閉閏閒閘鬧聞閥閣閱閹隊階際陸陳陰陽陣險隨隱隻雙雜雞難雲電霧靈靜響頁頂項順須頑顧頓頒預領頗頻題額顏願顛顯風飄飛飯飲飾飽餅養餌餘館馬駁駐駕駛駝駭驗騎騙騷驅驍驕驚驛驟體髮鬥鬱魚魯鮮鳥鳳鳴鴨鴻鵝鶴鷹鹽麗麥麵麼黃黨齊齋齒齡龍龜備儲傳傷傾僅價儀億優傑傘倉們偉側偵偽兒兌兩冊凍凜凱別刪則創劃劇劉劍劑動務勞勢勸勵區華協單卻廠壓厭厲參疊嘆啟吳員啞喚喪喲嗎嗚嘔嘗噴嚇嚴囉國圖團圓圍園聖場塊堅報塗塵墮壘壞壯壺壽夠夥奪奮奧妝婦媽娛嬰孫學寧寬寵寶尋爾屆岡島峽崗嵐嶺帥師帳帶幹並莊庫龐廢廳棄張彌彎彙彥徵徹恆恥悅懸悶惡惱慚憐憑憲憶懇懷戀拋擁擇擾攝攤攢斂晝暈暢書術殺楊槍樂樓樞樹橋欄歐毀畢漢沖況洩洶渾淨淺減渦溫湧湯溝漁漲漸潔潛潤潰澤濤濫濱灘灣災烏煉煙煩煥燒爐爛爭爺牆牘牽犧狀猶獄獅獲獵瑪瓊畝瘋療皚皺盧監瞞瞭矯磚礦禦禪禮禿積窮竊竅籌籃粵糞糧糾紀紡紮紳絆絞絨綁綱綴綸縫縱織繞繪纖纜罰翹聰脅脈脫脹腦腫膚膠膩膽臟艙艱虛蝕豐籤懶檻薦橫蘭萊業賦週瀏遊匯";
+    const S_CHARS = "点看找选没了在是的些个这为与于从对将后里里会开关门问间时长进选还过达运远适迟连踪导实写审专层属币帮广应弹强归当录径复态总惯惨虑庆忧战戏户扫采换挥损抢击挡担据挤拟拦扩摆数敌断无旧暂历晓东条来极构标样机档检权欢岁历残气决没测准灭满滤滚浓济点热灯营爱奖独兽献现环产画异发尽盘众睁码确础碍离种称稳竞笔节范筑简筛签类级约红纳纯纸纷紧细组终结绝给络统丝经综绿维网绪线练编缓缅缔缘缚缩绩缴续继罢罗义习职联声听肃胜脚脸腊临举兴舰万叶着盖梦苍莲荫荡萧萨蓝艺药苏处号亏虽蛮卫冲装补制复袭见规视亲觉览观触订计讯讨训记设许诉诊注评词询试诗话该详夸认语误说谁课调谈请论谛诸诺谋讲谢谨证识译议护誉读变让赞贝贞负财贡贫货贩贪贯责贮贵买费贴贺资贾贼宾赐赏贤卖质账赌赖赚赛购赠赢赶赵趋迹践踊跃车轨军轩软较载辅轻辆辉辈轮输转轰办辞辩农边逻邮乡邻郑邓医释针钓钝钞钮钧铃铁银铜铭衔销锋错钱锦锡锅键钟镇锁链镜钟闪闭闰闲闸闹闻阀阁阅阉队阶际陆陈阴阳阵险随隐只双杂鸡难云电雾灵静响页顶项顺须顽顾顿颁预领颇频题额颜愿颠显风飘飞饭饮饰饱饼养饵余馆马驳驻驾驶驼骇验骑骗骚驱骁骄惊驿骤体发斗郁鱼鲁鲜鸟凤鸣鸭鸿鹅鹤鹰盐丽麦面么黄党齐斋齿龄龙龟备储传伤倾仅价仪亿优杰伞仓们伟侧侦伪儿兑两册冻凛凯别删则创划剧刘剑剂动务劳势劝励区华协单却厂压厌厉参叠叹启吴员哑唤丧哟吗呜呕尝喷吓严啰国图团圆围园圣场块坚报涂尘堕垒坏壮壶寿够伙夺奋奥妆妇妈娱婴孙学宁宽宠宝寻尔届冈岛峡岗岚岭帅师帐带干并庄库庞废厅弃张弥弯汇彦征彻恒耻悦悬闷恶恼惭怜凭宪忆恳怀恋抛拥择扰摄摊攒敛昼晕畅书术杀杨枪乐楼枢树桥栏欧毁毕汉冲况泄汹浑净浅减涡温涌汤沟渔涨渐洁潜润溃泽涛滥滨滩湾灾乌炼烟烦焕烧炉烂争爷墙牍牵牺状犹狱狮获猎玛琼亩疯疗皑皱卢监瞒了矫砖矿御禅礼秃积穷窃窍筹篮粤粪粮纠纪纺扎绅绊绞绒绑纲缀纶缝纵织绕绘纤缆罚翘聪胁脉脱胀脑肿肤胶腻胆脏舱艰虚蚀丰签懒槛荐横兰莱业赋周浏游汇";
     const CHAR_MAP = Object.create(null);
     for (let i = 0; i < T_CHARS.length; i++) CHAR_MAP[T_CHARS[i]] = S_CHARS[i];
 
@@ -765,6 +921,9 @@
       THEME: "lee_leaks_theme_v1",
       LANG: "lee_leaks_lang_v1",
       LAST_VISIT: "lee_leaks_last_visit_v1",
+      CLUB_CSV: "lee_leaks_club_csv_v1",
+      EXCL_LOAN: "lee_leaks_excl_loan_v1",
+      UT_ONLY: "lee_leaks_ut_only_v1",
     };
 
     let lang = localStorage.getItem(STORAGE_KEYS.LANG) || "tc";
@@ -820,12 +979,13 @@
 
       document.getElementById("searchInput").placeholder = tr("🔍 搜尋球員名、SBC、進化、TOTY...");
       document.getElementById("evoToolbarTitle").textContent = tr("⚡ 熱門進化路線推薦");
+      document.getElementById("importCsvBtn").textContent = tr("📂 匯入球會 CSV");
       document.getElementById("resetUsedEvosBtn").textContent = tr("🔄 重設已用");
       document.getElementById("usedHintText").textContent = tr("點選你已用過嘅進化（或直接撳路線入面嘅步驟），App 會自動剔走受阻路線並置頂最佳替代方案：");
       document.getElementById("remHeading").textContent = tr("自動追蹤即將到期項目");
       document.getElementById("remSub").textContent = tr("雲端自動更新 SBC / 進化 / 活動限期，做完可剔選隱藏");
       document.getElementById("toggleFormBtn").textContent = tr("＋ 自訂備忘");
-      document.getElementById("remTitle").placeholder = tr("自訂項目，例如：A 費 冰封後防線 III");
+      document.getElementById("remTitle").placeholder = tr("自訂項目，例如：88 球員 SBC / 寒霜覆層");
       document.getElementById("addRemBtn").textContent = tr("儲存自訂提醒");
       document.getElementById("forceReloadBtn").textContent = tr("清快取強制更新");
       document.getElementById("navLeaks").textContent = tr("🔥 流出");
@@ -1043,12 +1203,281 @@
       renderLeaks();
     }
 
+    // ===== Club CSV Engine (Local-Only Direction 1 + 2) =====
+    let clubCards = [];
+    let clubFileName = "";
+    let excludeLoans = localStorage.getItem(STORAGE_KEYS.EXCL_LOAN) !== "false"; // default ON
+    let untradeableOnly = localStorage.getItem(STORAGE_KEYS.UT_ONLY) === "true"; // default OFF
+    let openClubScannerIds = new Set();
+    let clubScannerQueries = {};
+    let clubScannerShowAll = new Set();
+
+    function loadSavedClub() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CLUB_CSV);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.cards)) {
+          clubCards = parsed.cards;
+          clubFileName = parsed.fileName || "club.csv";
+        }
+      } catch {
+        clubCards = [];
+        clubFileName = "";
+      }
+    }
+
+    function saveClubData(cards, fileName) {
+      clubCards = cards;
+      clubFileName = fileName;
+      try {
+        localStorage.setItem(STORAGE_KEYS.CLUB_CSV, JSON.stringify({ fileName, cards }));
+      } catch (e) {
+        alert(tr("球會檔案過大，已載入今次瀏覽使用（未寫入長期儲存）。"));
+      }
+      renderEvos();
+    }
+
+    function clearClubData() {
+      clubCards = [];
+      clubFileName = "";
+      openClubScannerIds.clear();
+      clubScannerQueries = {};
+      clubScannerShowAll.clear();
+      localStorage.removeItem(STORAGE_KEYS.CLUB_CSV);
+      renderEvos();
+    }
+
+    function parseCSVLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (line[i + 1] === '"') { cur += '"'; i++; }
+            else inQuotes = false;
+          } else cur += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { out.push(cur.trim()); cur = ""; }
+          else cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseBool(v) {
+      const s = String(v || "").trim().toLowerCase();
+      return s === "true" || s === "1" || s === "yes" || s === "y" || s === "是" || s === "對" || s === "對的";
+    }
+
+    function parseClubCSV(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "");
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const headers = parseCSVLine(lines[0]).map(x => x.trim().toLowerCase());
+
+      const findCol = (candidates) => {
+        for (const cand of candidates) {
+          const idx = headers.findIndex(h => h === cand || h.includes(cand));
+          if (idx !== -1) return idx;
+        }
+        return -1;
+      };
+
+      const colName = findCol(["球員", "player", "name", "球員名稱", "姓名"]);
+      const colOvr = findCol(["排名", "總評", "評分", "rating", "ovr", "overall"]);
+      const colRarity = findCol(["稀有度", "rarity", "quality", "card type", "版本"]);
+      const colPos = findCol(["位置", "pos", "position"]);
+      const colAltPos = findCol(["替代位置", "alt pos", "alternative position", "positions"]);
+      const colLeague = findCol(["聯賽", "league"]);
+      const colClub = findCol(["球會", "俱樂部", "club", "team"]);
+      const colPrice = findCol(["價格", "price", "value"]);
+      const colUT = findCol(["不可交易", "untradeable", "untradable"]);
+      const colLoan = findCol(["租借球員", "租借", "loan", "is loan"]);
+
+      if (colName === -1 || colOvr === -1) return [];
+
+      const validPos = new Set(["GK", "RB", "RWB", "CB", "LB", "LWB", "CDM", "CM", "CAM", "RM", "LM", "RW", "LW", "CF", "ST"]);
+      const cards = [];
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCSVLine(lines[i]);
+        const name = (cols[colName] || "").trim();
+        const ovr = parseInt(cols[colOvr], 10);
+        if (!name || isNaN(ovr)) continue;
+
+        const posSet = new Set();
+        const rawPosStr = `${colPos !== -1 ? (cols[colPos] || "") : ""},${colAltPos !== -1 ? (cols[colAltPos] || "") : ""}`;
+        rawPosStr.toUpperCase().split(/[,/|\s;]+/).forEach(p => {
+          if (validPos.has(p)) posSet.add(p);
+        });
+        const priceNum = colPrice !== -1 ? parseFloat(String(cols[colPrice] || "").replace(/[^0-9.]/g, "")) : NaN;
+
+        cards.push({
+          n: name,
+          o: ovr,
+          r: colRarity !== -1 ? (cols[colRarity] || "").trim() : "",
+          p: Array.from(posSet),
+          c: colClub !== -1 ? (cols[colClub] || "").trim() : "",
+          l: colLeague !== -1 ? (cols[colLeague] || "").trim() : "",
+          pr: isNaN(priceNum) ? 0 : Math.round(priceNum),
+          ut: colUT !== -1 ? parseBool(cols[colUT]) : false,
+          ln: colLoan !== -1 ? parseBool(cols[colLoan]) : false,
+        });
+      }
+      return cards;
+    }
+
+    function normalizeName(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ")
+        .trim();
+    }
+
+    function getEvoRules(ev) {
+      let maxOvr = Number(ev.max_ovr);
+      if (!maxOvr || isNaN(maxOvr)) {
+        const m = String(ev.requirements || "").match(/(?:≤|<=|max\s*ovr|總評[^0-9]{0,6})(\d{2})/i);
+        maxOvr = m ? parseInt(m[1], 10) : 99;
+      }
+      let positions = Array.isArray(ev.positions) && ev.positions.length ? ev.positions.map(x => String(x).toUpperCase()) : [];
+      if (!positions.length) {
+        const req = String(ev.requirements || "");
+        if (req.includes("任何") || req.toUpperCase().includes("ANY")) {
+          positions = ["ANY"];
+        } else {
+          const found = req.toUpperCase().match(/\b(GK|RWB|LWB|RB|CB|LB|CDM|CAM|CM|RM|LM|RW|LW|CF|ST)\b/g);
+          positions = found ? Array.from(new Set(found)) : ["ANY"];
+        }
+      }
+      return { maxOvr, positions };
+    }
+
+    function getActiveClubCards() {
+      return clubCards.filter(card => {
+        if (excludeLoans && card.ln) return false;
+        if (untradeableOnly && !card.ut) return false;
+        return true;
+      });
+    }
+
+    function getEligibleClubCardsForEvo(ev, activePool) {
+      const { maxOvr, positions } = getEvoRules(ev);
+      const anyPos = positions.includes("ANY");
+      return activePool
+        .filter(card => {
+          if (card.o > maxOvr) return false;
+          if (!anyPos) {
+            if (!card.p || !card.p.length) return false;
+            if (!card.p.some(pos => positions.includes(pos))) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.o - a.o || b.pr - a.pr || a.n.localeCompare(b.n));
+    }
+
+    function matchRecPlayerInClub(playerLabel, eligibleCards, activePool) {
+      if (!activePool.length) return null;
+      // Extract Latin name segment (ignoring bracketed hints, positions, numbers, and generic words)
+      const cleaned = String(playerLabel || "")
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/\b(TOTW|SBC|EVO|CB|LB|RB|CDM|CM|CAM|ST|LW|RW|LM|RM|GK|CF|LWB|RWB)\b/gi, " ")
+        .replace(/\b\d{2}\b/g, " ");
+      const latinTokens = (normalizeName(cleaned).match(/[a-z]{2,}/g) || []).filter(w => w !== "fut");
+      if (!latinTokens.length) return null;
+      const targetStr = latinTokens.join(" ");
+      const lastToken = latinTokens[latinTokens.length - 1];
+
+      const checkList = (pool) => pool.find(card => {
+        const cn = normalizeName(card.n);
+        if (!cn) return false;
+        if (cn === targetStr || cn.includes(targetStr) || targetStr.includes(cn)) return true;
+        if (lastToken.length >= 4 && cn.split(" ").includes(lastToken)) return true;
+        return false;
+      });
+
+      // Prefer a card eligible for this exact Evo; fallback to active club pool for multi-step chains
+      return checkList(eligibleCards) || checkList(activePool) || null;
+    }
+
+    function toggleExcludeLoans() {
+      excludeLoans = !excludeLoans;
+      localStorage.setItem(STORAGE_KEYS.EXCL_LOAN, String(excludeLoans));
+      renderEvos();
+    }
+
+    function toggleUntradeableOnly() {
+      untradeableOnly = !untradeableOnly;
+      localStorage.setItem(STORAGE_KEYS.UT_ONLY, String(untradeableOnly));
+      renderEvos();
+    }
+
+    function toggleClubScanner(evoId) {
+      if (openClubScannerIds.has(evoId)) openClubScannerIds.delete(evoId);
+      else openClubScannerIds.add(evoId);
+      renderEvos();
+    }
+
+    function setClubScannerQuery(evoId, val) {
+      clubScannerQueries[evoId] = val;
+      renderEvos();
+      const el = document.getElementById(`clubSearch-${evoId}`);
+      if (el) {
+        el.focus();
+        el.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function showAllClubForEvo(evoId) {
+      clubScannerShowAll.add(evoId);
+      renderEvos();
+    }
+
     // ===== Evo Recommender Tab =====
+    function renderClubPanel(activePool) {
+      const wrap = document.getElementById("clubPanelWrap");
+      if (!clubCards.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="club-panel">
+          <div class="club-panel-head">
+            <div class="club-panel-status">
+              🎒 ${h("已載入個人球會：共")} <span>${clubCards.length}</span> ${h("張｜篩選後")} <span>${activePool.length}</span> ${h("張（僅存本機）")}
+            </div>
+            <div class="club-panel-actions">
+              <button type="button" class="del-btn" onclick="document.getElementById('csvFileInput').click()">🔄 ${h("重匯")}</button>
+              <button type="button" class="del-btn" onclick="clearClubData()">🗑️ ${h("清除")}</button>
+            </div>
+          </div>
+          <div class="club-toggles">
+            <button type="button" class="switch-btn ${excludeLoans ? "on" : ""}" id="btnExcludeLoans" onclick="toggleExcludeLoans()">
+              <span class="sw-dot"></span>🚫 ${h("排除租借")}：${h(excludeLoans ? "開" : "關")}
+            </button>
+            <button type="button" class="switch-btn ${untradeableOnly ? "on" : ""}" id="btnUntradeableOnly" onclick="toggleUntradeableOnly()">
+              <span class="sw-dot"></span>🔒 ${h("只睇不可交易")}：${h(untradeableOnly ? "開" : "關")}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderEvos() {
       const evos = feedData.evos || [];
       const used = getUsedEvos();
+      const hasClub = clubCards.length > 0;
+      const activePool = hasClub ? getActiveClubCards() : [];
 
-      // Filter toolbar toggles
+      renderClubPanel(activePool);
+
       document.getElementById("evoFilterRow").innerHTML = `
         <button class="chip ${freeEvosOnly ? "active" : ""}" id="btnFreeOnly">🆓 ${h("只睇免費 Evo")}</button>
         <button class="chip ${hideBlockedRoutes ? "active" : ""}" id="btnHideBlocked">🙈 ${h("隱藏已用受阻路線")}</button>
@@ -1056,7 +1485,6 @@
       document.getElementById("btnFreeOnly").onclick = () => { freeEvosOnly = !freeEvosOnly; renderEvos(); };
       document.getElementById("btnHideBlocked").onclick = () => { hideBlockedRoutes = !hideBlockedRoutes; renderEvos(); };
 
-      // Collect all unique step evo_ids for quick toggle bar
       const stepMap = new Map();
       evos.forEach(ev => {
         stepMap.set(ev.id, ev.name.split(" (")[0]);
@@ -1079,7 +1507,6 @@
         return;
       }
 
-      // Auto-expand first evo on first visit
       if (expandedEvoIds.size === 0 && visibleEvos.length) {
         expandedEvoIds.add(visibleEvos[0].id);
       }
@@ -1090,11 +1517,19 @@
           const blockedSteps = (r.steps || []).filter(s => used.has(s.evo_id));
           return { ...r, idx, blocked: blockedSteps.length > 0, blockedNames: blockedSteps.map(s => s.name) };
         });
-        // Feasible routes first, blocked routes pushed down
         evaluated.sort((a, b) => Number(a.blocked) - Number(b.blocked) || a.idx - b.idx);
         const feasibleCount = evaluated.filter(r => !r.blocked).length;
         const displayRoutes = hideBlockedRoutes ? evaluated.filter(r => !r.blocked) : evaluated;
         const dueTxt = ev.due ? `${h("截止：")}${formatHKTime(ev.due)}` : "";
+
+        const eligibleCards = hasClub ? getEligibleClubCardsForEvo(ev, activePool) : [];
+        const scannerOpen = openClubScannerIds.has(ev.id);
+        const sq = (clubScannerQueries[ev.id] || "").trim().toLowerCase();
+        const filteredClub = sq
+          ? eligibleCards.filter(c => `${c.n} ${c.c} ${c.l} ${c.r} ${c.p.join(" ")}`.toLowerCase().includes(sq))
+          : eligibleCards;
+        const limit = clubScannerShowAll.has(ev.id) ? filteredClub.length : 25;
+        const shownClub = filteredClub.slice(0, limit);
 
         return `
           <div class="evo-card">
@@ -1109,6 +1544,7 @@
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
                 <span class="cost-tag ${ev.is_free ? "cost-free" : "cost-paid"}">${h(ev.cost)}</span>
                 <span style="font-size:0.71rem;color:var(--muted);">${h(`可行路線：${feasibleCount}/${evaluated.length}`)}</span>
+                ${hasClub ? `<span style="font-size:0.71rem;color:var(--accent);font-weight:700;">🎒 ${h(`倉內合資格：${eligibleCards.length}`)}</span>` : ""}
               </div>
             </div>
             ${isOpen ? `
@@ -1130,13 +1566,61 @@
                       </div>
                       ${r.order_warning ? `<div class="order-warn">${h(r.order_warning)}</div>` : ""}
                       <div class="player-row">
-                        ${(r.players || []).map(p => `<span class="player-chip">⭐ ${h(p)}</span>`).join("")}
+                        ${(r.players || []).map(p => {
+                          const hit = hasClub ? matchRecPlayerInClub(p, eligibleCards, activePool) : null;
+                          if (hit) {
+                            return `<span class="player-chip in-club">✅ ${h(p)} · ${h("倉內現貨")} (${hit.o})</span>`;
+                          }
+                          return `<span class="player-chip">⭐ ${h(p)}</span>`;
+                        }).join("")}
                       </div>
                       ${r.note ? `<div class="route-note">${h(r.note)}</div>` : ""}
                     </div>
                   `;
                 }).join("") : `<div class="empty">${h("呢個進化嘅路線都包含你標記為已用嘅步驟，可按右上角「重設已用」或查 FUT.GG。")}</div>`}
-                <div style="text-align:right;margin-top:4px;">
+
+                ${hasClub ? `
+                  <div class="club-scanner">
+                    <div class="club-scanner-head" onclick="toggleClubScanner('${escapeAttr(ev.id)}')">
+                      <span>🎒 ${h(`你倉內合資格胚子（共 ${eligibleCards.length} 張）`)}</span>
+                      <span>${scannerOpen ? "▴" : "▾"}</span>
+                    </div>
+                    ${scannerOpen ? `
+                      <div class="club-scanner-body">
+                        <input
+                          id="clubSearch-${escapeAttr(ev.id)}"
+                          class="club-mini-search"
+                          type="search"
+                          value="${escapeAttr(clubScannerQueries[ev.id] || "")}"
+                          placeholder="${h("篩選球員名、球會、聯賽、稀有度...")}"
+                          oninput="setClubScannerQuery('${escapeAttr(ev.id)}', this.value)"
+                        />
+                        ${shownClub.length ? shownClub.map(c => `
+                          <div class="club-card-row">
+                            <span class="club-ovr">${c.o}</span>
+                            <div class="club-card-main">
+                              <div class="club-card-name">
+                                ${escapeHtml(c.n)}
+                                <span class="mini-tag">${escapeHtml(c.p.join(",") || "-")}</span>
+                                ${c.ut ? `<span class="mini-tag ut">${h("不可交易")}</span>` : ""}
+                                ${c.ln ? `<span class="mini-tag loan">${h("租借")}</span>` : ""}
+                              </div>
+                              <div class="club-card-sub">${h([c.r, c.c, c.l].filter(Boolean).join(" · "))}</div>
+                            </div>
+                            <span class="club-price">${c.pr > 0 ? `${c.pr.toLocaleString()} ${h("幣")}` : ""}</span>
+                          </div>
+                        `).join("") : `<div class="empty" style="padding:14px 6px;">${h("目前篩選條件下，你個倉未搵到合資格球員。")}</div>`}
+                        ${filteredClub.length > limit ? `
+                          <button type="button" class="show-more-btn" onclick="showAllClubForEvo('${escapeAttr(ev.id)}')">
+                            ${h(`顯示全部（共 ${filteredClub.length} 張）`)}
+                          </button>
+                        ` : ""}
+                      </div>
+                    ` : ""}
+                  </div>
+                ` : ""}
+
+                <div style="text-align:right;margin-top:8px;">
                   <a class="ext-link" href="${escapeAttr(ev.url || "https://www.fut.gg/evolutions/")}" target="_blank" rel="noopener">${h("去 FUT.GG 核對冷門卡數值 ↗")}</a>
                 </div>
               </div>
@@ -1417,6 +1901,26 @@
 
     setInterval(renderReminders, 60000);
 
+    document.getElementById("importCsvBtn").addEventListener("click", () => {
+      document.getElementById("csvFileInput").click();
+    });
+    document.getElementById("csvFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseClubCSV(reader.result);
+        if (!parsed.length) {
+          alert(tr("未能讀取呢份 CSV，請確認檔案包含「球員/Name」同「排名/Rating」欄位！"));
+          return;
+        }
+        saveClubData(parsed, file.name);
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    loadSavedClub();
     applyTheme();
     setPresetDate("tonight");
     applyLangUI();

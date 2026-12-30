@@ -1,8 +1,8 @@
 {
-  "version": "4.0",
-  "updated_at": "2026-12-30T12:50:00+08:00",
-  "last_meta_sync": "2026-12-30T12:50:00+08:00",
-  "status": "v4 已預載最新情報、進化路線與到期清單",
+  "version": "5.0",
+  "updated_at": "2026-12-30T13:10:00+08:00",
+  "last_meta_sync": "2026-12-30T13:10:00+08:00",
+  "status": "v5 已預載最新全服情報、進化路線與到期清單",
   "events": [
     {
       "id": "evt-daily",
@@ -57,7 +57,7 @@
       "category": "進化",
       "reliability": "官宣",
       "title": "免費防線神進化：寒霜覆層 Frost Layer ＋ 攔截+ 現已上架",
-      "summary": "免費 83 分以下 CB 進化「寒霜覆層」打 3 場升 84 分（0 金技），可配合免費「攔截+」（86 分以下 0 金技）單獨用或串連進階，Lacroix、van de Ven、Araujo 均係最熱門選擇。",
+      "summary": "免費 83 分以下 CB 進化「寒霜覆層」打 3 場升 84 分（0 金技），可配合免費「攔截+」（86 分以下 0 金技）單獨用或串連進階，Lacroix、van de Ven、Araujo 均係全服大熱選擇。",
       "players": [
         "Frost Layer",
         "Intercept+",
@@ -122,6 +122,10 @@
       "name": "寒霜覆層 (Frost Layer)",
       "is_free": true,
       "cost": "免費",
+      "max_ovr": 83,
+      "positions": [
+        "CB"
+      ],
       "requirements": "總評 ≤ 83 · 位置 CB · 0 金技 · 銀技 ≤ 7",
       "upgrades": "總評升至 84 · 雙速上限 85 · 防守/身體/反應冷靜全面強化（保留 0 金技）",
       "due": "2027-01-10T02:00:00+08:00",
@@ -142,9 +146,9 @@
           ],
           "order_warning": "⚠️ 嚴格次序：必須先做「寒霜覆層」再食「攔截+」！先食金勾變 1 金技會即時喪失寒霜入場資格。",
           "players": [
-            "82 普金 Lacroix (車路士)",
-            "81 普金 van de Ven (熱刺)",
-            "83 普金 Kim Min Jae (拜仁)"
+            "82 普金 Lacroix",
+            "81 普金 van de Ven",
+            "83 普金 Kim Min Jae"
           ],
           "note": "4 場免費造出 84 分 190cm+ 高速金攔截中堅，日後 TOTY 出 84–85 CB 大進化直接變畢業卡。"
         },
@@ -163,11 +167,11 @@
           ],
           "order_warning": "⚠️ 嚴格次序：必須先完成「寒霜覆層」補齊防守同反應，再入「冰封後防線」拎金快步+。",
           "players": [
-            "81 普金 van de Ven (CB/LB)",
-            "83 普金 Hancko (馬體會)",
+            "81 普金 van de Ven",
+            "83 普金 Hancko",
             "83 普金 Iñigo Martínez"
           ],
-          "note": "啱用嚟造 70 高位超高速左腳中堅，追對面直塞身後極有安全感。"
+          "note": "啱用嚟造超高速左腳中堅，防身後直塞同拉邊補位都極穩陣。"
         },
         {
           "id": "r-frost-solo",
@@ -182,7 +186,8 @@
           "players": [
             "82 普金 Lacroix",
             "81 普金 van de Ven",
-            "82 普金 de Ligt (曼聯)"
+            "82 普金 de Ligt",
+            "83 普金 Akanji"
           ],
           "note": "已用走攔截+ 或唔想太早鎖死金技格嘅最佳後備方案，留住 84 分 0 金技等下月免費大進化。"
         }
@@ -193,6 +198,10 @@
       "name": "攔截+ (Intercept+)",
       "is_free": true,
       "cost": "免費",
+      "max_ovr": 86,
+      "positions": [
+        "ANY"
+      ],
       "requirements": "總評 ≤ 86 · 任何位置 · 0 金技",
       "upgrades": "賦予「金攔截+ (Intercept+)」· 唔加總評（唔影響日後總評上限）",
       "due": "2027-01-12T02:00:00+08:00",
@@ -220,7 +229,7 @@
         },
         {
           "id": "r-int-solo-ready",
-          "label": "單食補齊即戰力神獸（最推薦拆用）",
+          "label": "單食補齊即戰力中堅／防中（最推薦拆用）",
           "steps": [
             {
               "evo_id": "evo-intercept-plus",
@@ -229,11 +238,12 @@
           ],
           "order_warning": "",
           "players": [
-            "86 雷霆 Araujo (利物浦)",
-            "85 天生榮耀 Bisseck (國米)",
-            "86 冬季 De Winter (AC米蘭)"
+            "86 雷霆 Araujo",
+            "85 天生榮耀 Bisseck",
+            "86 冬季 De Winter",
+            "86 歐霸 Tomori"
           ],
-          "note": "如果寒霜覆層已經用咗喺其他卡，直接畀 86 Araujo（本身齊 6 防守銀技唯獨缺攔截）即刻變即戰力怪獸。"
+          "note": "如果寒霜覆層已用喺其他卡，直接補畀本身防守銀技齊全但缺攔截嘅 85–86 分中堅或防中，即刻提升截波覆蓋面。"
         }
       ]
     },
@@ -242,14 +252,20 @@
       "name": "冰封後防線 (Frozen Backline)",
       "is_free": true,
       "cost": "免費",
-      "requirements": "後衛（LB/RB/CB）· 依階段總評上限升級",
+      "max_ovr": 85,
+      "positions": [
+        "LB",
+        "RB",
+        "CB"
+      ],
+      "requirements": "總評 ≤ 85 · 後衛（LB/RB/CB）· 依階段上限升級",
       "upgrades": "全面提升雙速、防守與盤帶 · 尾階解鎖「金快步+ (Quick Step+)」",
       "due": "2027-01-08T02:00:00+08:00",
       "url": "https://www.fut.gg/evolutions/",
       "routes": [
         {
           "id": "r-fb-triple",
-          "label": "三連究極左腳中堅線",
+          "label": "三連究極防線胚子線",
           "steps": [
             {
               "evo_id": "evo-frost-layer",
@@ -269,11 +285,11 @@
             "81 普金 van de Ven",
             "83 普金 Hancko"
           ],
-          "note": "資源全砸單一主力左中堅嘅頂配方案。"
+          "note": "資源集中單一主力左中堅嘅頂配連進方案。"
         },
         {
           "id": "r-fb-direct",
-          "label": "直接單進 88 頂級邊中堅（最穩陣）",
+          "label": "直接單進高雙速後衛（最穩陣）",
           "steps": [
             {
               "evo_id": "evo-frozen-backline",
@@ -282,11 +298,11 @@
           ],
           "order_warning": "",
           "players": [
-            "85 冬季進化 Álvaro Carreras (皇馬)",
-            "85 明日之星 Hato (車路士)",
-            "84 TOTW Romero (馬體會)"
+            "85 冬季進化 Álvaro Carreras",
+            "85 明日之星 Hato",
+            "84 TOTW Romero"
           ],
-          "note": "如果寒霜覆層同攔截+ 都已分配畀其他卡，直接進 A 費上 88 拎金快步+ 係 70 高位最穩配置。"
+          "note": "如果寒霜覆層同攔截+ 都已分配畀其他卡，直接單進高雙速邊後衛或中堅拎金快步+，係最穩陣嘅即戰力方案。"
         }
       ]
     },
@@ -295,6 +311,12 @@
       "name": "冬季終結者進階 (Winter Finisher)",
       "is_free": false,
       "cost": "付費 50,000 幣 / 500 FP",
+      "max_ovr": 85,
+      "positions": [
+        "ST",
+        "LW",
+        "RW"
+      ],
       "requirements": "總評 ≤ 85 · ST / LW / RW · 最多 1 金技",
       "upgrades": "射門、冷靜大幅補強 · 升逆足至 4★/5★ · 賦予搓射或低射銀/金技",
       "due": "2027-01-09T02:00:00+08:00",
@@ -311,7 +333,7 @@
           ],
           "order_warning": "",
           "players": [
-            "85 普金/特殊 Adeyemi",
+            "85 特殊 Adeyemi",
             "84 特殊 Barcola",
             "85 特殊 Nico Williams"
           ],
