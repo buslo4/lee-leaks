@@ -28,19 +28,15 @@ VALID_POS_SET = {
 FEEDS = [
     (
         "Google News (FC 27 Leaks)",
-        "https://news.google.com/rss/search?q=%22FC+27%22+(leak+OR+leaked+OR+SBC+OR+evolution+OR+promo)+when:7d&hl=en-GB&gl=GB&ceid=GB:en",
+        "https://news.google.com/rss/search?q=%22FC+27%22+(leak+OR+leaked+OR+SBC+OR+evolution+OR+promo)+when:5d&hl=en-GB&gl=GB&ceid=GB:en",
+    ),
+    (
+        "Google News (FC 27 SBC & Evo)",
+        "https://news.google.com/rss/search?q=%22FC+27%22+(SBC+OR+%22Winter+Wildcards%22+OR+%22Running+Riot%22+OR+TOTY+OR+Evo)+when:3d&hl=en-GB&gl=GB&ceid=GB:en",
     ),
     (
         "Google News (EA FC UT)",
-        "https://news.google.com/rss/search?q=%22EA+Sports+FC%22+(leak+OR+SBC+OR+TOTY+OR+evolution)+when:5d&hl=en-GB&gl=GB&ceid=GB:en",
-    ),
-    (
-        "Reddit r/EASportsFC",
-        "https://www.reddit.com/r/EASportsFC/search.rss?q=leak+OR+SBC+OR+evo+OR+promo&restrict_sr=1&sort=new&t=week",
-    ),
-    (
-        "Reddit r/fut",
-        "https://www.reddit.com/r/fut/search.rss?q=leak+OR+SBC+OR+evo+OR+promo&restrict_sr=1&sort=new&t=week",
+        "https://news.google.com/rss/search?q=%22EA+Sports+FC%22+(leak+OR+SBC+OR+TOTY+OR+evolution)+when:4d&hl=en-GB&gl=GB&ceid=GB:en",
     ),
 ]
 
@@ -48,10 +44,21 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 
+# Primary: gemini-3.5-flash-lite (recommended by AI Studio for current free-tier keys), with safe fallbacks
+GEMINI_ENDPOINTS = [
+    ("AI Studio (gemini-3.5-flash-lite)", "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"),
+    ("AI Studio (gemini-3.5-flash)", "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent"),
+    ("AI Studio (gemini-3-flash)", "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash:generateContent"),
+    ("AI Studio (gemini-2.5-flash-lite)", "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"),
+    ("Vertex Express (gemini-3.5-flash-lite)", "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-3.5-flash-lite:generateContent"),
+]
+
+_PREFERRED_ENDPOINT = None
+
 
 def load_existing_data():
     default = {
-        "version": "6.0",
+        "version": "6.1",
         "updated_at": "",
         "last_meta_sync": "",
         "status": "",
@@ -80,6 +87,18 @@ def clean_html(text: str) -> str:
     text = html.unescape(text or "")
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def has_cjk(text: str) -> bool:
+    return bool(re.search(r"[\u4e00-\u9fff]", str(text or "")))
+
+
+def needs_translation(item: dict) -> bool:
+    """Detect untranslated raw English fallback entries saved during an earlier API outage."""
+    if not isinstance(item, dict):
+        return False
+    title = (item.get("title") or "").strip()
+    return bool(title) and not has_cjk(title)
 
 
 def parse_date(raw_date: str) -> str:
@@ -178,15 +197,16 @@ def extract_json_payload(raw_text: str):
 
 
 def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True):
+    global _PREFERRED_ENDPOINT
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[WARN] GEMINI_API_KEY is empty.")
         return None
 
-    endpoints = [
-        ("AI Studio", "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"),
-        ("Vertex Express", "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent"),
-    ]
+    endpoints = list(GEMINI_ENDPOINTS)
+    if _PREFERRED_ENDPOINT in endpoints:
+        endpoints.remove(_PREFERRED_ENDPOINT)
+        endpoints.insert(0, _PREFERRED_ENDPOINT)
 
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -200,7 +220,8 @@ def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True)
     body = json.dumps(payload).encode("utf-8")
 
     last_err = None
-    for label, url in endpoints:
+    for ep in endpoints:
+        label, url = ep
         req = urllib.request.Request(
             url,
             data=body,
@@ -216,12 +237,15 @@ def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True)
             parts = res_json.get("candidates", [{}])[0].get("content", {}).get("parts", [])
             text_out = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
             if text_out:
+                _PREFERRED_ENDPOINT = ep
                 print(f"[OK] Gemini responded via {label} (search={use_search}).")
                 return text_out
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="ignore")[:300]
             last_err = f"{label} HTTP {e.code}: {err_body}"
             print(f"[WARN] {last_err}")
+            if e.code == 429:
+                time.sleep(3)
         except Exception as e:
             last_err = f"{label} error: {e}"
             print(f"[WARN] {last_err}")
@@ -235,7 +259,7 @@ def fetch_page_hint(url: str, max_chars: int = 1600) -> str:
         req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=10) as resp:
             cleaned = clean_html(resp.read().decode("utf-8", errors="ignore"))
-        if any(k in cleaned for k in ("FC 27", "SBC", "Evolution", "Expiring")):
+        if any(k in cleaned for k in ("FC 27", "SBC", "Evolution", "Expiring", "Leak")):
             return cleaned[:max_chars]
     except Exception:
         pass
@@ -365,9 +389,62 @@ def translate_with_gemini(new_entries):
     return translated, True
 
 
+# ===== Live X / Twitter & Aggregator Leak Hunter (Catches fast single-card SBC leaks!) =====
+def fetch_live_x_leaks(now_hkt: datetime):
+    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+    hint = fetch_page_hint("https://www.futfc.gg/fc-27-leaks/", 1400)
+    hint_block = f"\n參考最新聚合頁摘要（futfc.gg）：\n{hint}\n" if hint else ""
+
+    prompt = (
+        f"現在香港時間係 {now_str} (UTC+8)。\n"
+        "請用 Google Search 搜尋過去 24 小時內 EA Sports FC 27 Ultimate Team 最新第一手流出（重點查 X/Twitter 大料源如 FutSheriff、AsyFutTrader、FutPoliceLeaks、DonkTrading、DetectiveFUT 及 futfc.gg / fut.gg / futbin 最新快訊），特別係今晚或聽日即將推出嘅單卡球員 SBC、新進化、Promo 新卡同最新官方上架內容。\n"
+        "規則：\n"
+        "1. 列出 4 至 8 條最即時、確定係過去 24 至 48 小時內發生嘅情報（唔好捏造未證實嘅舊聞）。\n"
+        "2. 用地道香港廣東話寫精簡標題（title，28字內）同重點懶人包（summary，45–85字，列明球員名、球會、位置、預計評分或金技同預計推出時間）。\n"
+        "3. category 必須從 ['流出', 'SBC', '進化', '活動', '更新'] 揀一個；reliability 從 ['官宣', '高可信流出', '社群傳聞'] 揀一個。\n"
+        "4. published_at 寫大概發佈時間嘅 ISO 8601 香港時間（如無法確定就用接近現在時間）。\n"
+        "只輸出純 JSON Array：\n"
+        '[{"category":"SBC","reliability":"高可信流出","title":"...","summary":"...","players":["PlayerA","Club"],"source":"X 流出 / FutSheriff","url":"https://www.futfc.gg/fc-27-leaks/","published_at":"2026-12-30T20:00:00+08:00"}]'
+        f"{hint_block}"
+    )
+
+    text_out = call_gemini(prompt, use_search=True, expect_json=False)
+    parsed = extract_json_payload(text_out) if text_out else None
+
+    valid_cats = {"流出", "SBC", "進化", "活動", "更新"}
+    valid_rels = {"官宣", "高可信流出", "社群傳聞"}
+    results = []
+    if isinstance(parsed, list):
+        for row in parsed[:10]:
+            if not isinstance(row, dict) or not row.get("title"):
+                continue
+            title = row["title"].strip()
+            cat = row.get("category", "流出")
+            if cat not in valid_cats:
+                cat = "流出"
+            rel = row.get("reliability", "高可信流出")
+            if rel not in valid_rels:
+                rel = "高可信流出"
+            pub_iso = parse_date(row.get("published_at") or now_hkt.isoformat())
+            uid = "x-" + hashlib.sha256(normalize_key(title).encode()).hexdigest()[:10]
+            results.append({
+                "id": uid,
+                "category": cat,
+                "reliability": rel,
+                "title": title,
+                "summary": (row.get("summary") or "").strip(),
+                "players": [str(p).strip() for p in (row.get("players") or [])[:4] if str(p).strip()],
+                "source": (row.get("source") or "即時流出搜尋").strip(),
+                "url": (row.get("url") or "https://www.futfc.gg/fc-27-leaks/").strip(),
+                "published_at": pub_iso,
+            })
+        print(f"[OK] Live X leak search found {len(results)} items.")
+    return results
+
+
 def should_run_meta_sync(last_meta_sync: str, now_hkt: datetime) -> bool:
     if os.environ.get("FORCE_FULL_SYNC", "").lower() == "true":
-        print("[INFO] FORCE_FULL_SYNC=true -> running full v6 metadata sync.")
+        print("[INFO] FORCE_FULL_SYNC=true -> running full v6.1 metadata sync.")
         return True
     if not last_meta_sync:
         return True
@@ -377,7 +454,6 @@ def should_run_meta_sync(last_meta_sync: str, now_hkt: datetime) -> bool:
     except Exception:
         return True
 
-    # Right after EA daily 02:00 HKT drop (02:00 - 02:45), refresh if > 25 mins old
     if now_hkt.hour == 2 and now_hkt.minute <= 45 and diff_min >= 25:
         print(f"[INFO] Daily 02:00 HKT drop window (last sync {diff_min:.0f}m ago) -> running full sync.")
         return True
@@ -454,8 +530,10 @@ def fetch_maintenance_events_and_sbcs(existing_data, now_hkt: datetime):
     maintenance = existing_data.get("maintenance", {"active": False, "title": "", "window": "", "note": "", "url": "https://x.com/EASFCDirect"})
     events = existing_data.get("events", [{"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"}])
     sbcs = []
+    ok = False
 
     if isinstance(parsed, dict):
+        ok = True
         m_obj = parsed.get("maintenance")
         if isinstance(m_obj, dict):
             maintenance = {
@@ -492,7 +570,6 @@ def fetch_maintenance_events_and_sbcs(existing_data, now_hkt: datetime):
         sbcs = clean_expiring_rows(parsed.get("sbcs"), "SBC", "https://www.fut.gg/sbc/category/expiring-soon/", now_hkt)
         print(f"[OK] Search Call 1 found {len(sbcs)} active SBCs.")
 
-    # Prune expired events while preserving daily_0200
     pruned_ev = []
     for ev in events:
         if ev.get("type") == "daily_0200":
@@ -506,7 +583,7 @@ def fetch_maintenance_events_and_sbcs(existing_data, now_hkt: datetime):
     if not any(e.get("type") == "daily_0200" for e in pruned_ev):
         pruned_ev.insert(0, {"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"})
 
-    return maintenance, pruned_ev, sbcs
+    return maintenance, pruned_ev, sbcs, ok
 
 
 # ===== Search Call 2: Active Objectives, Live Cups, Rush & Promo Deadlines =====
@@ -673,7 +750,6 @@ def fetch_all_active_evos_catalog(featured_evos, existing_all_evos, now_hkt: dat
             print(f"[OK] Search Call 4 found {len(catalog)} additional active Evos for full catalog.")
             return catalog
 
-    # Fallback: keep non-expired existing catalog items not in featured
     kept = []
     for ev in existing_all_evos or []:
         if ev.get("id") in feat_ids or normalize_key(ev.get("name", "")) in feat_keys:
@@ -690,7 +766,6 @@ def fetch_all_active_evos_catalog(featured_evos, existing_all_evos, now_hkt: dat
 
 
 def merge_expiring_lists(sbcs, objectives, featured_evos, catalog_evos, existing_expiring, now_hkt: datetime):
-    """Combines SBCs + Objectives + all Evos (featured & catalog), deduplicates cleanly, preserves valid fallbacks."""
     combined = []
     seen_keys = set()
 
@@ -706,13 +781,11 @@ def merge_expiring_lists(sbcs, objectives, featured_evos, catalog_evos, existing
         seen_keys.add(nk)
         combined.append(item)
 
-    # 1. Fresh SBCs & Objectives/Promos first
     for item in sbcs:
         add_item(item)
     for item in objectives:
         add_item(item)
 
-    # 2. Auto-sync ALL Evos (both tiers) into Expiring Reminders
     for ev in (featured_evos or []) + (catalog_evos or []):
         due_iso = ev.get("due")
         if not due_iso:
@@ -728,7 +801,6 @@ def merge_expiring_lists(sbcs, objectives, featured_evos, catalog_evos, existing
             "url": ev.get("url") or "https://www.fut.gg/evolutions/",
         })
 
-    # 3. If both SBC & Obj calls failed completely, fall back to still-valid existing items
     if not sbcs and not objectives:
         for item in existing_expiring or []:
             add_item(item)
@@ -789,20 +861,57 @@ def notify_discord(new_items):
         print(f"[WARN] Discord push failed: {e}")
 
 
+def merge_feed_items(new_items, existing_items):
+    merged = []
+    seen_ids = set()
+    seen_titles = set()
+    for item in (new_items or []) + (existing_items or []):
+        uid = item.get("id")
+        tk = normalize_key(item.get("title", ""))
+        if not uid or not tk:
+            continue
+        if uid in seen_ids or tk in seen_titles:
+            continue
+        seen_ids.add(uid)
+        seen_titles.add(tk)
+        merged.append(item)
+    merged.sort(key=lambda x: x.get("published_at", ""), reverse=True)
+    return merged[:MAX_ITEMS]
+
+
 def main():
     now_hkt = datetime.now(HKT)
     data = load_existing_data()
-    existing_items = data["items"]
-    seen_ids = {item["id"] for item in existing_items}
 
-    # 1. Fetch RSS feeds & incrementally translate only unseen items
+    # Auto-heal: re-queue any untranslated raw English items from earlier API errors
+    kept_existing = []
+    retranslate_entries = []
+    for item in data["items"]:
+        if needs_translation(item) and len(retranslate_entries) < 8:
+            retranslate_entries.append({
+                "id": item["id"],
+                "raw_title": item.get("title", ""),
+                "raw_desc": item.get("summary", ""),
+                "source": item.get("source", "Google News"),
+                "url": item.get("url", ""),
+                "published_at": item.get("published_at", now_hkt.isoformat()),
+            })
+        else:
+            kept_existing.append(item)
+
+    if retranslate_entries:
+        print(f"[INFO] Re-queuing {len(retranslate_entries)} previously untranslated English items for Cantonese translation.")
+
+    seen_ids = {item["id"] for item in kept_existing} | {e["id"] for e in retranslate_entries}
+
+    # 1. Fetch RSS feeds & translate unseen + previously untranslated items
     fetched = []
     for name, url in FEEDS:
         fetched.extend(fetch_rss(name, url))
 
     fetched.sort(key=lambda x: x["published_at"], reverse=True)
-    new_entries = []
-    local_seen = set()
+    new_entries = list(retranslate_entries)
+    local_seen = {e["id"] for e in new_entries}
     for item in fetched:
         if item["id"] not in seen_ids and item["id"] not in local_seen:
             local_seen.add(item["id"])
@@ -810,21 +919,18 @@ def main():
         if len(new_entries) >= BATCH_LIMIT:
             break
 
-    print(f"[INFO] Found {len(new_entries)} new RSS entries.")
+    print(f"[INFO] Processing {len(new_entries)} RSS entries (including {len(retranslate_entries)} healed).")
     ai_ok = True
     processed = []
     if new_entries:
         processed, ai_ok = translate_with_gemini(new_entries)
-        merged_items = processed + existing_items
+        merged_items = merge_feed_items(processed, kept_existing)
         if ai_ok and processed:
             notify_discord(processed)
     else:
-        merged_items = existing_items
+        merged_items = kept_existing
 
-    merged_items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
-    merged_items = merged_items[:MAX_ITEMS]
-
-    # 2. Quota-smart split metadata sync
+    # 2. Quota-smart split metadata + live X leak hunter sync
     maintenance = data["maintenance"]
     events = data["events"]
     expiring = data["expiring"]
@@ -834,7 +940,11 @@ def main():
     last_meta_sync = data.get("last_meta_sync", "")
 
     if should_run_meta_sync(last_meta_sync, now_hkt):
-        maintenance, events, sbcs = fetch_maintenance_events_and_sbcs(data, now_hkt)
+        live_x = fetch_live_x_leaks(now_hkt)
+        if live_x:
+            merged_items = merge_feed_items(live_x, merged_items)
+        time.sleep(2)
+        maintenance, events, sbcs, sbc_ok = fetch_maintenance_events_and_sbcs(data, now_hkt)
         time.sleep(2)
         objectives = fetch_objectives_and_promos(now_hkt)
         time.sleep(2)
@@ -844,15 +954,17 @@ def main():
         expiring = merge_expiring_lists(sbcs, objectives, evos, all_evos, expiring, now_hkt)
         time.sleep(1)
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
-        last_meta_sync = now_hkt.isoformat()
+        if sbc_ok or live_x or objectives:
+            last_meta_sync = now_hkt.isoformat()
+            ai_ok = True
     elif processed and ai_ok:
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
 
     output = {
-        "version": "6.0",
+        "version": "6.1",
         "updated_at": now_hkt.isoformat(),
         "last_meta_sync": last_meta_sync,
-        "status": "v6 全齊版同步正常" if ai_ok else "已保留最新情報（請檢查 GEMINI_API_KEY 狀態）",
+        "status": "v6.1 即時 X 流出、廣東話翻譯與齊料同步正常" if ai_ok else "已保留最新情報（請檢查 GEMINI_API_KEY 狀態）",
         "events": events,
         "maintenance": maintenance,
         "daily_brief": daily_brief,
