@@ -1,8 +1,13 @@
 {
-  "version": "6.1",
-  "updated_at": "2026-12-30T22:39:04.948326+08:00",
+  "version": "6.2",
+  "updated_at": "2026-12-30T23:10:59.476005+08:00",
   "last_meta_sync": "2026-12-30T21:20:07.797888+08:00",
-  "status": "已保留最新情報（請檢查 GEMINI_API_KEY 狀態）",
+  "status": "已保留最新廣東話情報（本輪遇到短暫限流，下輪自動重試）",
+  "rejected_ids": [
+    "53ed7a0831f8",
+    "5196c89932e7",
+    "407c809d51e7"
+  ],
   "events": [
     {
       "id": "evt-daily",
@@ -53,28 +58,6 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQmZiOEhRRUIxNV9kVkNQLTNDa2xiM2VneVJ6T01Mb3BWZGNSeDZHM3NER2szYlFWTFJJY1RlNG5CZW5aNmxxOUVmOHh6YkpRWFZEX2x6NXdJMG41STc2TEp4WlVHMk5yVzI4bWg5T3g5QkVnam44eDFDNHdnSERNbXYxSQ?oc=5",
       "published_at": "2026-12-30T19:33:02+08:00"
-    },
-    {
-      "id": "53ed7a0831f8",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Sophie Whitehouse on scuba diving | BWSL - WSL Football",
-      "summary": "Sophie Whitehouse on scuba diving | BWSL WSL Football",
-      "players": [],
-      "source": "Google News (FC 27 SBC & Evo)",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQV0Z6VHdXbE9XY2NlUkFZbVRBVTRuQjZ0R3RPeXJIaXltQUpOUmo5bGNDa0lHUjNrR0JJMjNieTNLMFB4S1lsUkhTYmZwTEdFOTFvQ2FwRGFzbHlmR25OZnA1VXZscExTQjFiOF9zYXVfNDZkRE50ZHZtWVJzS19PaGN5NWVVamFCNml4NWQxRlhJU2tTUHRGY0syWQ?oc=5",
-      "published_at": "2026-12-30T18:48:56+08:00"
-    },
-    {
-      "id": "5196c89932e7",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Best Sports games to play in 2027 - Dot Esports",
-      "summary": "Best Sports games to play in 2027 Dot Esports",
-      "players": [],
-      "source": "Google News (FC 27 SBC & Evo)",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5jN1pocDlyR1QxX3BWRTZxZlFLZERYZmt2STJJc0l0dW5DMy1yMlFLX2YwWVR0dndFbnlZWDN2NUtFYnNraThHV1N2VWt3cmllZ3Vfcjl5aVNUVlFkWUdMaTIxVXBibXpfU2tNTA?oc=5",
-      "published_at": "2026-12-30T18:41:00+08:00"
     },
     {
       "id": "7a72895bc10d",
@@ -143,17 +126,6 @@
       "published_at": "2026-12-30T03:09:28+08:00"
     },
     {
-      "id": "407c809d51e7",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "WWE 2K27 Might Be Randy Orton’s Last Cover Shot - RealSport101",
-      "summary": "WWE 2K27 Might Be Randy Orton’s Last Cover Shot RealSport101",
-      "players": [],
-      "source": "Google News (EA FC UT)",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWU5DQkM0azVmV3BiMVczcUN5MkpibGxzUnJQdFJncUlUT0tRNjZ0QlY5QmlmTi12bE1zX3VRY1l4Qm5jaW83dks5NXlLVFIxWEduclVGOXpobFp4NDMwN0V0enF5RDZqb3p0cUUyNG9YcUZoRG9LZTFsTDhDRGlUdWFVR21nTS1WLWJqMGE3WGlveDh2TGMtZi1SZzh3b3Vrb3hPVVlLWFJhaGY5WkE?oc=5",
-      "published_at": "2026-12-30T00:45:20+08:00"
-    },
-    {
       "id": "e7545765c075",
       "category": "流出",
       "reliability": "高可信流出",
@@ -194,17 +166,6 @@
       "published_at": "2026-12-29T18:00:00+08:00"
     },
     {
-      "id": "37d5a57272be",
-      "category": "活動",
-      "reliability": "高可信流出",
-      "title": "EA FC 27 Running Riot Team 1 leaked - Raphinha, Yassir Zabiri, Marquinhos & more - Khel Now",
-      "summary": "EA FC 27 Running Riot Team 1 leaked - Raphinha, Yassir Zabiri, Marquinhos & more Khel Now",
-      "players": [],
-      "source": "Google News (EA FC UT)",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9zVnhrMHgwUzhJMUVEd1NLTDV2eG1PbDBzLXhCTkhCR1JGX0ZwdXpSSUlDRjVwY0U3dXpYaDRLUGlBTVpVOTF6YU1TMlQxODJvYTZ3b0FzX09Jc2xFNDNuRDNHd0RQbWpKbTN2YlFOX3ZnUThJanBwUDZ3b0p2Zk0?oc=5",
-      "published_at": "2026-12-29T17:20:00+08:00"
-    },
-    {
       "id": "313f35d04512",
       "category": "SBC",
       "reliability": "高可信流出",
@@ -229,39 +190,6 @@
       "source": "Google News (FC 27 Leaks)",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVHVQR2c5MVVzOW9oMEw4aDAyWUdEQWN1bWJtX2stcWRqYS1zNzFFcmh6TG5fQmQ4UEJWcmllenM2b2dxc2F2bXVsUDhVQWROckczQWhaN3JhU3Vwa1hrLXhJRXUxdUp6VUcyTWJDWGJNMXpaLVVBVVRkQXczSDk4d2xkTzZtenJEakxKR1NETFI0U0tvc0RoU0lYUXRCaUxCNTdrSzFLM3Y1OEtGTmNzTG9yRFVtY1BqQVNOVVE3b0h0TG90NUZv?oc=5",
       "published_at": "2026-12-29T03:02:08+08:00"
-    },
-    {
-      "id": "661d9a938abd",
-      "category": "進化",
-      "reliability": "高可信流出",
-      "title": "Best players for FC 27 Frost Layer Evolution - Yahoo Tech",
-      "summary": "Best players for FC 27 Frost Layer Evolution Yahoo Tech",
-      "players": [],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNWI0aW50TDlXc1V1Q0hUbUtxU1preE5FVDh2cDJVOW54WWhlZXdHY3hneXppRzZxTlJFTm9Wa1U5NHc5MW1fNFZpRWNVYXVraGFnd2pXSW93M0Iyd1I5eGxnbXFzMnhHYVQzZEFVQkc2UDlBOVpJNENkOERnU0NHN1VQMEo?oc=5",
-      "published_at": "2026-12-29T02:50:07+08:00"
-    },
-    {
-      "id": "cef7bbcfe3a2",
-      "category": "活動",
-      "reliability": "高可信流出",
-      "title": "FC 27 Running Riot Team 1 Leaked: Full Squad, Stats & PS+ - RealSport101",
-      "summary": "FC 27 Running Riot Team 1 Leaked: Full Squad, Stats & PS+ RealSport101",
-      "players": [],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRVRGVk14MUdhOW85SnIzdkk3X3BOTXdIVGpDMmpJME84dEEtNlRiNXRpbGYtVzVrbkJDNHJFWGJ4VEcxbU5WMFMxWlYyNGZmN3Y3N1FEVUhiem40ZHBWalFCcmFKWW0teGxKalhuLVl0WE5Xci1uOEY0OXVpR0RkUHVEaHpUY04xUDNpUjlERTJOVy1xaW1wS3JQYzByMUtHQ0I4ZzV0U2ZrYjBHOWdDdGdVb3BNdExa?oc=5",
-      "published_at": "2026-12-29T02:45:37+08:00"
-    },
-    {
-      "id": "5186761dc4b1",
-      "category": "SBC",
-      "reliability": "高可信流出",
-      "title": "88 Jobe Bellingham Winter Wildcards SBC",
-      "summary": "88評分嘅 Winter Wildcards Jobe Bellingham SBC 推出平價解法同實用貼士，快手做啦。",
-      "players": [],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBpRUd6TjB5STJkRlZhRHZUa21rSUJWRXBhSGdONGNoblR2NlZiVlZyTUVSUFdWR3luT0lr?oc=5",
-      "published_at": "2026-12-29T02:12:37+08:00"
     },
     {
       "id": "seed-jobe-sbc-06",
