@@ -1,8 +1,10 @@
 {
   "version": "7.1",
-  "updated_at": "2026-12-30T13:20:00+08:00",
+  "updated_at": "2026-12-30T23:36:19.619818+08:00",
+  "last_x_sync": "",
   "last_meta_sync": "",
-  "status": "v7.1 已就緒（高峰 15 分鐘高頻追蹤＋嚴格純淨廣東話過濾＋開 App 自動刷新）",
+  "status": "v7.1 高峰 15 分鐘高頻追蹤、嚴格純淨廣東話過濾正常",
+  "rejected_ids": [],
   "events": [
     {
       "id": "evt-daily",
@@ -413,6 +415,38 @@
       "url": "https://www.fut.gg/sbc/category/expiring-soon/"
     },
     {
+      "id": "evo-exp-evo-frozen-backline",
+      "title": "冰封後防線 (Frozen Backline) 進化",
+      "type": "進化",
+      "due": "2027-01-08T02:00:00+08:00",
+      "note": "免費｜總評 ≤ 85 · 後衛（LB/RB/CB）· 依階段上限升級",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
+      "id": "evo-exp-evo-winter-finisher",
+      "title": "冬季終結者進階 (Winter Finisher) 進化",
+      "type": "進化",
+      "due": "2027-01-09T02:00:00+08:00",
+      "note": "付費 50,000 幣 / 500 FP｜總評 ≤ 85 · ST / LW / RW · 最多 1 金技",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
+      "id": "evo-exp-evo-frost-layer",
+      "title": "寒霜覆層 (Frost Layer) 進化",
+      "type": "進化",
+      "due": "2027-01-10T02:00:00+08:00",
+      "note": "免費｜總評 ≤ 83 · 位置 CB · 0 金技 · 銀技 ≤ 7",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
+      "id": "evo-exp-evo-intercept-plus",
+      "title": "攔截+ (Intercept+) 進化",
+      "type": "進化",
+      "due": "2027-01-12T02:00:00+08:00",
+      "note": "免費｜總評 ≤ 86 · 任何位置 · 0 金技",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
       "id": "exp-jobe",
       "title": "88 冬季百搭 Jobe Bellingham SBC",
       "type": "SBC",
@@ -443,8 +477,14 @@
       "due": "2027-01-18T02:00:00+08:00",
       "note": "意甲全能中場英雄，分數制 SBC",
       "url": "https://www.fut.gg/sbc/category/expiring-soon/"
+    },
+    {
+      "id": "evo-exp-evo-barclaysmen-upgrade",
+      "title": "英超 Barclaysmen 英雄升級進化 進化",
+      "type": "進化",
+      "due": "2027-01-20T02:00:00+08:00",
+      "note": "免費｜Barclaysmen 英雄卡 · 完成季節任務解鎖",
+      "url": "https://www.fut.gg/evolutions/"
     }
-  ],
-  "last_x_sync": "",
-  "rejected_ids": []
+  ]
 }
