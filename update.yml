@@ -1,0 +1,38 @@
+name: Update FC 27 Leaks
+
+on:
+  schedule:
+    # 高峰時段（香港 18:00 - 03:45 = UTC 10:00 - 19:45）：每 15 分鐘抓取一次
+    - cron: '*/15 10-19 * * *'
+    # 非高峰時段（香港 04:00 - 17:00 = UTC 20:00 - 09:00）：每 1 小時抓取一次
+    - cron: '0 20-23,0-9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and translate leaks
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          FORCE_FULL_SYNC: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: python fetch_leaks.py
+
+      - name: Commit and push updated leaks.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add leaks.json
+          git diff --staged --quiet || (git commit -m "chore: update FC 27 leaks" && git push)
