@@ -1,9 +1,9 @@
 {
-  "version": "7.1",
-  "updated_at": "2026-12-31T03:21:28.771980+08:00",
+  "version": "7.2",
+  "updated_at": "2026-12-31T04:13:51.252674+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
-  "status": "v7.1 高峰 15 分鐘高頻追蹤、嚴格純淨廣東話過濾正常",
+  "status": "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
   "rejected_ids": [
     "5a0872408a17",
     "a79d8fcf8488",
@@ -677,22 +677,6 @@
     }
   ],
   "expiring": [
-    {
-      "id": "exp-griezmann",
-      "title": "88 基沙文（Antoine Griezmann）SBC",
-      "type": "SBC",
-      "due": "2026-12-31T02:00:00+08:00",
-      "note": "聽晚凌晨 2 點截數，西甲法國全能前場，未做要最後決定",
-      "url": "https://www.fut.gg/sbc/category/expiring-soon/"
-    },
-    {
-      "id": "exp-ww-c4",
-      "title": "Winter Wildcards 冬季挑戰 4（可交易包）",
-      "type": "SBC",
-      "due": "2026-12-31T02:00:00+08:00",
-      "note": "低成本可交易卡包，記得凌晨 2 點刷新前清埋",
-      "url": "https://www.fut.gg/sbc/category/expiring-soon/"
-    },
     {
       "id": "exp-ww-promo",
       "title": "Winter Wildcards 冬季百搭 Team 2 下架",
