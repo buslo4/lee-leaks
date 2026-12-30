@@ -75,7 +75,7 @@ def is_peak_hkt(now_hkt: datetime) -> bool:
 
 def load_existing_data():
     default = {
-        "version": "7.1",
+        "version": "7.2",
         "updated_at": "",
         "last_x_sync": "",
         "last_meta_sync": "",
@@ -571,7 +571,7 @@ def clean_expiring_rows(raw_list, default_type: str, default_url: str, now_hkt: 
             continue
         due_iso = parse_date(due_raw)
         try:
-            if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
+            if datetime.fromisoformat(due_iso) <= now_hkt:
                 continue
         except Exception:
             continue
@@ -731,7 +731,7 @@ def fetch_all_evos_combined(existing_evos, existing_all_evos, now_hkt: datetime)
             due_iso = parse_date(row.get("due") or "") if row.get("due") else ""
             if due_iso:
                 try:
-                    if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
+                    if datetime.fromisoformat(due_iso) <= now_hkt:
                         continue
                 except Exception:
                     pass
@@ -768,7 +768,7 @@ def fetch_all_evos_combined(existing_evos, existing_all_evos, now_hkt: datetime)
             due_iso = parse_date(row.get("due") or "") if row.get("due") else ""
             if due_iso:
                 try:
-                    if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
+                    if datetime.fromisoformat(due_iso) <= now_hkt:
                         continue
                 except Exception:
                     pass
@@ -797,6 +797,45 @@ def fetch_all_evos_combined(existing_evos, existing_all_evos, now_hkt: datetime)
     return featured_out, catalog_out, ok
 
 
+def is_not_expired(due_iso: str, now_hkt: datetime) -> bool:
+    if not due_iso:
+        return True
+    try:
+        return datetime.fromisoformat(due_iso) > now_hkt
+    except Exception:
+        return True
+
+
+def prune_expired_items(rows, now_hkt: datetime, require_due: bool = False):
+    kept = []
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        due_iso = (row.get("due") or "").strip()
+        if require_due and not due_iso:
+            continue
+        if due_iso and not is_not_expired(due_iso, now_hkt):
+            continue
+        kept.append(row)
+    return kept
+
+
+def prune_expired_events(events, now_hkt: datetime):
+    kept = []
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        if ev.get("type") == "daily_0200":
+            kept.append(ev)
+        else:
+            tgt = (ev.get("target") or "").strip()
+            if tgt and is_not_expired(tgt, now_hkt):
+                kept.append(ev)
+    if not any(e.get("type") == "daily_0200" for e in kept):
+        kept.insert(0, {"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"})
+    return kept
+
+
 def merge_expiring_lists(fresh_exp, featured_evos, catalog_evos, existing_expiring, now_hkt: datetime):
     combined = []
     seen_keys = set()
@@ -806,7 +845,7 @@ def merge_expiring_lists(fresh_exp, featured_evos, catalog_evos, existing_expiri
         if not nk or nk in seen_keys:
             return
         try:
-            if datetime.fromisoformat(item["due"]) < now_hkt - timedelta(hours=6):
+            if datetime.fromisoformat(item["due"]) <= now_hkt:
                 return
         except Exception:
             return
@@ -1013,12 +1052,18 @@ def main():
     elif (processed or new_x_items) and ai_ok:
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
 
+    # Always prune expired SBCs / Evos / Events on EVERY run (even when heavy Tier-3 sync is skipped)
+    events = prune_expired_events(events, now_hkt)
+    evos = prune_expired_items(evos, now_hkt, require_due=False)
+    all_evos = prune_expired_items(all_evos, now_hkt, require_due=False)
+    expiring = prune_expired_items(expiring, now_hkt, require_due=True)
+
     output = {
-        "version": "7.1",
+        "version": "7.2",
         "updated_at": now_hkt.isoformat(),
         "last_x_sync": last_x_sync,
         "last_meta_sync": last_meta_sync,
-        "status": "v7.1 高峰 15 分鐘高頻追蹤、嚴格純淨廣東話過濾正常" if ai_ok else "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
+        "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常" if ai_ok else "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
         "rejected_ids": rejected_list[-MAX_REJECTED_IDS:],
         "events": events,
         "maintenance": maintenance,

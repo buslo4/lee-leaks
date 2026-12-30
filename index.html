@@ -975,7 +975,7 @@
     </section>
 
     <div class="app-foot">
-      <span id="footVersion">李 LEAKS v7.1</span>
+      <span id="footVersion">李 LEAKS v7.2</span>
       <button id="forceReloadBtn" class="foot-link">清快取強制更新</button>
     </div>
   </main>
@@ -1606,9 +1606,15 @@
       `;
     }
 
+    function isNotExpired(dueIso) {
+      if (!dueIso) return true;
+      const t = new Date(dueIso).getTime();
+      return isNaN(t) || t > Date.now();
+    }
+
     function renderEvos() {
-      const evos = feedData.evos || [];
-      const catalogEvos = feedData.all_evos || [];
+      const evos = (feedData.evos || []).filter(ev => isNotExpired(ev.due));
+      const catalogEvos = (feedData.all_evos || []).filter(ev => isNotExpired(ev.due));
       const used = getUsedEvos();
       const hasClub = clubCards.length > 0;
       const activePool = hasClub ? getActiveClubCards() : [];
@@ -1982,6 +1988,8 @@
 
       const rq = (document.getElementById("expSearchInput")?.value || "").trim().toLowerCase();
       const filtered = merged.filter(r => {
+        // Auto-tracked SBC/Evo/Objective items disappear immediately once expired
+        if (r.isAuto && !r.isWeekly && formatRemaining(r.due).level === "expired") return false;
         const typeOk = currentExpType === "全部" || r.type === currentExpType;
         if (!typeOk) return false;
         if (!rq) return true;
@@ -2230,6 +2238,9 @@
       const s = String(remainSec % 60).padStart(2, "0");
       document.getElementById("countdown").textContent = `${m}:${s}`;
       renderEventStrip();
+      if (new Date().getSeconds() === 0) {
+        renderReminders();
+      }
     }, 1000);
 
     setInterval(renderReminders, 60000);
