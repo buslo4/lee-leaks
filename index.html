@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>李 LEAKS — FC 27 流出追蹤</title>
+  <meta name="theme-color" content="#00ca98" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="李 LEAKS" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #0b1117;
+      --surface: #131c26;
+      --surface-2: #1b2633;
+      --border: #253445;
+      --accent: #00ca98;
+      --accent-soft: rgba(0, 202, 152, 0.14);
+      --text: #eef4f8;
+      --muted: #8fa3b8;
+      --danger: #ff5b6e;
+      --warn: #ffb020;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .refresh-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .countdown {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .urgent-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(255, 91, 110, 0.2), rgba(255, 176, 32, 0.16));
+      border: 1px solid rgba(255, 91, 110, 0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .urgent-banner strong { color: #ff7b8a; }
+
+    .portals {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .portals::-webkit-scrollbar { display: none; }
+    .portal-link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
+    }
+    .portal-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #062118;
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.SBC { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .badge.進化 { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
+    .badge.活動 { background: rgba(255, 176, 32, 0.2); color: #fcd34d; }
+    .badge.更新 { background: rgba(255, 91, 110, 0.2); color: #fda4af; }
+    .time { font-size: 0.74rem; color: var(--muted); }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: #cdd9e5;
+      margin-bottom: 10px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-size: 0.73rem;
+      background: var(--surface-2);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .card-foot a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input, select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #052017;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .rem-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .rem-item.urgent { border-left-color: var(--danger); }
+    .rem-item.done { opacity: 0.45; }
+    .rem-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .rem-left input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    .rem-title { font-weight: 700; font-size: 0.92rem; }
+    .rem-meta { font-size: 0.76rem; color: var(--muted); }
+    .rem-left.done-text .rem-title { text-decoration: line-through; }
+    .del-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(19, 28, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      gap: 12px;
+      z-index: 30;
+    }
+    .nav-btn {
+      flex: 1;
+      max-width: 240px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hidden { display: none !important; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="icon-192.png" alt="李 LEAKS" />
+        <div>
+          <h1>李 LEAKS</h1>
+          <span id="lastUpdated">載入緊情報...</span>
+        </div>
+      </div>
+      <div class="refresh-box">
+        <span class="countdown" id="countdown">05:00</span>
+        <button class="icon-btn" id="refreshBtn">↻ 刷新</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="urgentBanner" class="urgent-banner"></div>
+
+    <section id="tabLeaks">
+      <div class="portals">
+        <a class="portal-link" href="https://www.fut.gg/" target="_blank" rel="noopener">⚡ FUT.GG</a>
+        <a class="portal-link" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/" target="_blank" rel="noopener">🌐 Web App</a>
+        <a class="portal-link" href="https://www.futbin.com/" target="_blank" rel="noopener">📊 FUTBIN</a>
+        <a class="portal-link" href="https://www.reddit.com/r/EASportsFC/new/" target="_blank" rel="noopener">💬 Reddit FC</a>
+        <a class="portal-link" href="https://x.com/search?q=%22FC%2027%22%20leak&f=live" target="_blank" rel="noopener">🐦 X 實時流出</a>
+      </div>
+
+      <input id="searchInput" class="search-input" type="search" placeholder="🔍 搜尋球員名、SBC、進化、TOTY..." />
+
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-cat="全部">全部</button>
+        <button class="chip" data-cat="流出">流出</button>
+        <button class="chip" data-cat="SBC">SBC</button>
+        <button class="chip" data-cat="進化">進化</button>
+        <button class="chip" data-cat="活動">活動</button>
+        <button class="chip" data-cat="更新">更新</button>
+      </div>
+
+      <div id="leakList"></div>
+    </section>
+
+    <section id="tabReminders" class="hidden">
+      <div class="form-card">
+        <div class="form-row">
+          <input id="remTitle" type="text" placeholder="例如：A 費 冰封後防線 III / 88 高迪 SBC" />
+          <select id="remType">
+            <option value="SBC">SBC</option>
+            <option value="進化">進化</option>
+            <option value="任務">任務</option>
+          </select>
+        </div>
+        <input id="remDue" type="datetime-local" />
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="tonight">今晚 02:00</button>
+          <button type="button" class="preset-btn" data-preset="tomorrow">聽晚 02:00</button>
+          <button type="button" class="preset-btn" data-preset="3d">+3 日 02:00</button>
+          <button type="button" class="preset-btn" data-preset="7d">+7 日 02:00</button>
+        </div>
+        <button id="addRemBtn" class="primary-btn">＋ 加入到期提醒</button>
+      </div>
+      <div id="reminderList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tabLeaks">🔥 最新流出</button>
+    <button class="nav-btn" data-tab="tabReminders">⏰ 到期提醒 <span id="remCount"></span></button>
+  </nav>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const AUTO_REFRESH_SEC = 300;
+    const STORAGE_KEY = "lee_leaks_reminders_v1";
+
+    let allItems = [];
+    let currentCat = "全部";
+    let remainSec = AUTO_REFRESH_SEC;
+
+    function formatHKTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.toLocaleString("zh-HK", {
+        month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
+      });
+    }
+
+    function relativeTime(iso) {
+      const diffMin = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+      if (isNaN(diffMin) || diffMin < 1) return "啱啱";
+      if (diffMin < 60) return `${diffMin} 分鐘前`;
+      const h = Math.floor(diffMin / 60);
+      if (h < 24) return `${h} 小時前`;
+      return `${Math.floor(h / 24)} 日前`;
+    }
+
+    async function loadLeaks() {
+      try {
+        const res = await fetch(`leaks.json?t=${Date.now()}`);
+        const data = await res.json();
+        allItems = data.items || [];
+        document.getElementById("lastUpdated").textContent =
+          `最後更新：${formatHKTime(data.updated_at)}`;
+        renderLeaks();
+      } catch (e) {
+        document.getElementById("leakList").innerHTML =
+          `<div class="empty">暫時載入唔到 leaks.json，請稍後再試。</div>`;
+      }
+      remainSec = AUTO_REFRESH_SEC;
+    }
+
+    function renderLeaks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = allItems.filter(item => {
+        const catOk = currentCat === "全部" || item.category === currentCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.summary} ${(item.players || []).join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const list = document.getElementById("leakList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">搵唔到符合條件嘅流出情報。</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge ${item.category}">${item.category}</span>
+            <span class="time">${relativeTime(item.published_at)} · ${formatHKTime(item.published_at)}</span>
+          </div>
+          <h2>${escapeHtml(item.title)}</h2>
+          <p>${escapeHtml(item.summary)}</p>
+          ${(item.players && item.players.length) ? `
+            <div class="tags">
+              ${item.players.map(p => `<span class="tag" onclick="quickSearch('${escapeAttr(p)}')">#${escapeHtml(p)}</span>`).join("")}
+            </div>` : ""}
+          <div class="card-foot">
+            <span>來源：${escapeHtml(item.source || "")}</span>
+            <a href="${escapeAttr(item.url)}" target="_blank" rel="noopener">睇原文 ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function quickSearch(word) {
+      const input = document.getElementById("searchInput");
+      input.value = word;
+      renderLeaks();
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/`/g, "");
+    }
+
+    function getReminders() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveReminders(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderReminders();
+    }
+
+    function formatRemaining(dueIso) {
+      const ms = new Date(dueIso).getTime() - Date.now();
+      if (ms <= 0) return { text: "已到期", urgent: true };
+      const hrs = Math.floor(ms / 3600000);
+      const mins = Math.floor((ms % 3600000) / 60000);
+      if (hrs < 24) return { text: `仲剩 ${hrs} 小時 ${mins} 分鐘`, urgent: true };
+      const days = Math.floor(hrs / 24);
+      return { text: `仲剩 ${days} 日 ${hrs % 24} 小時`, urgent: false };
+    }
+
+    function renderReminders() {
+      const list = getReminders().sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.due) - new Date(b.due));
+      const activeCount = list.filter(r => !r.done).length;
+      document.getElementById("remCount").textContent = activeCount ? `(${activeCount})` : "";
+
+      const urgents = list.filter(r => !r.done && formatRemaining(r.due).urgent);
+      const banner = document.getElementById("urgentBanner");
+      if (urgents.length) {
+        const first = urgents[0];
+        const st = formatRemaining(first.due);
+        banner.style.display = "block";
+        banner.innerHTML = `⚠️ <strong>緊急到期</strong>：${escapeHtml(first.title)}（${st.text}）${urgents.length > 1 ? ` ＋ 另外 ${urgents.length - 1} 項` : ""}`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      const container = document.getElementById("reminderList");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty">未有到期提醒，可以記低你想做嘅 SBC 同進化限期！</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(r => {
+        const st = formatRemaining(r.due);
+        return `
+          <div class="rem-item ${st.urgent && !r.done ? "urgent" : ""} ${r.done ? "done" : ""}">
+            <div class="rem-left ${r.done ? "done-text" : ""}">
+              <input type="checkbox" ${r.done ? "checked" : ""} onchange="toggleRem('${r.id}')" />
+              <div>
+                <div class="rem-title"><span class="badge ${r.type}">${r.type}</span> ${escapeHtml(r.title)}</div>
+                <div class="rem-meta">${formatHKTime(r.due)} · ${r.done ? "已完成" : st.text}</div>
+              </div>
+            </div>
+            <button class="del-btn" onclick="deleteRem('${r.id}')">刪除</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleRem(id) {
+      const list = getReminders().map(r => r.id === id ? { ...r, done: !r.done } : r);
+      saveReminders(list);
+    }
+    function deleteRem(id) {
+      saveReminders(getReminders().filter(r => r.id !== id));
+    }
+
+    function setPresetDate(mode) {
+      const now = new Date();
+      const target = new Date(now);
+      if (mode === "tonight") {
+        if (now.getHours() >= 2) target.setDate(target.getDate() + 1);
+      } else if (mode === "tomorrow") {
+        target.setDate(target.getDate() + (now.getHours() >= 2 ? 2 : 1));
+      } else if (mode === "3d") {
+        target.setDate(target.getDate() + 3);
+      } else if (mode === "7d") {
+        target.setDate(target.getDate() + 7);
+      }
+      target.setHours(2, 0, 0, 0);
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("remDue").value =
+        `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T02:00`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderLeaks);
+    document.getElementById("refreshBtn").addEventListener("click", loadLeaks);
+    document.getElementById("categoryChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      renderLeaks();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => setPresetDate(btn.dataset.preset));
+    });
+
+    document.getElementById("addRemBtn").addEventListener("click", () => {
+      const title = document.getElementById("remTitle").value.trim();
+      const type = document.getElementById("remType").value;
+      const due = document.getElementById("remDue").value;
+      if (!title || !due) return alert("請填好項目名稱同到期時間！");
+      const list = getReminders();
+      list.push({ id: String(Date.now()), title, type, due: new Date(due).toISOString(), done: false });
+      saveReminders(list);
+      document.getElementById("remTitle").value = "";
+    });
+
+    function switchTab(tabId) {
+      document.getElementById("tabLeaks").classList.toggle("hidden", tabId !== "tabLeaks");
+      document.getElementById("tabReminders").classList.toggle("hidden", tabId !== "tabReminders");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    }
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("urgentBanner").addEventListener("click", () => switchTab("tabReminders"));
+
+    setInterval(() => {
+      remainSec--;
+      if (remainSec <= 0) loadLeaks();
+      const m = String(Math.floor(remainSec / 60)).padStart(2, "0");
+      const s = String(remainSec % 60).padStart(2, "0");
+      document.getElementById("countdown").textContent = `${m}:${s}`;
+    }, 1000);
+
+    setInterval(renderReminders, 60000);
+    setPresetDate("tonight");
+    renderReminders();
+    loadLeaks();
+  </script>
+</body>
+</html>

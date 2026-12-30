@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-12-30T04:13:00+08:00",
+  "items": [
+    {
+      "id": "init-001",
+      "category": "流出",
+      "title": "系統已就緒：等待首次自動抓取",
+      "summary": "去 GitHub 專案嘅 Actions 分頁手動行一次「Update FC 27 Leaks」，之後每隔 30 分鐘就會自動抓取 Reddit 同新聞情報源並翻譯成廣東話懶人包。",
+      "players": [
+        "FC 27",
+        "TOTY"
+      ],
+      "source": "系統提示",
+      "url": "https://www.fut.gg/",
+      "published_at": "2026-12-30T04:13:00+08:00"
+    }
+  ]
+}

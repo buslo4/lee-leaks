@@ -1,0 +1,24 @@
+{
+  "name": "李 LEAKS — FC 27 流出追蹤",
+  "short_name": "李 LEAKS",
+  "description": "FC 27 廣東話流出情報懶人包與 SBC / 進化到期提醒",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#00ca98",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
