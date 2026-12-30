@@ -1,13 +1,8 @@
 {
-  "version": "6.2",
-  "updated_at": "2026-12-30T23:10:59.476005+08:00",
-  "last_meta_sync": "2026-12-30T21:20:07.797888+08:00",
-  "status": "已保留最新廣東話情報（本輪遇到短暫限流，下輪自動重試）",
-  "rejected_ids": [
-    "53ed7a0831f8",
-    "5196c89932e7",
-    "407c809d51e7"
-  ],
+  "version": "7.1",
+  "updated_at": "2026-12-30T13:20:00+08:00",
+  "last_meta_sync": "",
+  "status": "v7.1 已就緒（高峰 15 分鐘高頻追蹤＋嚴格純淨廣東話過濾＋開 App 自動刷新）",
   "events": [
     {
       "id": "evt-daily",
@@ -40,115 +35,12 @@
   "daily_brief": {
     "date": "2026-12-30",
     "bullets": [
-      "今日焦點係全新高節奏活動 Running Riot 31人名單流出，由91拉芬拿同90馬昆奴斯領銜，準備接力冬季百搭活動，同時仲有López同Trossard嘅SBC流出。",
-      "最急要清嘅任務方面，88基沙文SBC同冬季挑戰4可交易包將會在明朝兩點正到期，各位玩家記住喺死線前極速清袋，唔好錯過入手心水球員嘅最後機會。",
-      "市場同進化方面，Winter Wind同Avalanche進化推介已經出爐，教大家點樣幫後衛同龍門升級最抵玩，建議大家留定fodder同留意最新嘅升級推介。"
+      "新活動 Running Riot 全 31 人名單流出（91 拉芬拿、90 馬昆奴斯、90 長谷川唯領銜），1 月 2 日凌晨 2:00 接力冬季百搭。",
+      "聽晚凌晨 2:00 將上架 TOTW 16，同時 88 基沙文 SBC 與冬季挑戰 4 截數，未清可交易包記得趕尾班車。",
+      "免費防線神進化「寒霜覆層」＋「攔截+」同時在線，串連切記先寒霜後金勾，免鎖死 0 金技條件。"
     ]
   },
   "items": [
-    {
-      "id": "f21261420ef8",
-      "category": "SBC",
-      "reliability": "官宣",
-      "title": "Running Riot SBC同任期任務全攻略",
-      "summary": "Running Riot 活動嘅所有 SBC 同遊戲內任務已經全面公開，今轉有唔少正野等緊大家去肝。",
-      "players": [
-        "Running Riot"
-      ],
-      "source": "Google News (FC 27 SBC & Evo)",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQmZiOEhRRUIxNV9kVkNQLTNDa2xiM2VneVJ6T01Mb3BWZGNSeDZHM3NER2szYlFWTFJJY1RlNG5CZW5aNmxxOUVmOHh6YkpRWFZEX2x6NXdJMG41STc2TEp4WlVHMk5yVzI4bWg5T3g5QkVnam44eDFDNHdnSERNbXYxSQ?oc=5",
-      "published_at": "2026-12-30T19:33:02+08:00"
-    },
-    {
-      "id": "7a72895bc10d",
-      "category": "SBC",
-      "reliability": "官宣",
-      "title": "Thierno Barry SBC 抵唔抵玩？",
-      "summary": "愛華頓前鋒 Thierno Barry 嘅 SBC 已經登場，究竟呢張卡好唔好用、性價比高唔高呢？",
-      "players": [
-        "Thierno Barry"
-      ],
-      "source": "Google News (EA FC UT)",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0wWkdRTnlkelNqbTE1MmxoQk9hc3A5bE11XzYzNmtvMHFmelk0aEs0ay0wUFBDYlJuNnZpTWN6c2M5bXVOVnlVNWd2bDc2SW5lbG9henNMX1RHbnFHSnNDYnVUeHpHSVNKYUx0NnNLb2Nndw?oc=5",
-      "published_at": "2026-12-30T14:34:18+08:00"
-    },
-    {
-      "id": "7cdbda84d91f",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Running Riot 泄露：López同Trossard有SBC",
-      "summary": "最新料指Running Riot系列有SBC流出，López同Trossard等球員將會登場，大家準備定 fodder 啦！",
-      "players": [
-        "López",
-        "Trossard"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa2Jtb1hwSURGZXduT0E5WWpjcHFHdG51cFBzcWV6VXE2UlRfZmYzeVVUalJCaTd4aUppa3Z4N1JIQXUyc1U5NlhPVE5TRDhhNGlWRmFhbUk0SjQ3UXRTZE1vSjhoWWpuc2ZfbUxoMmUwcDJWRjg2MUZtdmdtajBYbGZITEJiWkJtQzhMeXJVV2xxWEtheW52N0xXNkVaWW5yNWlhU3VOUkgyYjBGSGZPNGNOb0lwVHlm?oc=5",
-      "published_at": "2026-12-30T14:07:07+08:00"
-    },
-    {
-      "id": "a6d5251b209d",
-      "category": "進化",
-      "reliability": "高可信流出",
-      "title": "Winter Wind 進化：最強球員同升級推介",
-      "summary": "Winter Wind 進化推介出左啦！想知邊個球員升級後最變態、點樣砌最抵玩，快啲睇啦。",
-      "players": [
-        "Winter Wind"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaXpIRFl3SGJ6NzNGUUVidGFMS1pkM3pZc1JvbGtDVGlDakhDRTFHejhkWG5ZWWZiUEMzQmtzVERZT2N0Zjg0OFZjT3l6VV9BMWgzSFBFd3E5WU9oVGhBVGVUdHNRSFg1VEJsWFRVRVFvRWs1MTI1N2NyYlIwakJ2WFFMc1h4Nkh1cEY4V0Jod1Vya21YcDByVFdDbExSNTFBZ29IRmJCenZrM1BUQUxpWlVYd295d2xSVXpub0M4Zkg?oc=5",
-      "published_at": "2026-12-30T14:07:07+08:00"
-    },
-    {
-      "id": "c6b6afbae378",
-      "category": "活動",
-      "reliability": "官宣",
-      "title": "TOTY 候選名單：NWSL有20人入圍",
-      "summary": "官方公布年度最佳陣容 TOTY 候選名單，今次有成20位 NWSL 球員同4位 MLS 球員入選。",
-      "players": [
-        "TOTY"
-      ],
-      "source": "Google News (EA FC UT)",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9abU54NG9ZU0ljeHNYME1kWUd2UUFTeE94Q1RZMjJiMGNzWFN4b1RVZUxjV0ZmM04zeVh0TUVDelI3RUx2dnBENko0YTNoMGJVSzY4WGFseWpSUjItVHh5aWdR?oc=5",
-      "published_at": "2026-12-30T06:24:00+08:00"
-    },
-    {
-      "id": "e16a6122b0f1",
-      "category": "SBC",
-      "reliability": "官宣",
-      "title": "UEFA RTTK 同 Star Performer SBC一覽",
-      "summary": "全部 UEFA RTTK 同 Star Performer 升級 SBC 獎勵已經出齊，即刻睇下邊個球員性價比最高去做啦。",
-      "players": [
-        "UEFA RTTK"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5LZEtOZWZGTnlLN193cWgxTVdSaXBkYUZPSGdSQXd4MFgwSWU1RmsyRjlScEh6WURVOGJyQmM3S3hIV2tKRFBHdHhJaGRUMHJ6cDdYN3ZCRGdMdjJTQ2FqRnk4QUZDdFJFZ21GeUFMNmdvTXNGYkNqYmlIR25wRG8?oc=5",
-      "published_at": "2026-12-30T03:09:28+08:00"
-    },
-    {
-      "id": "e7545765c075",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Graham Hill wins first F1 title in South Africa as Clark's oil leak ends his hopes 20 laps from home - 懂球帝",
-      "summary": "Graham Hill wins first F1 title in South Africa as Clark's oil leak ends his hopes 20 laps from home 懂球帝",
-      "players": [],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5hanZ4Z3RCTGNkNHY4X0lNekdXNUpxUmZwR1ZqOTZWUGQxbjNNVFdGQy1lWGV0anZxQ1U0Wmc2MnVQaVVkMW9wVVV4UmNHMjg?oc=5",
-      "published_at": "2026-12-29T20:21:00+08:00"
-    },
-    {
-      "id": "b4a5b8da567c",
-      "category": "進化",
-      "reliability": "官宣",
-      "title": "Winter Wildcards 最後一星期：3個後衛進化",
-      "summary": "Winter Wildcards 活動進入最後倒數，3個後衛防守進化現已推出，活動去到1月1日完結。",
-      "players": [
-        "Winter Wildcards"
-      ],
-      "source": "Google News (FC 27 SBC & Evo)",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaGtIU056ZV9vTEJ4UmJoMkNjZm95R3RJZVBXM2ZtdHVhNVRMbjcyS21Vc1NzaWs4ZWtBcEdzd2lmeUZydS1vR25qZlF5MzVUZmdEVk9DV3ZQSWJ3R0JuN3ExeVFfWkFIUlVNYy1XSGE2Wm9kbkozSkxqZC1hVkY4c3U0cDQ1U1JsUnBkUTZTcTdyMlh5ZmV3cC1lREtHZVdXVlptWWZjekN5YS1qWlJ2WjhmMzJZQ3ctVkN2Q2d4cmxEUEJhQ3V5djVYVm1XV2lSaDdWQmNRaUdER0k?oc=5",
-      "published_at": "2026-12-29T20:11:38+08:00"
-    },
     {
       "id": "seed-running-riot-01",
       "category": "流出",
@@ -164,32 +56,6 @@
       "source": "FUT Evolution / LDShop",
       "url": "https://www.futevolution.com/news/fc-27-running-riot-full-team-leaked",
       "published_at": "2026-12-29T18:00:00+08:00"
-    },
-    {
-      "id": "313f35d04512",
-      "category": "SBC",
-      "reliability": "高可信流出",
-      "title": "Jobe Bellingham Winter Wildcards SBC 攻略",
-      "summary": "88評分嘅 Winter Wildcards Jobe Bellingham SBC 已經有最平解法，想入手呢张紅卡嘅玩家唔好錯過。",
-      "players": [
-        "Jobe Bellingham"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNamxSODdiVVhsSF83UkxjdFZVWG53eEhTS2E1eGl5aW85NEsyVkpVcnlmR0VpT29QanBmVzdILXNuQnR2OV9OTk8tT19OTjhLNnVSUjZGWlMzLS1ZX05IOTNMVVZtMXlXZ1Yxa1RWSFN1NVBPLWMzTmRBbm5lWmkta1pwbHJjTjhOTVZpck5pR3BrdFk5QnpKTkZYYU94YklL?oc=5",
-      "published_at": "2026-12-29T03:18:00+08:00"
-    },
-    {
-      "id": "f0c92bcd35e2",
-      "category": "進化",
-      "reliability": "高可信流出",
-      "title": "Avalanche 進化：執靚龍門同Chain法指南",
-      "summary": "Avalanche 進化點樣幫龍門大升級？呢篇有齊最強門將推介同 Chain 進化路線指南，幫你慳錢。",
-      "players": [
-        "Avalanche"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVHVQR2c5MVVzOW9oMEw4aDAyWUdEQWN1bWJtX2stcWRqYS1zNzFFcmh6TG5fQmQ4UEJWcmllenM2b2dxc2F2bXVsUDhVQWROckczQWhaN3JhU3Vwa1hrLXhJRXUxdUp6VUcyTWJDWGJNMXpaLVVBVVRkQXczSDk4d2xkTzZtenJEakxKR1NETFI0U0tvc0RoU0lYUXRCaUxCNTdrSzFLM3Y1OEtGTmNzTG9yRFVtY1BqQVNOVVE3b0h0TG90NUZv?oc=5",
-      "published_at": "2026-12-29T03:02:08+08:00"
     },
     {
       "id": "seed-jobe-sbc-06",
@@ -547,38 +413,6 @@
       "url": "https://www.fut.gg/sbc/category/expiring-soon/"
     },
     {
-      "id": "evo-exp-evo-frozen-backline",
-      "title": "冰封後防線 (Frozen Backline) 進化",
-      "type": "進化",
-      "due": "2027-01-08T02:00:00+08:00",
-      "note": "免費｜總評 ≤ 85 · 後衛（LB/RB/CB）· 依階段上限升級",
-      "url": "https://www.fut.gg/evolutions/"
-    },
-    {
-      "id": "evo-exp-evo-winter-finisher",
-      "title": "冬季終結者進階 (Winter Finisher) 進化",
-      "type": "進化",
-      "due": "2027-01-09T02:00:00+08:00",
-      "note": "付費 50,000 幣 / 500 FP｜總評 ≤ 85 · ST / LW / RW · 最多 1 金技",
-      "url": "https://www.fut.gg/evolutions/"
-    },
-    {
-      "id": "evo-exp-evo-frost-layer",
-      "title": "寒霜覆層 (Frost Layer) 進化",
-      "type": "進化",
-      "due": "2027-01-10T02:00:00+08:00",
-      "note": "免費｜總評 ≤ 83 · 位置 CB · 0 金技 · 銀技 ≤ 7",
-      "url": "https://www.fut.gg/evolutions/"
-    },
-    {
-      "id": "evo-exp-evo-intercept-plus",
-      "title": "攔截+ (Intercept+) 進化",
-      "type": "進化",
-      "due": "2027-01-12T02:00:00+08:00",
-      "note": "免費｜總評 ≤ 86 · 任何位置 · 0 金技",
-      "url": "https://www.fut.gg/evolutions/"
-    },
-    {
       "id": "exp-jobe",
       "title": "88 冬季百搭 Jobe Bellingham SBC",
       "type": "SBC",
@@ -609,14 +443,8 @@
       "due": "2027-01-18T02:00:00+08:00",
       "note": "意甲全能中場英雄，分數制 SBC",
       "url": "https://www.fut.gg/sbc/category/expiring-soon/"
-    },
-    {
-      "id": "evo-exp-evo-barclaysmen-upgrade",
-      "title": "英超 Barclaysmen 英雄升級進化 進化",
-      "type": "進化",
-      "due": "2027-01-20T02:00:00+08:00",
-      "note": "免費｜Barclaysmen 英雄卡 · 完成季節任務解鎖",
-      "url": "https://www.fut.gg/evolutions/"
     }
-  ]
+  ],
+  "last_x_sync": "",
+  "rejected_ids": []
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "lee-leaks-v6";
+const CACHE_NAME = "lee-leaks-v7.1";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.png", "./icon-192.png"];
 
 self.addEventListener("install", (event) => {
@@ -25,7 +25,21 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  if (url.pathname.endsWith("leaks.json") || event.request.mode === "navigate") {
+  // leaks.json: bypass HTTP cache when online so resuming the app always pulls fresh JSON
+  if (url.pathname.endsWith("leaks.json")) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put("./leaks.json", copy));
+          return res;
+        })
+        .catch(() => caches.match("./leaks.json"))
+    );
+    return;
+  }
+
+  if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
         .then((res) => {

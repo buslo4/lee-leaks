@@ -17,9 +17,14 @@ MAX_EXPIRING = 45
 MAX_REJECTED_IDS = 300
 BATCH_LIMIT = 15
 
-# Quota-safe sync intervals to stay comfortably within free-tier RPM/RPD limits
+# ===== 3-Tier Smart Sync Throttles =====
+# Tier 1: RSS News + Cantonese Translation -> runs EVERY workflow run (every 15 mins in peak; 0 API calls if no new FC27 articles)
+# Tier 2: Fast Live X Leaks Search (FutSheriff / AsyFutTrader / futfc.gg) -> decoupled so leaks stay super fresh!
+X_SYNC_PEAK_MIN = 25       # Every ~25-30 mins during peak (HKT 18:00 - 03:45)
+X_SYNC_OFFPEAK_MIN = 90    # Every ~90 mins off-peak
+# Tier 3: Heavy SBCs + Objectives + Full Two-Tier Evo Catalog -> SBCs/Evos mostly drop at 02:00 HKT
+META_SYNC_PEAK_MIN = 120   # Every 2 hours in peak (instant during 02:00-02:45 drop window or manual dispatch)
 META_SYNC_OFFPEAK_MIN = 240  # Every 4 hours off-peak
-META_SYNC_PEAK_MIN = 120     # Every 2 hours during peak (22:00-04:00 HKT); instant on 02:00-02:45 or manual dispatch
 
 VALID_POS_SET = {
     "GK", "RB", "RWB", "CB", "LB", "LWB",
@@ -29,7 +34,7 @@ VALID_POS_SET = {
 FEEDS = [
     (
         "Google News (FC 27 Leaks)",
-        "https://news.google.com/rss/search?q=%22FC+27%22+(leak+OR+leaked+OR+SBC+OR+evolution+OR+promo)+when:5d&hl=en-GB&gl=GB&ceid=GB:en",
+        "https://news.google.com/rss/search?q=%22EA+FC+27%22+OR+%22FC+27+SBC%22+OR+%22FC+27+leak%22+OR+%22FC+27+evolution%22+when:4d&hl=en-GB&gl=GB&ceid=GB:en",
     ),
     (
         "Google News (FC 27 SBC & Evo)",
@@ -45,7 +50,6 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 }
 
-# Strict pre-filter so unrelated news (e.g. scuba diving / generic sports lists) NEVER enter the pipeline
 FC_RELEVANCE_RE = re.compile(
     r"(\bfc\s*27\b|\bea\s*sports?\s*fc\b|\beafc\b|\bfut\s*27\b|\bultimate\s*team\b|"
     r"\bsbc\b|\btoty\b|\btotw\b|\bteam\s*of\s*the\s*year\b|\bwinter\s*wildcards?\b|"
@@ -64,10 +68,16 @@ GEMINI_ENDPOINTS = [
 _PREFERRED_ENDPOINT = None
 
 
+def is_peak_hkt(now_hkt: datetime) -> bool:
+    # Peak hours: HKT 18:00 - 03:59 (UK daytime leaks through 02:00 HKT drop and post-drop)
+    return now_hkt.hour >= 18 or now_hkt.hour <= 3
+
+
 def load_existing_data():
     default = {
-        "version": "6.2",
+        "version": "7.1",
         "updated_at": "",
+        "last_x_sync": "",
         "last_meta_sync": "",
         "status": "",
         "rejected_ids": [],
@@ -98,8 +108,57 @@ def clean_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def count_cjk(text: str) -> int:
+    return len(re.findall(r"[\u4e00-\u9fff]", str(text or "")))
+
+
+def count_latin(text: str) -> int:
+    return len(re.findall(r"[A-Za-z]", str(text or "")))
+
+
+def strip_news_source_suffix(text: str) -> str:
+    """Strip trailing ' - SourceName' (e.g. ' - 懂球帝', ' - RealSport101') before checking Chinese ratio."""
+    s = str(text or "").strip()
+    s = re.sub(r"\s[-–—|]\s[^-–—|]{1,30}$", "", s).strip()
+    return s
+
+
 def has_cjk(text: str) -> bool:
-    return bool(re.search(r"[\u4e00-\u9fff]", str(text or "")))
+    return count_cjk(text) > 0
+
+
+def is_properly_translated_cn(title: str, summary: str = "") -> bool:
+    """
+    Strictly verifies an article is genuinely written in Chinese/Cantonese rather than
+    an untranslated English RSS headline with a Chinese publisher suffix (e.g. '... - 懂球帝').
+    """
+    t_core = strip_news_source_suffix(title)
+    s_core = strip_news_source_suffix(summary)
+    t_cjk = count_cjk(t_core)
+    t_lat = count_latin(t_core)
+    s_cjk = count_cjk(s_core)
+    s_lat = count_latin(s_core)
+
+    # Raw Google News RSS fallback detection: summary is nearly identical to title and has tiny CJK
+    t_norm = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", t_core.lower())
+    s_norm = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", s_core.lower())
+    if t_norm and s_norm and (t_norm == s_norm or (len(t_norm) > 20 and s_norm.startswith(t_norm[:25]))) and s_cjk < 8:
+        return False
+
+    # Title must have at least 2 CJK chars after stripping publisher suffix, and not be an English sentence
+    if t_cjk < 2:
+        return False
+    if t_lat > 25 and t_cjk < 6:
+        return False
+
+    # If summary exists, must have genuine Chinese body (>= 8 CJK chars, not overwhelmingly English)
+    if s_core:
+        if s_cjk < 8:
+            return False
+        if s_lat > 40 and (s_cjk / max(1, s_cjk + s_lat)) < 0.15:
+            return False
+
+    return True
 
 
 def is_fc_relevant(title: str, desc: str = "") -> bool:
@@ -107,12 +166,13 @@ def is_fc_relevant(title: str, desc: str = "") -> bool:
 
 
 def needs_translation(item: dict) -> bool:
-    """Detect untranslated raw English fallback entries saved during an earlier outage."""
     if not isinstance(item, dict):
         return False
     title = (item.get("title") or "").strip()
     summary = (item.get("summary") or "").strip()
-    return bool(title) and (not has_cjk(title) or (bool(summary) and not has_cjk(summary)))
+    if not title:
+        return False
+    return not is_properly_translated_cn(title, summary)
 
 
 def parse_date(raw_date: str) -> str:
@@ -172,28 +232,40 @@ def parse_evo_constraints(row: dict, req_text: str):
     return max_ovr, positions
 
 
+def _try_parse_json(candidate: str):
+    if not candidate:
+        return None
+    try:
+        return json.loads(candidate)
+    except Exception:
+        # Clean common LLM JSON glitches (trailing commas before } or ])
+        cleaned = re.sub(r",\s*([}\]])", r"\1", candidate)
+        try:
+            return json.loads(cleaned)
+        except Exception:
+            return None
+
+
 def extract_json_payload(raw_text: str):
     text = (raw_text or "").strip()
     if not text:
         return None
     m = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     if m:
-        try:
-            return json.loads(m.group(1).strip())
-        except Exception:
-            pass
-    try:
-        return json.loads(text)
-    except Exception:
-        pass
+        res = _try_parse_json(m.group(1).strip())
+        if res is not None:
+            return res
+    res = _try_parse_json(text)
+    if res is not None:
+        return res
     for open_c, close_c in [("{", "}"), ("[", "]")]:
         start = text.find(open_c)
         end = text.rfind(close_c)
         if start != -1 and end != -1 and end > start:
-            try:
-                return json.loads(text[start : end + 1])
-            except Exception:
-                pass
+            res = _try_parse_json(text[start : end + 1])
+            if res is not None:
+                return res
+    print(f"[WARN] Could not parse JSON payload. Raw preview: {text[:240]!r}")
     return None
 
 
@@ -211,7 +283,7 @@ def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True)
 
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192},
     }
     if use_search:
         payload["tools"] = [{"google_search": {}}]
@@ -296,7 +368,6 @@ def fetch_rss(source_name: str, url: str):
         pub = parse_date(el.findtext("pubDate") or "")
         if not title or not link:
             continue
-        # Hard pre-filter: block irrelevant non-FC27 articles before ever calling Gemini
         if not is_fc_relevant(title, desc):
             continue
         uid = hashlib.sha256(link.encode()).hexdigest()[:12]
@@ -312,11 +383,6 @@ def fetch_rss(source_name: str, url: str):
 
 
 def translate_with_gemini(new_entries):
-    """
-    Translates & filters RSS entries into Hong Kong Cantonese.
-    Returns (translated_items, rejected_ids, ai_ok).
-    NEVER dumps raw untranslated English into the feed when API fails.
-    """
     payload_input = [
         {"id": e["id"], "source": e["source"], "title": e["raw_title"], "desc": e["raw_desc"]}
         for e in new_entries
@@ -362,8 +428,7 @@ def translate_with_gemini(new_entries):
         orig = by_id[rid]
         title = (row.get("title") or "").strip()
         summary = (row.get("summary") or "").strip()
-        # Reject if Gemini somehow failed to translate into Chinese
-        if not has_cjk(title) or not has_cjk(summary):
+        if not is_properly_translated_cn(title, summary):
             continue
 
         cat = row.get("category", "流出")
@@ -385,7 +450,6 @@ def translate_with_gemini(new_entries):
             "published_at": orig["published_at"],
         })
 
-    # Any ID omitted by Gemini when returning a valid list is also treated as rejected
     for eid in by_id:
         if eid not in returned_ids:
             rejected_ids.append(eid)
@@ -394,30 +458,103 @@ def translate_with_gemini(new_entries):
     return translated, rejected_ids, True
 
 
+def should_run_x_sync(last_x_sync: str, now_hkt: datetime) -> bool:
+    if os.environ.get("FORCE_FULL_SYNC", "").lower() == "true":
+        return True
+    if not last_x_sync:
+        return True
+    try:
+        diff_min = (now_hkt - datetime.fromisoformat(last_x_sync)).total_seconds() / 60.0
+    except Exception:
+        return True
+    threshold = X_SYNC_PEAK_MIN if is_peak_hkt(now_hkt) else X_SYNC_OFFPEAK_MIN
+    if diff_min >= threshold:
+        print(f"[INFO] Tier-2 Live X Sync due ({diff_min:.0f}m >= {threshold}m).")
+        return True
+    print(f"[INFO] Tier-2 Live X Sync skipped ({diff_min:.0f}m < {threshold}m).")
+    return False
+
+
 def should_run_meta_sync(last_meta_sync: str, now_hkt: datetime) -> bool:
     if os.environ.get("FORCE_FULL_SYNC", "").lower() == "true":
-        print("[INFO] FORCE_FULL_SYNC=true -> running full v6.2 metadata sync.")
+        print("[INFO] FORCE_FULL_SYNC=true -> running full v7 metadata sync.")
         return True
     if not last_meta_sync:
         return True
     try:
-        last_dt = datetime.fromisoformat(last_meta_sync)
-        diff_min = (now_hkt - last_dt).total_seconds() / 60.0
+        diff_min = (now_hkt - datetime.fromisoformat(last_meta_sync)).total_seconds() / 60.0
     except Exception:
         return True
 
-    if now_hkt.hour == 2 and now_hkt.minute <= 45 and diff_min >= 30:
-        print(f"[INFO] Daily 02:00 HKT drop window (last sync {diff_min:.0f}m ago) -> running full sync.")
+    if now_hkt.hour == 2 and now_hkt.minute <= 45 and diff_min >= 25:
+        print(f"[INFO] Daily 02:00 HKT drop window ({diff_min:.0f}m ago) -> running full meta sync.")
         return True
 
-    is_peak = now_hkt.hour >= 22 or now_hkt.hour <= 4
-    threshold = META_SYNC_PEAK_MIN if is_peak else META_SYNC_OFFPEAK_MIN
+    threshold = META_SYNC_PEAK_MIN if is_peak_hkt(now_hkt) else META_SYNC_OFFPEAK_MIN
     if diff_min >= threshold:
-        print(f"[INFO] Last meta sync was {diff_min:.0f}m ago (threshold {threshold}m) -> running full sync.")
+        print(f"[INFO] Tier-3 Heavy Meta Sync due ({diff_min:.0f}m >= {threshold}m).")
         return True
 
-    print(f"[INFO] Quota-saver: skipping heavy search sync (last sync {diff_min:.0f}m ago, threshold {threshold}m).")
+    print(f"[INFO] Tier-3 Heavy Meta Sync skipped ({diff_min:.0f}m < {threshold}m).")
     return False
+
+
+# ===== Tier 2: Fast Live X / Twitter Leaks Hunter (Runs every ~25-30m during peak!) =====
+def fetch_fast_x_leaks(now_hkt: datetime):
+    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+    hint = fetch_page_hint("https://www.futfc.gg/fc-27-leaks/", 1400)
+    hint_block = f"\n參考即時聚合頁（futfc.gg）：\n{hint}\n" if hint else ""
+
+    prompt = (
+        f"現在香港時間係 {now_str} (UTC+8)。\n"
+        "請用 Google Search 迅速搜尋【過去 24 小時內】EA Sports FC 27 Ultimate Team 最新第一手流出與剛上架內容（重點查 X/Twitter 大料源 FutSheriff、AsyFutTrader、FutPoliceLeaks、DonkTrading、DetectiveFUT、EAFC Direct 及 futfc.gg / fut.gg / futbin 最新快訊），特別留意今晚或聽日即將推出嘅單卡球員 SBC、新進化同最新 Promo 流出。\n"
+        "規則：\n"
+        "1. 列出 4 至 8 條最即時、確定屬於過去 24 至 36 小時嘅 FC 27 情報（切勿編造或重提舊聞）。\n"
+        "2. 全文必須用香港廣東話寫精簡標題（title，28字內）同重點懶人包（summary，45–85字，列明球員、球會、位置、預計評分／金技與預計時間）。\n"
+        "3. category 從 ['流出','SBC','進化','活動','更新'] 揀；reliability 從 ['官宣','高可信流出','社群傳聞'] 揀。\n"
+        "4. published_at 用 ISO 8601 香港時間（如無法確定確切分鐘，用貼近實際流出時間）。\n"
+        "只輸出純 JSON Array：\n"
+        '[{"category":"SBC","reliability":"高可信流出","title":"...","summary":"...","players":["PlayerA","Club"],"source":"X 流出 / FutSheriff","url":"https://www.futfc.gg/fc-27-leaks/","published_at":"2026-12-30T22:00:00+08:00"}]'
+        f"{hint_block}"
+    )
+
+    text_out = call_gemini(prompt, use_search=True, expect_json=False)
+    parsed = extract_json_payload(text_out) if text_out else None
+
+    valid_cats = {"流出", "SBC", "進化", "活動", "更新"}
+    valid_rels = {"官宣", "高可信流出", "社群傳聞"}
+    results = []
+    if isinstance(parsed, list):
+        for row in parsed[:10]:
+            if not isinstance(row, dict):
+                continue
+            title = (row.get("title") or "").strip()
+            summary = (row.get("summary") or "").strip()
+            if not title or not is_properly_translated_cn(title, summary):
+                continue
+            cat = row.get("category", "流出")
+            if cat not in valid_cats:
+                cat = "流出"
+            rel = row.get("reliability", "高可信流出")
+            if rel not in valid_rels:
+                rel = "高可信流出"
+            pub_iso = parse_date(row.get("published_at") or now_hkt.isoformat())
+            uid = "x-" + hashlib.sha256(normalize_key(title).encode()).hexdigest()[:10]
+            results.append({
+                "id": uid,
+                "category": cat,
+                "reliability": rel,
+                "title": title,
+                "summary": summary or title,
+                "players": [str(p).strip() for p in (row.get("players") or [])[:4] if str(p).strip()],
+                "source": (row.get("source") or "X 即時流出").strip(),
+                "url": (row.get("url") or "https://www.futfc.gg/fc-27-leaks/").strip(),
+                "published_at": pub_iso,
+            })
+        print(f"[OK] Tier-2 Live X Sync found {len(results)} Cantonese items.")
+        return results, True
+
+    return [], False
 
 
 def clean_expiring_rows(raw_list, default_type: str, default_url: str, now_hkt: datetime):
@@ -453,27 +590,20 @@ def clean_expiring_rows(raw_list, default_type: str, default_url: str, now_hkt: 
     return out
 
 
-# ===== Consolidated Search Call A: Live X Leaks + Maintenance + Events + Active SBCs & Objectives =====
-def fetch_live_intel_and_expiring(existing_data, now_hkt: datetime):
+# ===== Tier 3A: Maintenance + Major Events + Active SBCs & Objectives =====
+def fetch_maintenance_events_and_expiring(existing_data, now_hkt: datetime):
     now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
-    hint_leaks = fetch_page_hint("https://www.futfc.gg/fc-27-leaks/", 1000)
-    hint_sbc = fetch_page_hint("https://www.fut.gg/sbc/category/expiring-soon/", 1000)
-    hints = ""
-    if hint_leaks:
-        hints += f"\n參考摘要（futfc.gg leaks）：\n{hint_leaks}\n"
-    if hint_sbc:
-        hints += f"\n參考摘要（FUT.GG SBC）：\n{hint_sbc}\n"
+    hint_sbc = fetch_page_hint("https://www.fut.gg/sbc/category/expiring-soon/", 1200)
+    hints = f"\n參考摘要（FUT.GG SBC）：\n{hint_sbc}\n" if hint_sbc else ""
 
     prompt = (
         f"現在香港時間係 {now_str} (UTC+8)。\n"
-        "請用 Google Search 幫 EA Sports FC 27 Ultimate Team 搜查以下四項情報，並嚴格合併輸出成一個純 JSON Object（全文必須用香港廣東話）：\n"
-        "1) live_leaks：過去 24 至 48 小時內來自 X/Twitter 大料源（FutSheriff、AsyFutTrader、FutPoliceLeaks、DetectiveFUT）及 futfc.gg / fut.gg 嘅 4 至 7 條最新第一手流出（特別係今晚/聽日推出嘅單卡 SBC、新活動、新進化）。每條必含 category（'流出'/'SBC'/'進化'/'活動'/'更新'）、reliability（'官宣'/'高可信流出'/'社群傳聞'）、廣東話 title、廣東話 summary、players、source、url、published_at（ISO 香港時間）。\n"
-        "2) maintenance：查 @EASFCDirect 未來 48 小時有冇宣布停機維護（冇就 active=false）。\n"
-        "3) events：2 至 3 個最接近、尚未開始或切換嘅 FC 27 大活動（target 用 ISO 香港時間如 '2027-01-02T02:00:00+08:00'）。\n"
-        "4) expiring：盡量搜齊目前遊戲入面【尚未過期】嘅 16 至 26 項重要 SBC（球員 SBC、Icon/Hero 升級、挑戰包、83x10 等）與限時任務／盃賽／Rush／活動下架時間（due 用 ISO 香港時間，EA 刷新為香港翌日 02:00；type 從 'SBC'/'任務'/'活動' 揀；廣東話 title 與 30 字內 note）。\n"
+        "請用 Google Search 幫 EA Sports FC 27 Ultimate Team 全面搜查以下三項並合併輸出成純 JSON Object（全文香港廣東話）：\n"
+        "1) maintenance：查 @EASFCDirect 未來 48 小時有冇宣布停機維護（冇就 active=false）。\n"
+        "2) events：2 至 3 個最接近、尚未開始或切換嘅 FC 27 大活動（target 用 ISO 香港時間如 '2027-01-02T02:00:00+08:00'）。\n"
+        "3) expiring：盡量搜齊目前遊戲入面【尚未過期】嘅 16 至 26 項重要 SBC（球員 SBC、Icon/Hero 升級、挑戰包、83x10 等）與限時任務／盃賽／Rush／活動下架時間（due 用 ISO 香港時間，EA 刷新為香港翌日 02:00；type 從 'SBC'/'任務'/'活動' 揀；廣東話 title 與 30 字內 note）。\n"
         "只輸出純 JSON Object：\n"
-        '{"live_leaks":[{"category":"SBC","reliability":"高可信流出","title":"...","summary":"...","players":["PlayerA"],"source":"X 流出","url":"https://www.futfc.gg/fc-27-leaks/","published_at":"2026-12-30T21:00:00+08:00"}],'
-        '"maintenance":{"active":false,"title":"","window":"","note":"","url":"https://x.com/EASFCDirect"},'
+        '{"maintenance":{"active":false,"title":"","window":"","note":"","url":"https://x.com/EASFCDirect"},'
         '"events":[{"id":"evt-1","name":"活動名","target":"2027-01-02T02:00:00+08:00"}],'
         '"expiring":[{"id":"slug","title":"...","type":"SBC","due":"2027-01-04T02:00:00+08:00","note":"...","url":"https://www.fut.gg/expiring-soon/"}]}'
         f"{hints}"
@@ -482,7 +612,6 @@ def fetch_live_intel_and_expiring(existing_data, now_hkt: datetime):
     text_out = call_gemini(prompt, use_search=True, expect_json=False)
     parsed = extract_json_payload(text_out) if text_out else None
 
-    live_leaks = []
     maintenance = existing_data.get("maintenance", {"active": False, "title": "", "window": "", "note": "", "url": "https://x.com/EASFCDirect"})
     events = existing_data.get("events", [{"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"}])
     exp_items = []
@@ -490,35 +619,6 @@ def fetch_live_intel_and_expiring(existing_data, now_hkt: datetime):
 
     if isinstance(parsed, dict):
         ok = True
-        valid_cats = {"流出", "SBC", "進化", "活動", "更新"}
-        valid_rels = {"官宣", "高可信流出", "社群傳聞"}
-        for row in (parsed.get("live_leaks") or [])[:8]:
-            if not isinstance(row, dict):
-                continue
-            title = (row.get("title") or "").strip()
-            summary = (row.get("summary") or "").strip()
-            if not title or not has_cjk(title):
-                continue
-            cat = row.get("category", "流出")
-            if cat not in valid_cats:
-                cat = "流出"
-            rel = row.get("reliability", "高可信流出")
-            if rel not in valid_rels:
-                rel = "高可信流出"
-            pub_iso = parse_date(row.get("published_at") or now_hkt.isoformat())
-            uid = "x-" + hashlib.sha256(normalize_key(title).encode()).hexdigest()[:10]
-            live_leaks.append({
-                "id": uid,
-                "category": cat,
-                "reliability": rel,
-                "title": title,
-                "summary": summary or title,
-                "players": [str(p).strip() for p in (row.get("players") or [])[:4] if str(p).strip()],
-                "source": (row.get("source") or "X 即時流出").strip(),
-                "url": (row.get("url") or "https://www.futfc.gg/fc-27-leaks/").strip(),
-                "published_at": pub_iso,
-            })
-
         m_obj = parsed.get("maintenance")
         if isinstance(m_obj, dict):
             maintenance = {
@@ -553,7 +653,7 @@ def fetch_live_intel_and_expiring(existing_data, now_hkt: datetime):
                 events = new_events
 
         exp_items = clean_expiring_rows(parsed.get("expiring"), "SBC", "https://www.fut.gg/expiring-soon/", now_hkt)
-        print(f"[OK] Search Call A: {len(live_leaks)} live X leaks, {len(exp_items)} expiring SBCs/Objectives.")
+        print(f"[OK] Tier-3A found {len(exp_items)} expiring SBCs/Objectives.")
 
     pruned_ev = []
     for ev in events:
@@ -568,10 +668,10 @@ def fetch_live_intel_and_expiring(existing_data, now_hkt: datetime):
     if not any(e.get("type") == "daily_0200" for e in pruned_ev):
         pruned_ev.insert(0, {"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"})
 
-    return live_leaks, maintenance, pruned_ev, exp_items, ok
+    return maintenance, pruned_ev, exp_items, ok
 
 
-# ===== Consolidated Search Call B: Featured Evos (with routes) + Full Active Evos Catalog =====
+# ===== Tier 3B: Featured Evos (with routes) + Full Active Evos Catalog =====
 def fetch_all_evos_combined(existing_evos, existing_all_evos, now_hkt: datetime):
     now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
     hint = fetch_page_hint("https://www.fut.gg/evolutions/", 1200)
@@ -692,7 +792,7 @@ def fetch_all_evos_combined(existing_evos, existing_all_evos, now_hkt: datetime)
             valid_cat.sort(key=lambda x: (not x["is_free"], x.get("due") or "9999"))
             catalog_out = valid_cat
 
-        print(f"[OK] Search Call B: {len(featured_out)} featured Evos, {len(catalog_out)} catalog Evos.")
+        print(f"[OK] Tier-3B found {len(featured_out)} featured Evos, {len(catalog_out)} catalog Evos.")
 
     return featured_out, catalog_out, ok
 
@@ -799,7 +899,7 @@ def merge_feed_items(new_items, existing_items):
         uid = item.get("id")
         title = (item.get("title") or "").strip()
         tk = normalize_key(title)
-        if not uid or not tk or not has_cjk(title):
+        if not uid or not tk or not is_properly_translated_cn(title, item.get('summary', '')):
             continue
         if uid in seen_ids or tk in seen_titles:
             continue
@@ -817,7 +917,7 @@ def main():
     rejected_list = list(data.get("rejected_ids") or [])
     rejected_set = set(rejected_list)
 
-    # Auto-clean: purge unrelated raw English junk & re-queue relevant untranslated English items
+    # Auto-clean any old raw English junk
     kept_existing = []
     retranslate_entries = []
     purged_junk = 0
@@ -841,11 +941,11 @@ def main():
             kept_existing.append(item)
 
     if purged_junk or retranslate_entries:
-        print(f"[INFO] Auto-clean: purged {purged_junk} unrelated English junk items, re-queued {len(retranslate_entries)} relevant items.")
+        print(f"[INFO] Auto-clean: purged {purged_junk} unrelated English items, re-queued {len(retranslate_entries)} relevant items.")
 
     seen_ids = {item["id"] for item in kept_existing} | {e["id"] for e in retranslate_entries} | rejected_set
 
-    # 1. Fetch RSS feeds (already pre-filtered for FC 27 relevance) & skip rejected IDs
+    # ===== Tier 1: Fast RSS News + Cantonese Translation (Runs every 15 mins in peak!) =====
     fetched = []
     for name, url in FEEDS:
         fetched.extend(fetch_rss(name, url))
@@ -860,7 +960,7 @@ def main():
         if len(new_entries) >= BATCH_LIMIT:
             break
 
-    print(f"[INFO] Processing {len(new_entries)} relevant RSS entries (skipped {len(rejected_set)} previously rejected).")
+    print(f"[INFO] Tier-1 RSS: {len(new_entries)} relevant new entries (skipped {len(rejected_set)} blocked).")
     ai_ok = True
     processed = []
     if new_entries:
@@ -872,11 +972,26 @@ def main():
         merged_items = merge_feed_items(processed, kept_existing)
         if ai_ok and processed:
             notify_discord(processed)
-        time.sleep(6)
+        time.sleep(5)
     else:
         merged_items = merge_feed_items([], kept_existing)
 
-    # 2. Quota-safe consolidated search sync (only 2 Search calls total + cooldowns!)
+    # ===== Tier 2: Fast Live X Leaks Sync (Every ~25m in peak / 90m off-peak) =====
+    last_x_sync = data.get("last_x_sync", "")
+    new_x_items = []
+    if should_run_x_sync(last_x_sync, now_hkt):
+        live_x, x_ok = fetch_fast_x_leaks(now_hkt)
+        if x_ok:
+            last_x_sync = now_hkt.isoformat()
+            if live_x:
+                prev_ids = {i["id"] for i in merged_items}
+                new_x_items = [x for x in live_x if x["id"] not in prev_ids]
+                merged_items = merge_feed_items(live_x, merged_items)
+                if new_x_items:
+                    notify_discord(new_x_items)
+        time.sleep(5)
+
+    # ===== Tier 3: Heavy SBCs / Objectives / Full Two-Tier Evo Catalog =====
     maintenance = data["maintenance"]
     events = data["events"]
     expiring = data["expiring"]
@@ -886,9 +1001,7 @@ def main():
     last_meta_sync = data.get("last_meta_sync", "")
 
     if should_run_meta_sync(last_meta_sync, now_hkt):
-        live_x, maintenance, events, fresh_exp, ok_a = fetch_live_intel_and_expiring(data, now_hkt)
-        if live_x:
-            merged_items = merge_feed_items(live_x, merged_items)
+        maintenance, events, fresh_exp, ok_a = fetch_maintenance_events_and_expiring(data, now_hkt)
         time.sleep(6)
         evos, all_evos, ok_b = fetch_all_evos_combined(evos, all_evos, now_hkt)
         expiring = merge_expiring_lists(fresh_exp, evos, all_evos, expiring, now_hkt)
@@ -897,14 +1010,15 @@ def main():
             daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
             last_meta_sync = now_hkt.isoformat()
             ai_ok = True
-    elif processed and ai_ok:
+    elif (processed or new_x_items) and ai_ok:
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
 
     output = {
-        "version": "6.2",
+        "version": "7.1",
         "updated_at": now_hkt.isoformat(),
+        "last_x_sync": last_x_sync,
         "last_meta_sync": last_meta_sync,
-        "status": "v6.2 全廣東話純淨過濾、即時流出與齊料同步正常" if ai_ok else "已保留最新廣東話情報（本輪遇到短暫限流，下輪自動重試）",
+        "status": "v7.1 高峰 15 分鐘高頻追蹤、嚴格純淨廣東話過濾正常" if ai_ok else "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
         "rejected_ids": rejected_list[-MAX_REJECTED_IDS:],
         "events": events,
         "maintenance": maintenance,
@@ -918,8 +1032,8 @@ def main():
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     print(
-        f"[OK] Saved {len(merged_items)} Cantonese leaks, {len(evos)} featured evos, "
-        f"{len(all_evos)} catalog evos, {len(expiring)} expiring items, {len(output['rejected_ids'])} blocked IDs."
+        f"[OK] Saved {len(merged_items)} leaks, {len(evos)} featured evos, "
+        f"{len(all_evos)} catalog evos, {len(expiring)} expiring items."
     )
 
 

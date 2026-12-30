@@ -114,6 +114,11 @@
       gap: 4px;
     }
     .pill-btn:active { transform: scale(0.95); }
+
+    @keyframes spinIcon { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .pill-btn.syncing { color: var(--accent); border-color: var(--accent); }
+    .pill-btn.syncing .spin-glyph { display: inline-block; animation: spinIcon 0.8s linear infinite; }
+
     .countdown-mini {
       font-size: 0.72rem;
       color: var(--accent);
@@ -891,7 +896,7 @@
         <span class="countdown-mini" id="countdown">05:00</span>
         <button class="pill-btn" id="langBtn" title="切換繁體／簡體">简</button>
         <button class="pill-btn" id="themeBtn" title="切換深色／淺色">☀️</button>
-        <button class="pill-btn" id="refreshBtn" title="立即刷新">↻</button>
+        <button class="pill-btn" id="refreshBtn" title="立即刷新"><span class="spin-glyph">↻</span></button>
       </div>
     </div>
   </header>
@@ -970,7 +975,7 @@
     </section>
 
     <div class="app-foot">
-      <span id="footVersion">李 LEAKS v6.0</span>
+      <span id="footVersion">李 LEAKS v7.1</span>
       <button id="forceReloadBtn" class="foot-link">清快取強制更新</button>
     </div>
   </main>
@@ -1075,7 +1080,7 @@
     }
 
     // ===== App State =====
-    const AUTO_REFRESH_SEC = 300;
+    const AUTO_REFRESH_SEC = 180;
     let feedData = { events: [], maintenance: {}, daily_brief: {}, items: [], evos: [], all_evos: [], expiring: [] };
     let showWeekly = localStorage.getItem(STORAGE_KEYS.SHOW_WEEKLY) !== "false";
     let currentCat = "全部";
@@ -2051,16 +2056,45 @@
       renderReminders();
     }
 
-    async function loadLeaks() {
+    let isLoadingLeaks = false;
+    let lastFetchWallMs = 0;
+
+    async function loadLeaks(isResume = false) {
+      if (isLoadingLeaks) return;
+      isLoadingLeaks = true;
+      lastFetchWallMs = Date.now();
+      const refBtn = document.getElementById("refreshBtn");
+      const statusEl = document.getElementById("lastUpdated");
+      if (refBtn) refBtn.classList.add("syncing");
+      if (isResume && statusEl) statusEl.textContent = tr("🔄 自動同步最新情報中...");
+
       try {
-        const res = await fetch(`leaks.json?t=${Date.now()}`);
+        const res = await fetch(`leaks.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         feedData = await res.json();
         renderAll();
       } catch (e) {
-        document.getElementById("leakList").innerHTML =
-          `<div class="empty">${h("暫時載入唔到 leaks.json，請稍後再刷新。")}</div>`;
+        if (!feedData.items || !feedData.items.length) {
+          document.getElementById("leakList").innerHTML =
+            `<div class="empty">${h("暫時載入唔到 leaks.json，請稍後再刷新。")}</div>`;
+        } else if (feedData.updated_at && statusEl) {
+          statusEl.textContent = `${tr("最後更新：")}${formatHKTime(feedData.updated_at)}`;
+        }
+      } finally {
+        isLoadingLeaks = false;
+        if (refBtn) refBtn.classList.remove("syncing");
+        remainSec = AUTO_REFRESH_SEC;
       }
-      remainSec = AUTO_REFRESH_SEC;
+    }
+
+    function triggerResumeRefresh() {
+      if (document.visibilityState === "hidden") return;
+      // 3-second debounce prevents double fetch when visibilitychange + focus fire together
+      if (Date.now() - lastFetchWallMs < 3000) return;
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistration().then(r => r && r.update().catch(() => {}));
+      }
+      loadLeaks(true);
     }
 
     // ===== Service Worker & Auto New-Version Detection =====
@@ -2175,10 +2209,23 @@
     });
     document.getElementById("urgentBanner").addEventListener("click", () => switchTab("tabReminders"));
 
-    // Tick every second: refresh countdown + live event countdowns
+    // Instant auto-refresh whenever user opens/switches back to the PWA (no need to kill app or pull-to-refresh!)
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") triggerResumeRefresh();
+    });
+    window.addEventListener("focus", triggerResumeRefresh);
+    window.addEventListener("pageshow", triggerResumeRefresh);
+    window.addEventListener("online", triggerResumeRefresh);
+
+    // Tick every second using real wall-clock elapsed time (immune to mobile background sleep)
     setInterval(() => {
-      remainSec--;
-      if (remainSec <= 0) loadLeaks();
+      if (lastFetchWallMs > 0) {
+        const elapsed = Math.floor((Date.now() - lastFetchWallMs) / 1000);
+        remainSec = Math.max(0, AUTO_REFRESH_SEC - elapsed);
+        if (remainSec <= 0 && document.visibilityState === "visible") {
+          loadLeaks(true);
+        }
+      }
       const m = String(Math.floor(remainSec / 60)).padStart(2, "0");
       const s = String(remainSec % 60).padStart(2, "0");
       document.getElementById("countdown").textContent = `${m}:${s}`;
