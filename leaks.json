@@ -1,8 +1,8 @@
 {
   "version": "6.0",
-  "updated_at": "2026-12-30T13:20:00+08:00",
-  "last_meta_sync": "",
-  "status": "v6 已就緒（執行一次 Actions 即自動補齊全服 15–25+ 進化與 30–40+ 到期項目）",
+  "updated_at": "2026-12-30T21:20:07.797888+08:00",
+  "last_meta_sync": "2026-12-30T21:20:07.797888+08:00",
+  "status": "已保留最新情報（請檢查 GEMINI_API_KEY 狀態）",
   "events": [
     {
       "id": "evt-daily",
@@ -42,6 +42,50 @@
   },
   "items": [
     {
+      "id": "7cdbda84d91f",
+      "category": "SBC",
+      "reliability": "高可信流出",
+      "title": "FC 27 Running Riot Leaked SBCs: López, Trossard & More - RealSport101",
+      "summary": "FC 27 Running Riot Leaked SBCs: López, Trossard & More RealSport101",
+      "players": [],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa2Jtb1hwSURGZXduT0E5WWpjcHFHdG51cFBzcWV6VXE2UlRfZmYzeVVUalJCaTd4aUppa3Z4N1JIQXUyc1U5NlhPVE5TRDhhNGlWRmFhbUk0SjQ3UXRTZE1vSjhoWWpuc2ZfbUxoMmUwcDJWRjg2MUZtdmdtajBYbGZITEJiWkJtQzhMeXJVV2xxWEtheW52N0xXNkVaWW5yNWlhU3VOUkgyYjBGSGZPNGNOb0lwVHlm?oc=5",
+      "published_at": "2026-12-30T14:07:07+08:00"
+    },
+    {
+      "id": "a6d5251b209d",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "FC 27 Winter Wind Evolution: Best Players & Upgrades - RealSport101",
+      "summary": "FC 27 Winter Wind Evolution: Best Players & Upgrades RealSport101",
+      "players": [],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaXpIRFl3SGJ6NzNGUUVidGFMS1pkM3pZc1JvbGtDVGlDakhDRTFHejhkWG5ZWWZiUEMzQmtzVERZT2N0Zjg0OFZjT3l6VV9BMWgzSFBFd3E5WU9oVGhBVGVUdHNRSFg1VEJsWFRVRVFvRWs1MTI1N2NyYlIwakJ2WFFMc1h4Nkh1cEY4V0Jod1Vya21YcDByVFdDbExSNTFBZ29IRmJCenZrM1BUQUxpWlVYd295d2xSVXpub0M4Zkg?oc=5",
+      "published_at": "2026-12-30T14:07:07+08:00"
+    },
+    {
+      "id": "c6b6afbae378",
+      "category": "活動",
+      "reliability": "高可信流出",
+      "title": "FC 27 TOTY Nominees Include 20 NWSL Players, Four From MLS and No American Men – Esports News Network - ESTNN",
+      "summary": "FC 27 TOTY Nominees Include 20 NWSL Players, Four From MLS and No American Men – Esports News Network ESTNN",
+      "players": [],
+      "source": "Google News (EA FC UT)",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9abU54NG9ZU0ljeHNYME1kWUd2UUFTeE94Q1RZMjJiMGNzWFN4b1RVZUxjV0ZmM04zeVh0TUVDelI3RUx2dnBENko0YTNoMGJVSzY4WGFseWpSUjItVHh5aWdR?oc=5",
+      "published_at": "2026-12-30T06:24:00+08:00"
+    },
+    {
+      "id": "e16a6122b0f1",
+      "category": "SBC",
+      "reliability": "高可信流出",
+      "title": "All FC 27 UEFA RTTK and Star Performer Upgrade SBC rewards - Yahoo Tech",
+      "summary": "All FC 27 UEFA RTTK and Star Performer Upgrade SBC rewards Yahoo Tech",
+      "players": [],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5LZEtOZWZGTnlLN193cWgxTVdSaXBkYUZPSGdSQXd4MFgwSWU1RmsyRjlScEh6WURVOGJyQmM3S3hIV2tKRFBHdHhJaGRUMHJ6cDdYN3ZCRGdMdjJTQ2FqRnk4QUZDdFJFZ21GeUFMNmdvTXNGYkNqYmlIR25wRG8?oc=5",
+      "published_at": "2026-12-30T03:09:28+08:00"
+    },
+    {
       "id": "seed-running-riot-01",
       "category": "流出",
       "reliability": "高可信流出",
@@ -58,6 +102,39 @@
       "published_at": "2026-12-29T18:00:00+08:00"
     },
     {
+      "id": "313f35d04512",
+      "category": "SBC",
+      "reliability": "高可信流出",
+      "title": "Best EA FC 27 Jobe Bellingham Winter Wildcards Red SBC solution - Sportskeeda",
+      "summary": "Best EA FC 27 Jobe Bellingham Winter Wildcards Red SBC solution Sportskeeda",
+      "players": [],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNamxSODdiVVhsSF83UkxjdFZVWG53eEhTS2E1eGl5aW85NEsyVkpVcnlmR0VpT29QanBmVzdILXNuQnR2OV9OTk8tT19OTjhLNnVSUjZGWlMzLS1ZX05IOTNMVVZtMXlXZ1Yxa1RWSFN1NVBPLWMzTmRBbm5lWmkta1pwbHJjTjhOTVZpck5pR3BrdFk5QnpKTkZYYU94YklL?oc=5",
+      "published_at": "2026-12-29T03:18:00+08:00"
+    },
+    {
+      "id": "f0c92bcd35e2",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "FC 27 Avalanche Evolution: Best Goalkeepers & Chain Guide - RealSport101",
+      "summary": "FC 27 Avalanche Evolution: Best Goalkeepers & Chain Guide RealSport101",
+      "players": [],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVHVQR2c5MVVzOW9oMEw4aDAyWUdEQWN1bWJtX2stcWRqYS1zNzFFcmh6TG5fQmQ4UEJWcmllenM2b2dxc2F2bXVsUDhVQWROckczQWhaN3JhU3Vwa1hrLXhJRXUxdUp6VUcyTWJDWGJNMXpaLVVBVVRkQXczSDk4d2xkTzZtenJEakxKR1NETFI0U0tvc0RoU0lYUXRCaUxCNTdrSzFLM3Y1OEtGTmNzTG9yRFVtY1BqQVNOVVE3b0h0TG90NUZv?oc=5",
+      "published_at": "2026-12-29T03:02:08+08:00"
+    },
+    {
+      "id": "5186761dc4b1",
+      "category": "SBC",
+      "reliability": "高可信流出",
+      "title": "88 Winter Wildcards Jobe Bellingham SBC Solution - Cheap Solution & Tips - FC 27 - YouTube - Howl.Link",
+      "summary": "88 Winter Wildcards Jobe Bellingham SBC Solution - Cheap Solution & Tips - FC 27 - YouTube Howl.Link",
+      "players": [],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBpRUd6TjB5STJkRlZhRHZUa21rSUJWRXBhSGdONGNoblR2NlZiVlZyTUVSUFdWR3luT0lr?oc=5",
+      "published_at": "2026-12-29T02:12:37+08:00"
+    },
+    {
       "id": "seed-jobe-sbc-06",
       "category": "SBC",
       "reliability": "官宣",
@@ -71,6 +148,17 @@
       "source": "EA FC 27 / FUT.GG",
       "url": "https://www.fut.gg/sbc/",
       "published_at": "2026-12-29T02:00:00+08:00"
+    },
+    {
+      "id": "ee16e665ee7a",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "EA Sports FC Physics Engine: How Player Movement Got Real - RealSport101",
+      "summary": "EA Sports FC Physics Engine: How Player Movement Got Real RealSport101",
+      "players": [],
+      "source": "Google News (EA FC UT)",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWEI2SWZFSzF5TGdyWjJSSzB2YUlWd3lqMTVKdWdFNlI3ckNpYnhrdTlJemZvQjdQd1FFRW5wM29Od2xvbHc4cVN0eTNpdHppWFM4bkVLV2JFUGJHNWJkRC1LV0dWZmRudFExd1h4dlFtOFRjcXFienBoTUdZVGFQWHIzM1BFakN3RTloOHBnMzBKcWJxeFhhckJELXZhejFKX01GbklIcFNiTnVmRkNZenVPOHluVmpJV0U1R2xXa3FfOWg3aHJNNy13?oc=5",
+      "published_at": "2026-12-28T08:00:00+08:00"
     },
     {
       "id": "seed-evos-03",
@@ -413,6 +501,38 @@
       "url": "https://www.fut.gg/sbc/category/expiring-soon/"
     },
     {
+      "id": "evo-exp-evo-frozen-backline",
+      "title": "冰封後防線 (Frozen Backline) 進化",
+      "type": "進化",
+      "due": "2027-01-08T02:00:00+08:00",
+      "note": "免費｜總評 ≤ 85 · 後衛（LB/RB/CB）· 依階段上限升級",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
+      "id": "evo-exp-evo-winter-finisher",
+      "title": "冬季終結者進階 (Winter Finisher) 進化",
+      "type": "進化",
+      "due": "2027-01-09T02:00:00+08:00",
+      "note": "付費 50,000 幣 / 500 FP｜總評 ≤ 85 · ST / LW / RW · 最多 1 金技",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
+      "id": "evo-exp-evo-frost-layer",
+      "title": "寒霜覆層 (Frost Layer) 進化",
+      "type": "進化",
+      "due": "2027-01-10T02:00:00+08:00",
+      "note": "免費｜總評 ≤ 83 · 位置 CB · 0 金技 · 銀技 ≤ 7",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
+      "id": "evo-exp-evo-intercept-plus",
+      "title": "攔截+ (Intercept+) 進化",
+      "type": "進化",
+      "due": "2027-01-12T02:00:00+08:00",
+      "note": "免費｜總評 ≤ 86 · 任何位置 · 0 金技",
+      "url": "https://www.fut.gg/evolutions/"
+    },
+    {
       "id": "exp-jobe",
       "title": "88 冬季百搭 Jobe Bellingham SBC",
       "type": "SBC",
@@ -443,6 +563,14 @@
       "due": "2027-01-18T02:00:00+08:00",
       "note": "意甲全能中場英雄，分數制 SBC",
       "url": "https://www.fut.gg/sbc/category/expiring-soon/"
+    },
+    {
+      "id": "evo-exp-evo-barclaysmen-upgrade",
+      "title": "英超 Barclaysmen 英雄升級進化 進化",
+      "type": "進化",
+      "due": "2027-01-20T02:00:00+08:00",
+      "note": "免費｜Barclaysmen 英雄卡 · 完成季節任務解鎖",
+      "url": "https://www.fut.gg/evolutions/"
     }
   ]
 }
