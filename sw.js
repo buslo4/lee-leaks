@@ -1,4 +1,4 @@
-const CACHE_NAME = "lee-leaks-v5";
+const CACHE_NAME = "lee-leaks-v6";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.png", "./icon-192.png"];
 
 self.addEventListener("install", (event) => {

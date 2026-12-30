@@ -649,6 +649,73 @@
       cursor: pointer;
     }
 
+    
+    /* v6 Two-Tier Evo Catalog & Weekly Recurring */
+    .tier-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 2px 9px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-heading h3 { font-size: 0.88rem; font-weight: 800; color: var(--text); }
+    .tier-heading span { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .catalog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+    }
+    .catalog-card.is-used { opacity: 0.52; border-color: var(--danger); }
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .catalog-name { font-size: 0.91rem; font-weight: 800; line-height: 1.35; }
+    .catalog-card.is-used .catalog-name { text-decoration: line-through; }
+    .catalog-meta { font-size: 0.77rem; color: var(--text-2); margin-bottom: 7px; line-height: 1.45; }
+    .catalog-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .catalog-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mark-used-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mark-used-btn.used {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .badge.每週固定 { background: var(--surface-2); color: var(--accent); border: 1px solid rgba(0, 202, 152, 0.35); }
+    .rem-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     /* Reminders Tab */
     .section-head {
       display: flex;
@@ -863,6 +930,7 @@
         <div class="used-hint" id="usedHintText">點選你已用過嘅進化（或直接撳路線入面嘅步驟），App 會自動剔走受阻路線並置頂最佳替代方案：</div>
         <div class="chips" id="usedEvoBar" style="margin-bottom:0;"></div>
       </div>
+      <input id="evoSearchInput" class="search-input" type="search" placeholder="🔍 搜尋進化名、位置、條件、金技、球員..." />
       <div id="evoList"></div>
     </section>
 
@@ -890,12 +958,19 @@
         <button id="addRemBtn" class="primary-btn">儲存自訂提醒</button>
       </div>
 
+      <div class="rem-toolbar-row">
+        <button type="button" class="switch-btn on" id="btnWeeklySwitch">
+          <span class="sw-dot"></span>🔁 每週固定時間表：開
+        </button>
+        <span style="font-size:0.74rem;color:var(--muted);" id="expTotalStats"></span>
+      </div>
+      <input id="expSearchInput" class="search-input" type="search" placeholder="🔍 搜尋 SBC、進化、任務、活動名稱..." />
       <div class="chips" id="expChips"></div>
       <div id="reminderList"></div>
     </section>
 
     <div class="app-foot">
-      <span id="footVersion">李 LEAKS v5.0</span>
+      <span id="footVersion">李 LEAKS v6.0</span>
       <button id="forceReloadBtn" class="foot-link">清快取強制更新</button>
     </div>
   </main>
@@ -908,7 +983,7 @@
 
   <script>
     // ===== 繁簡即時轉換引擎（零外部依賴）=====
-    const PHRASE_T2S = [["只睇不可交易", "只看不可交易"], ["倉內現貨", "仓内现货"], ["匯入球會", "导入球会"], ["僅存本機", "仅存本机"], ["顯示全部", "显示全部"], ["廣東話", "广东话"], ["睇原文", "看原文"], ["搵唔到", "找不到"], ["撳一下", "点一下"], ["簡體", "简体"], ["繁體", "繁体"], ["唔使", "不用"], ["唔好", "不要"], ["唔怕", "不怕"], ["唔會", "不会"], ["唔同", "不同"], ["唔夠", "不够"], ["唔算", "不算"], ["唔啱", "不合"], ["啱啱", "刚刚"], ["仲剩", "还剩"], ["聽晚", "明晚"], ["只睇", "只看"], ["點解", "为什么"], ["重匯", "重导"]];
+    const PHRASE_T2S = [["只睇不可交易", "只看不可交易"], ["全部進行中", "全部进行中"], ["每週時間表", "每周时间表"], ["倉內現貨", "仓内现货"], ["匯入球會", "导入球会"], ["僅存本機", "仅存本机"], ["顯示全部", "显示全部"], ["每週固定", "每周固定"], ["重點詳解", "重点详解"], ["標記已用", "标记已用"], ["獎勵派發", "奖励派发"], ["廣東話", "广东话"], ["睇原文", "看原文"], ["搵唔到", "找不到"], ["撳一下", "点一下"], ["時間表", "时间表"], ["簡體", "简体"], ["繁體", "繁体"], ["唔使", "不用"], ["唔好", "不要"], ["唔怕", "不怕"], ["唔會", "不会"], ["唔同", "不同"], ["唔夠", "不够"], ["唔算", "不算"], ["唔啱", "不合"], ["啱啱", "刚刚"], ["仲剩", "还剩"], ["聽晚", "明晚"], ["只睇", "只看"], ["點解", "为什么"], ["重匯", "重导"], ["總表", "总表"], ["詳解", "详解"]];
     const T_CHARS = "撳睇搵揀冇咗喺係嘅啲個這為與於從對將後裡裏會開關門問間時長進選還過達運遠適遲連蹤導實寫審專層屬幣幫廣應彈強歸當錄徑復態總慣慘慮慶憂戰戲戶掃採換揮損搶擊擋擔據擠擬攔擴擺數敵斷無舊暫曆曉東條來極構標樣機檔檢權歡歲歷殘氣決沒測準滅滿濾滾濃濟點熱燈營愛獎獨獸獻現環產畫異發盡盤眾睜碼確礎礙離種稱穩競筆節範築簡篩簽類級約紅納純紙紛緊細組終結絕給絡統絲經綜綠維網緒線練編緩緬締緣縛縮績繳續繼罷羅義習職聯聲聽肅勝腳臉臘臨舉興艦萬葉著蓋夢蒼蓮蔭蕩蕭薩藍藝藥蘇處號虧雖蠻衛衝裝補製複襲見規視親覺覽觀觸訂計訊討訓記設許訴診註評詞詢試詩話該詳誇認語誤說誰課調談請論諦諸諾謀講謝謹證識譯議護譽讀變讓讚貝貞負財貢貧貨販貪貫責貯貴買費貼賀資賈賊賓賜賞賢賣質賬賭賴賺賽購贈贏趕趙趨跡踐踴躍車軌軍軒軟較載輔輕輛輝輩輪輸轉轟辦辭辯農邊邏郵鄉鄰鄭鄧醫釋針釣鈍鈔鈕鈞鈴鐵銀銅銘銜銷鋒錯錢錦錫鍋鍵鍾鎮鎖鏈鏡鐘閃閉閏閒閘鬧聞閥閣閱閹隊階際陸陳陰陽陣險隨隱隻雙雜雞難雲電霧靈靜響頁頂項順須頑顧頓頒預領頗頻題額顏願顛顯風飄飛飯飲飾飽餅養餌餘館馬駁駐駕駛駝駭驗騎騙騷驅驍驕驚驛驟體髮鬥鬱魚魯鮮鳥鳳鳴鴨鴻鵝鶴鷹鹽麗麥麵麼黃黨齊齋齒齡龍龜備儲傳傷傾僅價儀億優傑傘倉們偉側偵偽兒兌兩冊凍凜凱別刪則創劃劇劉劍劑動務勞勢勸勵區華協單卻廠壓厭厲參疊嘆啟吳員啞喚喪喲嗎嗚嘔嘗噴嚇嚴囉國圖團圓圍園聖場塊堅報塗塵墮壘壞壯壺壽夠夥奪奮奧妝婦媽娛嬰孫學寧寬寵寶尋爾屆岡島峽崗嵐嶺帥師帳帶幹並莊庫龐廢廳棄張彌彎彙彥徵徹恆恥悅懸悶惡惱慚憐憑憲憶懇懷戀拋擁擇擾攝攤攢斂晝暈暢書術殺楊槍樂樓樞樹橋欄歐毀畢漢沖況洩洶渾淨淺減渦溫湧湯溝漁漲漸潔潛潤潰澤濤濫濱灘灣災烏煉煙煩煥燒爐爛爭爺牆牘牽犧狀猶獄獅獲獵瑪瓊畝瘋療皚皺盧監瞞瞭矯磚礦禦禪禮禿積窮竊竅籌籃粵糞糧糾紀紡紮紳絆絞絨綁綱綴綸縫縱織繞繪纖纜罰翹聰脅脈脫脹腦腫膚膠膩膽臟艙艱虛蝕豐籤懶檻薦橫蘭萊業賦週瀏遊匯";
     const S_CHARS = "点看找选没了在是的些个这为与于从对将后里里会开关门问间时长进选还过达运远适迟连踪导实写审专层属币帮广应弹强归当录径复态总惯惨虑庆忧战戏户扫采换挥损抢击挡担据挤拟拦扩摆数敌断无旧暂历晓东条来极构标样机档检权欢岁历残气决没测准灭满滤滚浓济点热灯营爱奖独兽献现环产画异发尽盘众睁码确础碍离种称稳竞笔节范筑简筛签类级约红纳纯纸纷紧细组终结绝给络统丝经综绿维网绪线练编缓缅缔缘缚缩绩缴续继罢罗义习职联声听肃胜脚脸腊临举兴舰万叶着盖梦苍莲荫荡萧萨蓝艺药苏处号亏虽蛮卫冲装补制复袭见规视亲觉览观触订计讯讨训记设许诉诊注评词询试诗话该详夸认语误说谁课调谈请论谛诸诺谋讲谢谨证识译议护誉读变让赞贝贞负财贡贫货贩贪贯责贮贵买费贴贺资贾贼宾赐赏贤卖质账赌赖赚赛购赠赢赶赵趋迹践踊跃车轨军轩软较载辅轻辆辉辈轮输转轰办辞辩农边逻邮乡邻郑邓医释针钓钝钞钮钧铃铁银铜铭衔销锋错钱锦锡锅键钟镇锁链镜钟闪闭闰闲闸闹闻阀阁阅阉队阶际陆陈阴阳阵险随隐只双杂鸡难云电雾灵静响页顶项顺须顽顾顿颁预领颇频题额颜愿颠显风飘飞饭饮饰饱饼养饵余馆马驳驻驾驶驼骇验骑骗骚驱骁骄惊驿骤体发斗郁鱼鲁鲜鸟凤鸣鸭鸿鹅鹤鹰盐丽麦面么黄党齐斋齿龄龙龟备储传伤倾仅价仪亿优杰伞仓们伟侧侦伪儿兑两册冻凛凯别删则创划剧刘剑剂动务劳势劝励区华协单却厂压厌厉参叠叹启吴员哑唤丧哟吗呜呕尝喷吓严啰国图团圆围园圣场块坚报涂尘堕垒坏壮壶寿够伙夺奋奥妆妇妈娱婴孙学宁宽宠宝寻尔届冈岛峡岗岚岭帅师帐带干并庄库庞废厅弃张弥弯汇彦征彻恒耻悦悬闷恶恼惭怜凭宪忆恳怀恋抛拥择扰摄摊攒敛昼晕畅书术杀杨枪乐楼枢树桥栏欧毁毕汉冲况泄汹浑净浅减涡温涌汤沟渔涨渐洁潜润溃泽涛滥滨滩湾灾乌炼烟烦焕烧炉烂争爷墙牍牵牺状犹狱狮获猎玛琼亩疯疗皑皱卢监瞒了矫砖矿御禅礼秃积穷窃窍筹篮粤粪粮纠纪纺扎绅绊绞绒绑纲缀纶缝纵织绕绘纤缆罚翘聪胁脉脱胀脑肿肤胶腻胆脏舱艰虚蚀丰签懒槛荐横兰莱业赋周浏游汇";
     const CHAR_MAP = Object.create(null);
@@ -924,6 +999,7 @@
       CLUB_CSV: "lee_leaks_club_csv_v1",
       EXCL_LOAN: "lee_leaks_excl_loan_v1",
       UT_ONLY: "lee_leaks_ut_only_v1",
+      SHOW_WEEKLY: "lee_leaks_show_weekly_v1",
     };
 
     let lang = localStorage.getItem(STORAGE_KEYS.LANG) || "tc";
@@ -978,6 +1054,8 @@
       localStorage.setItem(STORAGE_KEYS.LANG, lang);
 
       document.getElementById("searchInput").placeholder = tr("🔍 搜尋球員名、SBC、進化、TOTY...");
+      document.getElementById("evoSearchInput").placeholder = tr("🔍 搜尋進化名、位置、條件、金技、球員...");
+      document.getElementById("expSearchInput").placeholder = tr("🔍 搜尋 SBC、進化、任務、活動名稱...");
       document.getElementById("evoToolbarTitle").textContent = tr("⚡ 熱門進化路線推薦");
       document.getElementById("importCsvBtn").textContent = tr("📂 匯入球會 CSV");
       document.getElementById("resetUsedEvosBtn").textContent = tr("🔄 重設已用");
@@ -998,7 +1076,8 @@
 
     // ===== App State =====
     const AUTO_REFRESH_SEC = 300;
-    let feedData = { events: [], maintenance: {}, daily_brief: {}, items: [], evos: [], expiring: [] };
+    let feedData = { events: [], maintenance: {}, daily_brief: {}, items: [], evos: [], all_evos: [], expiring: [] };
+    let showWeekly = localStorage.getItem(STORAGE_KEYS.SHOW_WEEKLY) !== "false";
     let currentCat = "全部";
     let currentExpType = "全部";
     let freeEvosOnly = false;
@@ -1130,7 +1209,7 @@
         .map(c => `<button class="chip ${currentCat === c ? "active" : ""}" data-cat="${c}">${h(c)}</button>`)
         .join("");
 
-      const etypes = ["全部", "SBC", "進化", "任務", "活動"];
+      const etypes = ["全部", "SBC", "進化", "任務", "活動", "每週固定"];
       document.getElementById("expChips").innerHTML = etypes
         .map(c => `<button class="chip ${currentExpType === c ? "active" : ""}" data-etype="${c}">${h(c)}</button>`)
         .join("");
@@ -1470,11 +1549,65 @@
       `;
     }
 
+    function renderClubScannerHtml(ev, eligibleCards, hasClub) {
+      if (!hasClub) return "";
+      const scannerOpen = openClubScannerIds.has(ev.id);
+      const sq = (clubScannerQueries[ev.id] || "").trim().toLowerCase();
+      const filteredClub = sq
+        ? eligibleCards.filter(c => `${c.n} ${c.c} ${c.l} ${c.r} ${c.p.join(" ")}`.toLowerCase().includes(sq))
+        : eligibleCards;
+      const limit = clubScannerShowAll.has(ev.id) ? filteredClub.length : 25;
+      const shownClub = filteredClub.slice(0, limit);
+
+      return `
+        <div class="club-scanner">
+          <div class="club-scanner-head" onclick="toggleClubScanner('${escapeAttr(ev.id)}')">
+            <span>🎒 ${h(`你倉內合資格胚子（共 ${eligibleCards.length} 張）`)}</span>
+            <span>${scannerOpen ? "▴" : "▾"}</span>
+          </div>
+          ${scannerOpen ? `
+            <div class="club-scanner-body">
+              <input
+                id="clubSearch-${escapeAttr(ev.id)}"
+                class="club-mini-search"
+                type="search"
+                value="${escapeAttr(clubScannerQueries[ev.id] || "")}"
+                placeholder="${h("篩選球員名、球會、聯賽、稀有度...")}"
+                oninput="setClubScannerQuery('${escapeAttr(ev.id)}', this.value)"
+              />
+              ${shownClub.length ? shownClub.map(c => `
+                <div class="club-card-row">
+                  <span class="club-ovr">${c.o}</span>
+                  <div class="club-card-main">
+                    <div class="club-card-name">
+                      ${escapeHtml(c.n)}
+                      <span class="mini-tag">${escapeHtml(c.p.join(",") || "-")}</span>
+                      ${c.ut ? `<span class="mini-tag ut">${h("不可交易")}</span>` : ""}
+                      ${c.ln ? `<span class="mini-tag loan">${h("租借")}</span>` : ""}
+                    </div>
+                    <div class="club-card-sub">${h([c.r, c.c, c.l].filter(Boolean).join(" · "))}</div>
+                  </div>
+                  <span class="club-price">${c.pr > 0 ? `${c.pr.toLocaleString()} ${h("幣")}` : ""}</span>
+                </div>
+              `).join("") : `<div class="empty" style="padding:14px 6px;">${h("目前篩選條件下，你個倉未搵到合資格球員。")}</div>`}
+              ${filteredClub.length > limit ? `
+                <button type="button" class="show-more-btn" onclick="showAllClubForEvo('${escapeAttr(ev.id)}')">
+                  ${h(`顯示全部（共 ${filteredClub.length} 張）`)}
+                </button>
+              ` : ""}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
     function renderEvos() {
       const evos = feedData.evos || [];
+      const catalogEvos = feedData.all_evos || [];
       const used = getUsedEvos();
       const hasClub = clubCards.length > 0;
       const activePool = hasClub ? getActiveClubCards() : [];
+      const eq = (document.getElementById("evoSearchInput")?.value || "").trim().toLowerCase();
 
       renderClubPanel(activePool);
 
@@ -1494,140 +1627,159 @@
           });
         });
       });
+      catalogEvos.forEach(ev => {
+        if (!stepMap.has(ev.id)) stepMap.set(ev.id, ev.name.split(" (")[0]);
+      });
 
       document.getElementById("usedEvoBar").innerHTML = Array.from(stepMap.entries()).map(([id, name]) => {
         const isUsed = used.has(id);
         return `<button class="chip ${isUsed ? "used-on" : ""}" onclick="toggleUsedEvo('${escapeAttr(id)}')">${isUsed ? "❌ " : ""}${h(name)}</button>`;
       }).join("");
 
-      const visibleEvos = evos.filter(ev => !freeEvosOnly || ev.is_free);
+      const matchSearch = (ev) => {
+        if (!eq) return true;
+        const routeTxt = (ev.routes || []).map(r => `${r.label} ${(r.players || []).join(" ")} ${r.note || ""}`).join(" ");
+        const hay = `${ev.name} ${ev.requirements || ""} ${ev.upgrades || ""} ${ev.tag || ""} ${(ev.positions || []).join(" ")} ${routeTxt}`;
+        return `${hay} ${tr(hay)}`.toLowerCase().includes(eq);
+      };
+
+      const visibleFeatured = evos.filter(ev => (!freeEvosOnly || ev.is_free) && matchSearch(ev));
+      const visibleCatalog = catalogEvos.filter(ev => (!freeEvosOnly || ev.is_free) && matchSearch(ev));
+
       const container = document.getElementById("evoList");
-      if (!visibleEvos.length) {
+      if (!visibleFeatured.length && !visibleCatalog.length) {
         container.innerHTML = `<div class="empty">${h("暫時未有符合篩選條件嘅進化推薦。")}</div>`;
         return;
       }
 
-      if (expandedEvoIds.size === 0 && visibleEvos.length) {
-        expandedEvoIds.add(visibleEvos[0].id);
+      if (expandedEvoIds.size === 0 && visibleFeatured.length) {
+        expandedEvoIds.add(visibleFeatured[0].id);
       }
 
-      container.innerHTML = visibleEvos.map(ev => {
-        const isOpen = expandedEvoIds.has(ev.id);
-        const evaluated = (ev.routes || []).map((r, idx) => {
-          const blockedSteps = (r.steps || []).filter(s => used.has(s.evo_id));
-          return { ...r, idx, blocked: blockedSteps.length > 0, blockedNames: blockedSteps.map(s => s.name) };
-        });
-        evaluated.sort((a, b) => Number(a.blocked) - Number(b.blocked) || a.idx - b.idx);
-        const feasibleCount = evaluated.filter(r => !r.blocked).length;
-        const displayRoutes = hideBlockedRoutes ? evaluated.filter(r => !r.blocked) : evaluated;
-        const dueTxt = ev.due ? `${h("截止：")}${formatHKTime(ev.due)}` : "";
+      let htmlOut = "";
 
-        const eligibleCards = hasClub ? getEligibleClubCardsForEvo(ev, activePool) : [];
-        const scannerOpen = openClubScannerIds.has(ev.id);
-        const sq = (clubScannerQueries[ev.id] || "").trim().toLowerCase();
-        const filteredClub = sq
-          ? eligibleCards.filter(c => `${c.n} ${c.c} ${c.l} ${c.r} ${c.p.join(" ")}`.toLowerCase().includes(sq))
-          : eligibleCards;
-        const limit = clubScannerShowAll.has(ev.id) ? filteredClub.length : 25;
-        const shownClub = filteredClub.slice(0, limit);
-
-        return `
-          <div class="evo-card">
-            <div class="evo-card-head" onclick="toggleExpandEvo('${escapeAttr(ev.id)}')">
-              <div>
-                <div class="evo-title">${isOpen ? "▾ " : "▸ "}${h(ev.name)}</div>
-                <div class="evo-meta">
-                  ${h(ev.requirements)}<br/>
-                  ${h(ev.upgrades)}${dueTxt ? ` · ${dueTxt}` : ""}
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
-                <span class="cost-tag ${ev.is_free ? "cost-free" : "cost-paid"}">${h(ev.cost)}</span>
-                <span style="font-size:0.71rem;color:var(--muted);">${h(`可行路線：${feasibleCount}/${evaluated.length}`)}</span>
-                ${hasClub ? `<span style="font-size:0.71rem;color:var(--accent);font-weight:700;">🎒 ${h(`倉內合資格：${eligibleCards.length}`)}</span>` : ""}
-              </div>
-            </div>
-            ${isOpen ? `
-              <div class="evo-body">
-                ${displayRoutes.length ? displayRoutes.map((r, rPos) => {
-                  const isBest = !r.blocked && rPos === 0;
-                  return `
-                    <div class="route-box ${isBest ? "best-route" : ""} ${r.blocked ? "blocked-route" : ""}">
-                      <div class="route-head">
-                        <span class="route-label">${h(r.label)}</span>
-                        ${isBest ? `<span class="best-pill">👑 ${h("當前最佳可行路線")}</span>` : ""}
-                        ${r.blocked ? `<span class="blocked-pill">❌ ${h("已用：")}${h(r.blockedNames.join("、"))}</span>` : ""}
-                      </div>
-                      <div class="step-flow">
-                        ${(r.steps || []).map((s, sIdx) => {
-                          const sUsed = used.has(s.evo_id);
-                          return `${sIdx > 0 ? `<span class="step-arrow">→</span>` : ""}<button type="button" class="step-pill ${sUsed ? "step-used" : ""}" title="${h("按此標記為已用／未用")}" onclick="toggleUsedEvo('${escapeAttr(s.evo_id)}')">Step ${sIdx + 1}: ${h(s.name)}${sUsed ? " ❌" : ""}</button>`;
-                        }).join("")}
-                      </div>
-                      ${r.order_warning ? `<div class="order-warn">${h(r.order_warning)}</div>` : ""}
-                      <div class="player-row">
-                        ${(r.players || []).map(p => {
-                          const hit = hasClub ? matchRecPlayerInClub(p, eligibleCards, activePool) : null;
-                          if (hit) {
-                            return `<span class="player-chip in-club">✅ ${h(p)} · ${h("倉內現貨")} (${hit.o})</span>`;
-                          }
-                          return `<span class="player-chip">⭐ ${h(p)}</span>`;
-                        }).join("")}
-                      </div>
-                      ${r.note ? `<div class="route-note">${h(r.note)}</div>` : ""}
-                    </div>
-                  `;
-                }).join("") : `<div class="empty">${h("呢個進化嘅路線都包含你標記為已用嘅步驟，可按右上角「重設已用」或查 FUT.GG。")}</div>`}
-
-                ${hasClub ? `
-                  <div class="club-scanner">
-                    <div class="club-scanner-head" onclick="toggleClubScanner('${escapeAttr(ev.id)}')">
-                      <span>🎒 ${h(`你倉內合資格胚子（共 ${eligibleCards.length} 張）`)}</span>
-                      <span>${scannerOpen ? "▴" : "▾"}</span>
-                    </div>
-                    ${scannerOpen ? `
-                      <div class="club-scanner-body">
-                        <input
-                          id="clubSearch-${escapeAttr(ev.id)}"
-                          class="club-mini-search"
-                          type="search"
-                          value="${escapeAttr(clubScannerQueries[ev.id] || "")}"
-                          placeholder="${h("篩選球員名、球會、聯賽、稀有度...")}"
-                          oninput="setClubScannerQuery('${escapeAttr(ev.id)}', this.value)"
-                        />
-                        ${shownClub.length ? shownClub.map(c => `
-                          <div class="club-card-row">
-                            <span class="club-ovr">${c.o}</span>
-                            <div class="club-card-main">
-                              <div class="club-card-name">
-                                ${escapeHtml(c.n)}
-                                <span class="mini-tag">${escapeHtml(c.p.join(",") || "-")}</span>
-                                ${c.ut ? `<span class="mini-tag ut">${h("不可交易")}</span>` : ""}
-                                ${c.ln ? `<span class="mini-tag loan">${h("租借")}</span>` : ""}
-                              </div>
-                              <div class="club-card-sub">${h([c.r, c.c, c.l].filter(Boolean).join(" · "))}</div>
-                            </div>
-                            <span class="club-price">${c.pr > 0 ? `${c.pr.toLocaleString()} ${h("幣")}` : ""}</span>
-                          </div>
-                        `).join("") : `<div class="empty" style="padding:14px 6px;">${h("目前篩選條件下，你個倉未搵到合資格球員。")}</div>`}
-                        ${filteredClub.length > limit ? `
-                          <button type="button" class="show-more-btn" onclick="showAllClubForEvo('${escapeAttr(ev.id)}')">
-                            ${h(`顯示全部（共 ${filteredClub.length} 張）`)}
-                          </button>
-                        ` : ""}
-                      </div>
-                    ` : ""}
-                  </div>
-                ` : ""}
-
-                <div style="text-align:right;margin-top:8px;">
-                  <a class="ext-link" href="${escapeAttr(ev.url || "https://www.fut.gg/evolutions/")}" target="_blank" rel="noopener">${h("去 FUT.GG 核對冷門卡數值 ↗")}</a>
-                </div>
-              </div>
-            ` : ""}
+      // ===== 上層：重點詳解與連進路線 =====
+      if (visibleFeatured.length) {
+        htmlOut += `
+          <div class="tier-heading">
+            <h3>⭐ ${h("重點詳解與連進路線")}</h3>
+            <span>${h(`共 ${visibleFeatured.length} 個`)}</span>
           </div>
         `;
-      }).join("");
+        htmlOut += visibleFeatured.map(ev => {
+          const isOpen = expandedEvoIds.has(ev.id);
+          const evaluated = (ev.routes || []).map((r, idx) => {
+            const blockedSteps = (r.steps || []).filter(s => used.has(s.evo_id));
+            return { ...r, idx, blocked: blockedSteps.length > 0, blockedNames: blockedSteps.map(s => s.name) };
+          });
+          evaluated.sort((a, b) => Number(a.blocked) - Number(b.blocked) || a.idx - b.idx);
+          const feasibleCount = evaluated.filter(r => !r.blocked).length;
+          const displayRoutes = hideBlockedRoutes ? evaluated.filter(r => !r.blocked) : evaluated;
+          const dueTxt = ev.due ? `${h("截止：")}${formatHKTime(ev.due)}` : "";
+          const eligibleCards = hasClub ? getEligibleClubCardsForEvo(ev, activePool) : [];
+
+          return `
+            <div class="evo-card">
+              <div class="evo-card-head" onclick="toggleExpandEvo('${escapeAttr(ev.id)}')">
+                <div>
+                  <div class="evo-title">${isOpen ? "▾ " : "▸ "}${h(ev.name)}</div>
+                  <div class="evo-meta">
+                    ${h(ev.requirements)}<br/>
+                    ${h(ev.upgrades)}${dueTxt ? ` · ${dueTxt}` : ""}
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+                  <span class="cost-tag ${ev.is_free ? "cost-free" : "cost-paid"}">${h(ev.cost)}</span>
+                  <span style="font-size:0.71rem;color:var(--muted);">${h(`可行路線：${feasibleCount}/${evaluated.length}`)}</span>
+                  ${hasClub ? `<span style="font-size:0.71rem;color:var(--accent);font-weight:700;">🎒 ${h(`倉內合資格：${eligibleCards.length}`)}</span>` : ""}
+                </div>
+              </div>
+              ${isOpen ? `
+                <div class="evo-body">
+                  ${displayRoutes.length ? displayRoutes.map((r, rPos) => {
+                    const isBest = !r.blocked && rPos === 0;
+                    return `
+                      <div class="route-box ${isBest ? "best-route" : ""} ${r.blocked ? "blocked-route" : ""}">
+                        <div class="route-head">
+                          <span class="route-label">${h(r.label)}</span>
+                          ${isBest ? `<span class="best-pill">👑 ${h("當前最佳可行路線")}</span>` : ""}
+                          ${r.blocked ? `<span class="blocked-pill">❌ ${h("已用：")}${h(r.blockedNames.join("、"))}</span>` : ""}
+                        </div>
+                        <div class="step-flow">
+                          ${(r.steps || []).map((s, sIdx) => {
+                            const sUsed = used.has(s.evo_id);
+                            return `${sIdx > 0 ? `<span class="step-arrow">→</span>` : ""}<button type="button" class="step-pill ${sUsed ? "step-used" : ""}" title="${h("按此標記為已用／未用")}" onclick="toggleUsedEvo('${escapeAttr(s.evo_id)}')">Step ${sIdx + 1}: ${h(s.name)}${sUsed ? " ❌" : ""}</button>`;
+                          }).join("")}
+                        </div>
+                        ${r.order_warning ? `<div class="order-warn">${h(r.order_warning)}</div>` : ""}
+                        <div class="player-row">
+                          ${(r.players || []).map(p => {
+                            const hit = hasClub ? matchRecPlayerInClub(p, eligibleCards, activePool) : null;
+                            if (hit) {
+                              return `<span class="player-chip in-club">✅ ${h(p)} · ${h("倉內現貨")} (${hit.o})</span>`;
+                            }
+                            return `<span class="player-chip">⭐ ${h(p)}</span>`;
+                          }).join("")}
+                        </div>
+                        ${r.note ? `<div class="route-note">${h(r.note)}</div>` : ""}
+                      </div>
+                    `;
+                  }).join("") : `<div class="empty">${h("呢個進化嘅路線都包含你標記為已用嘅步驟，可按右上角「重設已用」或查 FUT.GG。")}</div>`}
+
+                  ${renderClubScannerHtml(ev, eligibleCards, hasClub)}
+
+                  <div style="text-align:right;margin-top:8px;">
+                    <a class="ext-link" href="${escapeAttr(ev.url || "https://www.fut.gg/evolutions/")}" target="_blank" rel="noopener">${h("去 FUT.GG 核對冷門卡數值 ↗")}</a>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      // ===== 下層：全部進行中 Evo 總表（輕量齊料版） =====
+      if (visibleCatalog.length) {
+        const sortedCat = [...visibleCatalog].sort((a, b) => Number(used.has(a.id)) - Number(used.has(b.id)));
+        htmlOut += `
+          <div class="tier-heading">
+            <h3>📋 ${h("全部進行中 Evo 總表")}</h3>
+            <span>${h(`共 ${sortedCat.length} 個 · 支援照倉與標記已用`)}</span>
+          </div>
+        `;
+        htmlOut += sortedCat.map(ev => {
+          const isUsed = used.has(ev.id);
+          const eligibleCards = hasClub ? getEligibleClubCardsForEvo(ev, activePool) : [];
+          const st = ev.due ? formatRemaining(ev.due) : null;
+          return `
+            <div class="catalog-card ${isUsed ? "is-used" : ""}">
+              <div class="catalog-top">
+                <div class="catalog-name">
+                  <span class="badge 進化">${h(ev.tag || "進化")}</span>
+                  ${h(ev.name)}
+                </div>
+                <span class="cost-tag ${ev.is_free ? "cost-free" : "cost-paid"}">${h(ev.cost)}</span>
+              </div>
+              <div class="catalog-meta">
+                <div><strong>${h("條件：")}</strong>${h(ev.requirements || "-")}</div>
+                <div><strong>${h("提升：")}</strong>${h(ev.upgrades || "-")}</div>
+              </div>
+              <div class="catalog-foot">
+                <span>${ev.due ? `${h("截止：")}${formatHKTime(ev.due)}${st ? `（${escapeHtml(st.text)}）` : ""}` : h("進行中")}</span>
+                <div class="catalog-actions">
+                  <button type="button" class="mark-used-btn ${isUsed ? "used" : ""}" onclick="toggleUsedEvo('${escapeAttr(ev.id)}')">
+                    ${isUsed ? `❌ ${h("取消已用")}` : `✓ ${h("標記已用")}`}
+                  </button>
+                  <a class="ext-link" href="${escapeAttr(ev.url || "https://www.fut.gg/evolutions/")}" target="_blank" rel="noopener">${h("FUT.GG ↗")}</a>
+                </div>
+              </div>
+              ${renderClubScannerHtml(ev, eligibleCards, hasClub)}
+            </div>
+          `;
+        }).join("");
+      }
+
+      container.innerHTML = htmlOut;
     }
 
     function toggleExpandEvo(evoId) {
@@ -1674,20 +1826,142 @@
       return { text: tr(`仲剩 ${days} 日 ${hrs % 24} 小時`), level: "normal" };
     }
 
+    function nextWeeklyHKT(targetDayOfWeek, targetHour) {
+      // targetDayOfWeek: 0=Sun, 1=Mon, ..., 4=Thu, 6=Sat (in UTC+8)
+      const nowMs = Date.now();
+      const hktNow = new Date(nowMs + 8 * 3600 * 1000);
+      const curDow = hktNow.getUTCDay();
+      let daysAhead = (targetDayOfWeek - curDow + 7) % 7;
+      let y = hktNow.getUTCFullYear();
+      let m = hktNow.getUTCMonth();
+      let d = hktNow.getUTCDate() + daysAhead;
+      let candidateUtc = Date.UTC(y, m, d, targetHour, 0, 0) - 8 * 3600 * 1000;
+      if (candidateUtc <= nowMs) {
+        candidateUtc = Date.UTC(y, m, d + 7, targetHour, 0, 0) - 8 * 3600 * 1000;
+      }
+      return new Date(candidateUtc).toISOString();
+    }
+
+    function getWeeklyRecurringItems() {
+      const dailyIso = new Date(nextDaily0200HKT()).toISOString();
+      return [
+        {
+          id: "weekly-daily-0200",
+          title: "每日 02:00 升級包／登入／每日挑戰刷新",
+          type: "每週固定",
+          due: dailyIso,
+          note: "每日凌晨 2:00 重置每日青銅／白銀／黃金升級與每日登入任務",
+          url: "https://www.fut.gg/sbc/",
+          isAuto: true,
+          isWeekly: true,
+        },
+        {
+          id: "weekly-totw",
+          title: "TOTW 本週最佳球隊換池（逢週四 02:00）",
+          type: "每週固定",
+          due: nextWeeklyHKT(4, 2),
+          note: "上一週黑卡下架並上架新一週 TOTW，留意手頭 TOTW 包開包時機",
+          url: "https://www.fut.gg/players/",
+          isAuto: true,
+          isWeekly: true,
+        },
+        {
+          id: "weekly-dr",
+          title: "Division Rivals（DR）每週獎勵派發（逢週四 16:00）",
+          type: "每週固定",
+          due: nextWeeklyHKT(4, 16),
+          note: "截數前確認已打夠每週積分升級獎勵（冬令時間香港 16:00）",
+          url: "https://www.ea.com/ea-sports-fc/ultimate-team/web-app/",
+          isAuto: true,
+          isWeekly: true,
+        },
+        {
+          id: "weekly-promo",
+          title: "週末新活動／主題換池（逢週六 02:00）",
+          type: "每週固定",
+          due: nextWeeklyHKT(6, 2),
+          note: "每週五晚深夜 02:00 切換新 Promo 卡池並開放週末相關任務",
+          url: "https://www.fut.gg/expiring-soon/",
+          isAuto: true,
+          isWeekly: true,
+        },
+        {
+          id: "weekly-sb",
+          title: "Squad Battles（SB）每週獎勵派發（逢週日 16:00）",
+          type: "每週固定",
+          due: nextWeeklyHKT(0, 16),
+          note: "截數前清埋 12 場計分賽拎每週獎勵包（冬令時間香港 16:00）",
+          url: "https://www.ea.com/ea-sports-fc/ultimate-team/web-app/",
+          isAuto: true,
+          isWeekly: true,
+        },
+      ];
+    }
+
+    function toggleWeeklySwitch() {
+      showWeekly = !showWeekly;
+      localStorage.setItem(STORAGE_KEYS.SHOW_WEEKLY, String(showWeekly));
+      renderReminders();
+    }
+
     function renderReminders() {
       const autoDone = getAutoDoneMap();
       const autoList = feedData.expiring || [];
+      const seenNorm = new Set();
+      const combinedAuto = [];
+
+      const pushUnique = (item) => {
+        const nk = normalizeName(item.title).replace(/\s+/g, "");
+        if (!nk || seenNorm.has(nk)) return;
+        seenNorm.add(nk);
+        combinedAuto.push({ ...item, isAuto: true, done: Boolean(autoDone[item.id]) });
+      };
+
+      // 1. Cloud auto-expiring items
+      autoList.forEach(pushUnique);
+
+      // 2. Auto-sync ALL Evos (both tiers) into Expiring Reminders if not already listed
+      [...(feedData.evos || []), ...(feedData.all_evos || [])].forEach(ev => {
+        if (!ev.due) return;
+        const costLbl = ev.is_free ? "免費" : (ev.cost || "付費");
+        pushUnique({
+          id: `evo-exp-${ev.id}`,
+          title: `${ev.name} 進化`,
+          type: "進化",
+          due: ev.due,
+          note: `${costLbl}｜${ev.requirements || ""}`,
+          url: ev.url || "https://www.fut.gg/evolutions/",
+        });
+      });
+
+      // 3. Weekly recurring schedule (controlled by independent toggle)
+      const weeklyItems = showWeekly ? getWeeklyRecurringItems().map(w => ({ ...w, done: Boolean(autoDone[w.id]) })) : [];
+
       const merged = [
-        ...autoList.map(x => ({ ...x, isAuto: true, done: Boolean(autoDone[x.id]) })),
+        ...combinedAuto,
+        ...weeklyItems,
         ...getManualReminders().map(x => ({ ...x, isAuto: false })),
       ].sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.due) - new Date(b.due));
+
+      // Update weekly switch button UI
+      const wBtn = document.getElementById("btnWeeklySwitch");
+      if (wBtn) {
+        wBtn.className = `switch-btn ${showWeekly ? "on" : ""}`;
+        wBtn.innerHTML = `<span class="sw-dot"></span>🔁 ${h("每週固定時間表")}：${h(showWeekly ? "開" : "關")}`;
+      }
 
       const activeList = merged.filter(r => !r.done && formatRemaining(r.due).level !== "expired");
       const countEl = document.getElementById("remCount");
       if (countEl) countEl.textContent = activeList.length ? `(${activeList.length})` : "";
 
+      const statsEl = document.getElementById("expTotalStats");
+      if (statsEl) {
+        statsEl.textContent = tr(`追蹤中：${activeList.length} 項`);
+      }
+
+      // Top urgent banner excludes recurring daily 02:00 so real expiring SBCs/Evos stand out
       const urgents = merged.filter(r => {
-        if (r.done) return false;
+        if (r.done || r.isWeekly) return false;
         const ms = new Date(r.due).getTime() - Date.now();
         return ms > 0 && ms <= 48 * 3600 * 1000;
       });
@@ -1701,10 +1975,18 @@
         banner.style.display = "none";
       }
 
-      const filtered = merged.filter(r => currentExpType === "全部" || r.type === currentExpType);
+      const rq = (document.getElementById("expSearchInput")?.value || "").trim().toLowerCase();
+      const filtered = merged.filter(r => {
+        const typeOk = currentExpType === "全部" || r.type === currentExpType;
+        if (!typeOk) return false;
+        if (!rq) return true;
+        const hay = `${r.title} ${r.note || ""} ${r.type} ${tr(r.title)} ${tr(r.note || "")}`.toLowerCase();
+        return hay.includes(rq);
+      });
+
       const container = document.getElementById("reminderList");
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty">${h("暫時未有呢個分類嘅到期項目。")}</div>`;
+        container.innerHTML = `<div class="empty">${h("暫時未有符合條件嘅到期項目。")}</div>`;
         return;
       }
 
@@ -1713,6 +1995,7 @@
         const cls = r.done ? "done" : (st.level === "urgent" || st.level === "expired" ? "urgent" : (st.level === "soon" ? "soon" : ""));
         const timeCls = st.level === "urgent" || st.level === "expired" ? "urgent-txt" : (st.level === "soon" ? "soon-txt" : "");
         const toggleFn = r.isAuto ? `toggleAutoDone('${escapeAttr(r.id)}')` : `toggleManualDone('${escapeAttr(r.id)}')`;
+        const srcTag = r.isWeekly ? "固定" : (r.isAuto ? "自動" : "自訂");
         return `
           <div class="rem-item ${cls}">
             <div class="rem-left ${r.done ? "done-text" : ""}">
@@ -1720,7 +2003,7 @@
               <div>
                 <div class="rem-title">
                   <span class="badge ${escapeAttr(r.type)}">${h(r.type)}</span>
-                  <span class="badge-auto">${h(r.isAuto ? "自動" : "自訂")}</span>
+                  <span class="badge-auto">${h(srcTag)}</span>
                   ${h(r.title)}
                 </div>
                 ${r.note ? `<div class="rem-note">${h(r.note)}</div>` : ""}
@@ -1836,6 +2119,9 @@
       applyLangUI();
     });
     document.getElementById("searchInput").addEventListener("input", renderLeaks);
+    document.getElementById("evoSearchInput").addEventListener("input", renderEvos);
+    document.getElementById("expSearchInput").addEventListener("input", renderReminders);
+    document.getElementById("btnWeeklySwitch").addEventListener("click", toggleWeeklySwitch);
     document.getElementById("refreshBtn").addEventListener("click", () => {
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.getRegistration().then(r => r && r.update().catch(() => {}));

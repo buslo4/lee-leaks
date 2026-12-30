@@ -3,6 +3,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -12,8 +13,17 @@ from email.utils import parsedate_to_datetime
 HKT = timezone(timedelta(hours=8))
 DATA_FILE = "leaks.json"
 MAX_ITEMS = 60
+MAX_EXPIRING = 45
 BATCH_LIMIT = 15
-META_SYNC_INTERVAL_MIN = 115  # Full search sync every ~2 hours (instant during 02:00-02:45 HKT or manual dispatch)
+
+# Quota-smart meta sync interval: 150 mins off-peak, 85 mins peak (22:00-04:00 HKT), instant on 02:00-02:45 or manual dispatch
+META_SYNC_OFFPEAK_MIN = 150
+META_SYNC_PEAK_MIN = 85
+
+VALID_POS_SET = {
+    "GK", "RB", "RWB", "CB", "LB", "LWB",
+    "CDM", "CM", "CAM", "RM", "LM", "RW", "LW", "CF", "ST", "ANY"
+}
 
 FEEDS = [
     (
@@ -41,7 +51,7 @@ HEADERS = {
 
 def load_existing_data():
     default = {
-        "version": "5.0",
+        "version": "6.0",
         "updated_at": "",
         "last_meta_sync": "",
         "status": "",
@@ -50,6 +60,7 @@ def load_existing_data():
         "daily_brief": {"date": "", "bullets": []},
         "items": [],
         "evos": [],
+        "all_evos": [],
         "expiring": [],
     }
     if not os.path.exists(DATA_FILE):
@@ -90,6 +101,11 @@ def parse_date(raw_date: str) -> str:
         return datetime.now(HKT).isoformat()
 
 
+def normalize_key(text: str) -> str:
+    s = re.sub(r"\([^)]*\)", "", str(text or "")).lower()
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", s)
+
+
 def guess_category(text: str) -> str:
     t = (text or "").lower()
     if "sbc" in t:
@@ -113,8 +129,30 @@ def guess_reliability(source: str, text: str) -> str:
     return "高可信流出"
 
 
+def parse_evo_constraints(row: dict, req_text: str):
+    max_ovr = row.get("max_ovr")
+    try:
+        max_ovr = int(max_ovr) if max_ovr is not None else None
+    except Exception:
+        max_ovr = None
+    if max_ovr is None:
+        m_ovr = re.search(r"(?:≤|<=|max\s*ovr|總評[^0-9]{0,6})(\d{2})", req_text, re.IGNORECASE)
+        max_ovr = int(m_ovr.group(1)) if m_ovr else 86
+
+    raw_pos = row.get("positions")
+    positions = []
+    if isinstance(raw_pos, list):
+        positions = [str(p).strip().upper() for p in raw_pos if str(p).strip().upper() in VALID_POS_SET]
+    if not positions:
+        if "任何" in req_text or "ANY" in req_text.upper():
+            positions = ["ANY"]
+        else:
+            found_pos = re.findall(r"\b(GK|RWB|LWB|RB|CB|LB|CDM|CAM|CM|RM|LM|RW|LW|CF|ST)\b", req_text.upper())
+            positions = list(dict.fromkeys(found_pos)) or ["ANY"]
+    return max_ovr, positions
+
+
 def extract_json_payload(raw_text: str):
-    """Robustly extract JSON array or object even when wrapped in markdown fences or prose."""
     text = (raw_text or "").strip()
     if not text:
         return None
@@ -152,7 +190,7 @@ def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True)
 
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25},
+        "generationConfig": {"temperature": 0.2},
     }
     if use_search:
         payload["tools"] = [{"google_search": {}}]
@@ -173,7 +211,7 @@ def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True)
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=65) as resp:
+            with urllib.request.urlopen(req, timeout=75) as resp:
                 res_json = json.loads(resp.read().decode("utf-8"))
             parts = res_json.get("candidates", [{}])[0].get("content", {}).get("parts", [])
             text_out = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
@@ -190,6 +228,18 @@ def call_gemini(prompt: str, use_search: bool = False, expect_json: bool = True)
 
     print(f"[ERROR] All Gemini endpoints failed. Last error: {last_err}")
     return None
+
+
+def fetch_page_hint(url: str, max_chars: int = 1600) -> str:
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            cleaned = clean_html(resp.read().decode("utf-8", errors="ignore"))
+        if any(k in cleaned for k in ("FC 27", "SBC", "Evolution", "Expiring")):
+            return cleaned[:max_chars]
+    except Exception:
+        pass
+    return ""
 
 
 def fetch_rss(source_name: str, url: str):
@@ -317,7 +367,7 @@ def translate_with_gemini(new_entries):
 
 def should_run_meta_sync(last_meta_sync: str, now_hkt: datetime) -> bool:
     if os.environ.get("FORCE_FULL_SYNC", "").lower() == "true":
-        print("[INFO] FORCE_FULL_SYNC=true -> running full metadata sync.")
+        print("[INFO] FORCE_FULL_SYNC=true -> running full v6 metadata sync.")
         return True
     if not last_meta_sync:
         return True
@@ -329,42 +379,73 @@ def should_run_meta_sync(last_meta_sync: str, now_hkt: datetime) -> bool:
 
     # Right after EA daily 02:00 HKT drop (02:00 - 02:45), refresh if > 25 mins old
     if now_hkt.hour == 2 and now_hkt.minute <= 45 and diff_min >= 25:
-        print(f"[INFO] Daily 02:00 HKT drop window (last sync {diff_min:.0f}m ago) -> running full metadata sync.")
+        print(f"[INFO] Daily 02:00 HKT drop window (last sync {diff_min:.0f}m ago) -> running full sync.")
         return True
 
-    if diff_min >= META_SYNC_INTERVAL_MIN:
-        print(f"[INFO] Last meta sync was {diff_min:.0f}m ago -> running full metadata sync.")
+    is_peak = now_hkt.hour >= 22 or now_hkt.hour <= 4
+    threshold = META_SYNC_PEAK_MIN if is_peak else META_SYNC_OFFPEAK_MIN
+    if diff_min >= threshold:
+        print(f"[INFO] Last meta sync was {diff_min:.0f}m ago (threshold {threshold}m) -> running full sync.")
         return True
 
-    print(f"[INFO] Quota-saver: skipping heavy search sync (last sync {diff_min:.0f}m ago).")
+    print(f"[INFO] Quota-saver: skipping heavy search sync (last sync {diff_min:.0f}m ago, threshold {threshold}m).")
     return False
 
 
-def fetch_maintenance_events_and_expiring(existing_data, now_hkt: datetime):
-    """Single combined Google Search call to update EA maintenance alert, major promo countdowns, and expiring SBC/Evo/Objectives."""
-    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+def clean_expiring_rows(raw_list, default_type: str, default_url: str, now_hkt: datetime):
+    valid_types = {"SBC", "進化", "任務", "活動"}
+    out = []
+    if not isinstance(raw_list, list):
+        return out
+    for row in raw_list:
+        if not isinstance(row, dict):
+            continue
+        title = (row.get("title") or "").strip()
+        due_raw = (row.get("due") or "").strip()
+        if not title or not due_raw:
+            continue
+        due_iso = parse_date(due_raw)
+        try:
+            if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
+                continue
+        except Exception:
+            continue
+        t = row.get("type", default_type)
+        if t not in valid_types:
+            t = default_type
+        slug = row.get("id") or hashlib.sha256(f"{title}-{due_iso}".encode()).hexdigest()[:10]
+        out.append({
+            "id": f"auto-{slug}" if not str(slug).startswith(("auto-", "exp-", "evo-")) else str(slug),
+            "title": title,
+            "type": t,
+            "due": due_iso,
+            "note": (row.get("note") or "").strip()[:60],
+            "url": (row.get("url") or default_url).strip(),
+        })
+    return out
 
-    extra_hint = ""
-    try:
-        req = urllib.request.Request("https://www.fut.gg/expiring-soon/", headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            cleaned = clean_html(resp.read().decode("utf-8", errors="ignore"))[:2500]
-        if "FC 27" in cleaned or "SBC" in cleaned:
-            extra_hint = f"\n參考摘要（FUT.GG）：\n{cleaned[:1400]}\n"
-    except Exception:
-        pass
+
+# ===== Search Call 1: Maintenance + Major Events + Comprehensive Active SBCs =====
+def fetch_maintenance_events_and_sbcs(existing_data, now_hkt: datetime):
+    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+    hint = fetch_page_hint("https://www.fut.gg/sbc/category/expiring-soon/", 1400)
+    hint_block = f"\n參考摘要（FUT.GG SBC）：\n{hint}\n" if hint else ""
 
     prompt = (
         f"現在香港時間係 {now_str} (UTC+8)。\n"
-        "請用 Google Search 幫 EA Sports FC 27 Ultimate Team 查三件事並合併輸出一個 JSON Object：\n"
-        "A) maintenance：查 @EASFCDirect 或 EA 官方喺未來 48 小時內有冇宣布停機維護（Scheduled Maintenance）。冇就設 active=false；有就填 active=true、title、window（香港時間段）、note、url。\n"
-        "B) events：列出 2 個最接近且尚未開始或即將切換嘅 FC 27 大型主題活動倒數（例如下一個 Promo、TOTY 預熱／TOTY，target 用 ISO 8601 香港時間如 '2027-01-02T02:00:00+08:00'）。\n"
-        "C) expiring：列出未來 1 至 21 日內未過期、最值得留意嘅 6 至 12 個 SBC、進化、任務或活動（due 用 ISO 8601 香港時間；type 從 ['SBC','進化','任務','活動'] 揀；用香港廣東話寫 title 同 35 字內 note）。\n"
-        "只輸出純 JSON Object，格式嚴格如下：\n"
+        "請用 Google Search 幫 EA Sports FC 27 Ultimate Team 全面搜查並合併輸出 JSON Object：\n"
+        "A) maintenance：查 @EASFCDirect 或 EA 官方未來 48 小時有冇宣布停機維護。冇就 active=false；有就填 active=true、title、window（香港時間）、note、url。\n"
+        "B) events：列出 2 至 3 個最接近、尚未開始或即將切換嘅 FC 27 大型事件（如 TOTW、下個 Promo、TOTY 預熱／TOTY，target 用 ISO 8601 香港時間如 '2027-01-02T02:00:00+08:00'）。\n"
+        "C) sbcs：盡量搜齊目前遊戲入面【尚未過期】嘅所有重要 SBC（目標 12 至 20 項），必須涵蓋：\n"
+        "   - 進行中嘅球員 SBC（Promo 球員、POTM、Flashback、Showdown 等）\n"
+        "   - Icon / Hero 球員或賭博升級包 SBC\n"
+        "   - 限時挑戰包（Challenge）、可交易包同熱門升級 SBC（如 83x10、85+、TOTW 升級）\n"
+        "   規則：due 換算成 ISO 8601 香港時間（EA 每日刷新多為英國 18:00 = 香港翌日 02:00）；用香港廣東話寫 title（含評分）同 30 字內簡短 note。\n"
+        "只輸出純 JSON Object：\n"
         '{"maintenance":{"active":false,"title":"","window":"","note":"","url":"https://x.com/EASFCDirect"},'
         '"events":[{"id":"evt-1","name":"活動名","target":"2027-01-02T02:00:00+08:00"}],'
-        '"expiring":[{"id":"slug","title":"...","type":"SBC","due":"2027-01-04T02:00:00+08:00","note":"...","url":"https://www.fut.gg/expiring-soon/"}]}'
-        f"{extra_hint}"
+        '"sbcs":[{"id":"slug","title":"...","type":"SBC","due":"2027-01-04T02:00:00+08:00","note":"...","url":"https://www.fut.gg/sbc/category/expiring-soon/"}]}'
+        f"{hint_block}"
     )
 
     text_out = call_gemini(prompt, use_search=True, expect_json=False)
@@ -372,10 +453,9 @@ def fetch_maintenance_events_and_expiring(existing_data, now_hkt: datetime):
 
     maintenance = existing_data.get("maintenance", {"active": False, "title": "", "window": "", "note": "", "url": "https://x.com/EASFCDirect"})
     events = existing_data.get("events", [{"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"}])
-    expiring = existing_data.get("expiring", [])
+    sbcs = []
 
     if isinstance(parsed, dict):
-        # 1. Maintenance
         m_obj = parsed.get("maintenance")
         if isinstance(m_obj, dict):
             maintenance = {
@@ -386,11 +466,10 @@ def fetch_maintenance_events_and_expiring(existing_data, now_hkt: datetime):
                 "url": (m_obj.get("url") or "https://x.com/EASFCDirect").strip(),
             }
 
-        # 2. Events (always prepend daily 02:00 refresh)
         ev_raw = parsed.get("events")
         if isinstance(ev_raw, list) and ev_raw:
             new_events = [{"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"}]
-            for ev in ev_raw[:3]:
+            for ev in ev_raw[:4]:
                 if not isinstance(ev, dict):
                     continue
                 name = (ev.get("name") or "").strip()
@@ -410,55 +489,10 @@ def fetch_maintenance_events_and_expiring(existing_data, now_hkt: datetime):
             if len(new_events) > 1:
                 events = new_events
 
-        # 3. Expiring
-        exp_raw = parsed.get("expiring")
-        valid_types = {"SBC", "進化", "任務", "活動"}
-        if isinstance(exp_raw, list) and exp_raw:
-            cleaned_exp = []
-            seen = set()
-            for row in exp_raw:
-                if not isinstance(row, dict):
-                    continue
-                title = (row.get("title") or "").strip()
-                due_raw = (row.get("due") or "").strip()
-                if not title or not due_raw:
-                    continue
-                due_iso = parse_date(due_raw)
-                try:
-                    if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
-                        continue
-                except Exception:
-                    continue
-                t = row.get("type", "SBC")
-                if t not in valid_types:
-                    t = "SBC"
-                slug = row.get("id") or hashlib.sha256(f"{title}-{due_iso}".encode()).hexdigest()[:10]
-                if slug in seen:
-                    continue
-                seen.add(slug)
-                cleaned_exp.append({
-                    "id": f"auto-{slug}",
-                    "title": title,
-                    "type": t,
-                    "due": due_iso,
-                    "note": (row.get("note") or "").strip(),
-                    "url": (row.get("url") or "https://www.fut.gg/expiring-soon/").strip(),
-                })
-            if cleaned_exp:
-                cleaned_exp.sort(key=lambda x: x["due"])
-                expiring = cleaned_exp[:15]
+        sbcs = clean_expiring_rows(parsed.get("sbcs"), "SBC", "https://www.fut.gg/sbc/category/expiring-soon/", now_hkt)
+        print(f"[OK] Search Call 1 found {len(sbcs)} active SBCs.")
 
-    # Always prune already expired items from fallback list
-    pruned_exp = []
-    for item in expiring:
-        try:
-            if datetime.fromisoformat(item["due"]) >= now_hkt - timedelta(hours=6):
-                pruned_exp.append(item)
-        except Exception:
-            continue
-    pruned_exp.sort(key=lambda x: x.get("due", ""))
-
-    # Prune expired events while keeping daily_0200
+    # Prune expired events while preserving daily_0200
     pruned_ev = []
     for ev in events:
         if ev.get("type") == "daily_0200":
@@ -472,23 +506,44 @@ def fetch_maintenance_events_and_expiring(existing_data, now_hkt: datetime):
     if not any(e.get("type") == "daily_0200" for e in pruned_ev):
         pruned_ev.insert(0, {"id": "evt-daily", "name": "EA 每日刷新", "type": "daily_0200"})
 
-    return maintenance, pruned_ev, pruned_exp
+    return maintenance, pruned_ev, sbcs
 
 
-def fetch_evo_recommendations(existing_evos, now_hkt: datetime):
-    """Uses Google Search to refresh active FC 27 Evolutions with multi-step chain + fallback routes."""
+# ===== Search Call 2: Active Objectives, Live Cups, Rush & Promo Deadlines =====
+def fetch_objectives_and_promos(now_hkt: datetime):
     now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
     prompt = (
         f"現在香港時間係 {now_str} (UTC+8)。\n"
-        "請用 Google Search 查詢 EA Sports FC 27 Ultimate Team（如 FUT.GG Evolutions / FUTBIN）目前未過期、最熱門嘅 4 至 6 個進化（Evolutions），同時包含免費同付費進化。\n"
-        "為每個進化提供 2 至 3 條推薦路線（routes）：\n"
-        "- 第 1 條係最理想嘅連進鏈（例如 Step 1 → Step 2）或最佳單進；\n"
-        "- 第 2 條必須係『如果玩家已用走其中一個中途 Evo』嘅單食或替代路線，方便 App 剔走已用 Evo 後自動切換最佳替代！\n"
-        "- 若路線有 2 步以上，必須寫出防呆警句 order_warning（提醒先後次序免鎖死 0 金技或評分上限）。\n"
-        "- 同一條進化鏈用到嘅同一個進化，請保持相同 evo_id（小寫英文加連字號，例如 'evo-frost-layer'）。\n"
-        "- 全文用香港廣東話，只輸出純 JSON Array：\n"
-        "- 必須為每個進化準確提供 max_ovr（整數上限，如 83、85、86）同 positions（英文位置代碼陣列，如 ['CB']、['LB','RB','CB']、['ST','LW','RW']，不限位置寫 ['ANY']），方便 App 照倉篩選。\n"
-        '[{"id":"evo-slug","name":"中文名 (English Name)","is_free":true,"cost":"免費 或 50,000 幣","max_ovr":83,"positions":["CB"],"requirements":"總評/位置/金技條件","upgrades":"主要提升與金技","due":"2027-01-10T02:00:00+08:00","url":"https://www.fut.gg/evolutions/","routes":[{"id":"r-1","label":"路線名稱","steps":[{"evo_id":"evo-slug","name":"簡稱"}],"order_warning":"⚠️ 先後次序提醒（單步留空）","players":["球員1","球員2","球員3"],"note":"簡短廣東話點評"}]}]'
+        "請用 Google Search 專門搜查 EA Sports FC 27 Ultimate Team（包括 FUT.GG、FUTBIN、EA 官方）目前【尚未過期】嘅限時任務（Objectives）、友誼賽盃賽（Live Friendlies / Cup）、Rush 限時獎勵、賽季進度（Season Ladder）同主題活動下架時間（目標 8 至 14 項）。\n"
+        "規則：\n"
+        "1. 唔好重複普通 SBC，專注搵 Objectives 免費球員任務、登入獎勵、Cup 任務、Rush 獎勵、賽季結束及主題活動切換時間。\n"
+        "2. type 必須係 '任務' 或 '活動'；due 換算成 ISO 8601 香港時間（如 '2027-01-02T02:00:00+08:00'）。\n"
+        "3. 用香港廣東話寫 title 同 30 字內 note（講清獎勵係乜卡、卡包或進化代幣）。\n"
+        "只輸出純 JSON Array：\n"
+        '[{"id":"slug","title":"...","type":"任務","due":"2027-01-05T02:00:00+08:00","note":"...","url":"https://www.fut.gg/objectives/"}]'
+    )
+    text_out = call_gemini(prompt, use_search=True, expect_json=False)
+    parsed = extract_json_payload(text_out) if text_out else None
+    objs = clean_expiring_rows(parsed, "任務", "https://www.fut.gg/objectives/", now_hkt)
+    print(f"[OK] Search Call 2 found {len(objs)} active Objectives/Promos.")
+    return objs
+
+
+# ===== Search Call 3: Featured Evos (Upper Tier: 5-7 hot Evos with multi-step chain routes) =====
+def fetch_featured_evos(existing_evos, now_hkt: datetime):
+    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+    prompt = (
+        f"現在香港時間係 {now_str} (UTC+8)。\n"
+        "請用 Google Search 查詢 EA Sports FC 27 Ultimate Team（如 FUT.GG Evolutions / FUTBIN）目前未過期、最值得做嘅 5 至 7 個【重點熱門進化（Featured Evolutions）】（同時涵蓋免費同付費大熱進化）。\n"
+        "為每個重點進化提供 2 至 3 條推薦路線（routes）：\n"
+        "- 第 1 條係最理想嘅連進鏈（如 Step 1 → Step 2）或最佳單進；\n"
+        "- 第 2 條必須係『如果玩家已用走其中一個中途 Evo』嘅單食或替代路線；\n"
+        "- 2 步以上必須寫防呆警句 order_warning（提醒先後次序免鎖死 0 金技或總評上限）；\n"
+        "- 同一條進化鏈用到嘅同一個進化保持相同 evo_id（小寫英文連字號）；\n"
+        "- 必須提供準確 max_ovr（整數如 83、85、86）同 positions（英文位置陣列如 ['CB']、['LB','RB','CB']、不限寫 ['ANY']）；\n"
+        "- 全文用香港廣東話、全服大眾通用寫法（勿針對特定個人陣容）。\n"
+        "只輸出純 JSON Array：\n"
+        '[{"id":"evo-slug","name":"中文名 (English Name)","is_free":true,"cost":"免費 或 50,000 幣","max_ovr":83,"positions":["CB"],"requirements":"總評/位置/金技條件","upgrades":"主要提升與金技","due":"2027-01-10T02:00:00+08:00","url":"https://www.fut.gg/evolutions/","routes":[{"id":"r-1","label":"路線名稱","steps":[{"evo_id":"evo-slug","name":"簡稱"}],"order_warning":"⚠️ 先後次序提醒（單步留空）","players":["82 普金 PlayerA","84 特殊 PlayerB"],"note":"簡短廣東話點評"}]}]'
     )
 
     text_out = call_gemini(prompt, use_search=True, expect_json=False)
@@ -496,7 +551,7 @@ def fetch_evo_recommendations(existing_evos, now_hkt: datetime):
 
     if isinstance(parsed, list) and parsed:
         valid_evos = []
-        for row in parsed[:6]:
+        for row in parsed[:8]:
             if not isinstance(row, dict) or not row.get("name"):
                 continue
             evo_id = (row.get("id") or hashlib.sha256(row["name"].encode()).hexdigest()[:10]).strip()
@@ -523,27 +578,15 @@ def fetch_evo_recommendations(existing_evos, now_hkt: datetime):
                 })
             if not routes:
                 continue
-            due_iso = parse_date(row.get("due") or "") if row.get("due") else ""
             req_text = (row.get("requirements") or "").strip()
-            max_ovr = row.get("max_ovr")
-            try:
-                max_ovr = int(max_ovr) if max_ovr is not None else None
-            except Exception:
-                max_ovr = None
-            if max_ovr is None:
-                m_ovr = re.search(r"(?:≤|<=|max\s*ovr|總評[^0-9]{0,6})(\d{2})", req_text, re.IGNORECASE)
-                max_ovr = int(m_ovr.group(1)) if m_ovr else 86
-            raw_pos = row.get("positions")
-            valid_pos_set = {"GK", "RB", "RWB", "CB", "LB", "LWB", "CDM", "CM", "CAM", "RM", "LM", "RW", "LW", "CF", "ST", "ANY"}
-            positions = []
-            if isinstance(raw_pos, list):
-                positions = [str(p).strip().upper() for p in raw_pos if str(p).strip().upper() in valid_pos_set]
-            if not positions:
-                if "任何" in req_text or "ANY" in req_text.upper():
-                    positions = ["ANY"]
-                else:
-                    found_pos = re.findall(r"\b(GK|RWB|LWB|RB|CB|LB|CDM|CAM|CM|RM|LM|RW|LW|CF|ST)\b", req_text.upper())
-                    positions = list(dict.fromkeys(found_pos)) or ["ANY"]
+            max_ovr, positions = parse_evo_constraints(row, req_text)
+            due_iso = parse_date(row.get("due") or "") if row.get("due") else ""
+            if due_iso:
+                try:
+                    if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
+                        continue
+                except Exception:
+                    pass
             valid_evos.append({
                 "id": evo_id,
                 "name": row["name"].strip(),
@@ -558,20 +601,148 @@ def fetch_evo_recommendations(existing_evos, now_hkt: datetime):
                 "routes": routes,
             })
         if valid_evos:
-            print(f"[OK] Refreshed {len(valid_evos)} Evo recommendations.")
+            print(f"[OK] Search Call 3 found {len(valid_evos)} featured Evos.")
             return valid_evos
 
-    print(f"[INFO] Keeping {len(existing_evos or [])} existing Evo recommendations.")
+    print(f"[INFO] Keeping {len(existing_evos or [])} existing featured Evos.")
     return existing_evos or []
 
 
+# ===== Search Call 4: Full Active Evos Catalog (Lower Tier: 12-22 lightweight active Evos) =====
+def fetch_all_active_evos_catalog(featured_evos, existing_all_evos, now_hkt: datetime):
+    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+    hint = fetch_page_hint("https://www.fut.gg/evolutions/", 1500)
+    hint_block = f"\n參考摘要（FUT.GG Evolutions）：\n{hint}\n" if hint else ""
+
+    featured_names = [e.get("name", "") for e in (featured_evos or [])]
+    skip_note = f"以下重點 Evo 已經喺上層列出，請盡量補充其餘未過期嘅進化：{', '.join(featured_names)}\n" if featured_names else ""
+
+    prompt = (
+        f"現在香港時間係 {now_str} (UTC+8)。\n"
+        "請用 Google Search 全面列出 EA Sports FC 27 Ultimate Team（FUT.GG / FUTBIN）目前所有【進行中、未過期】嘅實戰進化（Evolutions），目標 12 至 22 個，涵蓋免費、付費、閃電（Flash）、金銀技（PlayStyle / PlayStyle+）、花式/逆足、任務解鎖等（純外觀換色 Cosmetic 可省略或只列免費）。\n"
+        f"{skip_note}"
+        "採用輕量格式（唔需要 routes 陣列）以確保輸出齊全：\n"
+        "- 每個項目必填：id、name（中英對照）、tag（從 '強化'/'金銀技'/'閃電'/'任務進化'/'升級' 揀）、is_free、cost、max_ovr（整數）、positions（英文代碼陣列，不限寫 ['ANY']）、requirements（精簡條件）、upgrades（精簡提升與金銀技）、due（ISO 8601 香港時間）、url。\n"
+        "只輸出純 JSON Array：\n"
+        '[{"id":"evo-slug","name":"中文名 (English Name)","tag":"強化","is_free":true,"cost":"免費","max_ovr":85,"positions":["CM","CDM"],"requirements":"總評 ≤ 85 · CM/CDM · 最多 1 金技","upgrades":"升至 87 · 補強傳球與體力 · 加銀直塞","due":"2027-01-12T02:00:00+08:00","url":"https://www.fut.gg/evolutions/"}]'
+        f"{hint_block}"
+    )
+
+    text_out = call_gemini(prompt, use_search=True, expect_json=False)
+    parsed = extract_json_payload(text_out) if text_out else None
+
+    feat_ids = {e.get("id") for e in (featured_evos or [])}
+    feat_keys = {normalize_key(e.get("name", "")) for e in (featured_evos or [])}
+
+    if isinstance(parsed, list) and parsed:
+        catalog = []
+        seen_keys = set(feat_keys)
+        for row in parsed[:25]:
+            if not isinstance(row, dict) or not row.get("name"):
+                continue
+            name = row["name"].strip()
+            nk = normalize_key(name)
+            evo_id = (row.get("id") or hashlib.sha256(name.encode()).hexdigest()[:10]).strip()
+            if evo_id in feat_ids or nk in seen_keys:
+                continue
+            due_iso = parse_date(row.get("due") or "") if row.get("due") else ""
+            if due_iso:
+                try:
+                    if datetime.fromisoformat(due_iso) < now_hkt - timedelta(hours=6):
+                        continue
+                except Exception:
+                    pass
+            seen_keys.add(nk)
+            req_text = (row.get("requirements") or "").strip()
+            max_ovr, positions = parse_evo_constraints(row, req_text)
+            catalog.append({
+                "id": evo_id,
+                "name": name,
+                "tag": (row.get("tag") or "強化").strip(),
+                "is_free": bool(row.get("is_free", True)),
+                "cost": (row.get("cost") or ("免費" if row.get("is_free", True) else "付費")).strip(),
+                "max_ovr": max_ovr,
+                "positions": positions,
+                "requirements": req_text,
+                "upgrades": (row.get("upgrades") or "").strip(),
+                "due": due_iso,
+                "url": (row.get("url") or "https://www.fut.gg/evolutions/").strip(),
+            })
+        if catalog:
+            catalog.sort(key=lambda x: (not x["is_free"], x.get("due") or "9999"))
+            print(f"[OK] Search Call 4 found {len(catalog)} additional active Evos for full catalog.")
+            return catalog
+
+    # Fallback: keep non-expired existing catalog items not in featured
+    kept = []
+    for ev in existing_all_evos or []:
+        if ev.get("id") in feat_ids or normalize_key(ev.get("name", "")) in feat_keys:
+            continue
+        if ev.get("due"):
+            try:
+                if datetime.fromisoformat(ev["due"]) < now_hkt - timedelta(hours=6):
+                    continue
+            except Exception:
+                pass
+        kept.append(ev)
+    print(f"[INFO] Kept {len(kept)} existing catalog Evos.")
+    return kept
+
+
+def merge_expiring_lists(sbcs, objectives, featured_evos, catalog_evos, existing_expiring, now_hkt: datetime):
+    """Combines SBCs + Objectives + all Evos (featured & catalog), deduplicates cleanly, preserves valid fallbacks."""
+    combined = []
+    seen_keys = set()
+
+    def add_item(item):
+        nk = normalize_key(item.get("title", ""))
+        if not nk or nk in seen_keys:
+            return
+        try:
+            if datetime.fromisoformat(item["due"]) < now_hkt - timedelta(hours=6):
+                return
+        except Exception:
+            return
+        seen_keys.add(nk)
+        combined.append(item)
+
+    # 1. Fresh SBCs & Objectives/Promos first
+    for item in sbcs:
+        add_item(item)
+    for item in objectives:
+        add_item(item)
+
+    # 2. Auto-sync ALL Evos (both tiers) into Expiring Reminders
+    for ev in (featured_evos or []) + (catalog_evos or []):
+        due_iso = ev.get("due")
+        if not due_iso:
+            continue
+        cost_prefix = "免費" if ev.get("is_free") else ev.get("cost", "付費")
+        note = f"{cost_prefix}｜{ev.get('requirements', '')}"
+        add_item({
+            "id": f"evo-exp-{ev.get('id')}",
+            "title": f"{ev.get('name', '')} 進化",
+            "type": "進化",
+            "due": due_iso,
+            "note": note[:60],
+            "url": ev.get("url") or "https://www.fut.gg/evolutions/",
+        })
+
+    # 3. If both SBC & Obj calls failed completely, fall back to still-valid existing items
+    if not sbcs and not objectives:
+        for item in existing_expiring or []:
+            add_item(item)
+
+    combined.sort(key=lambda x: x.get("due", "9999"))
+    return combined[:MAX_EXPIRING]
+
+
 def build_daily_brief(items, expiring, now_hkt: datetime, existing_brief):
-    """Generates a 3-bullet 30-second Cantonese daily summary without using Google Search."""
     if not items and not expiring:
         return existing_brief
 
     top_items = [{"cat": i.get("category"), "rel": i.get("reliability"), "title": i.get("title"), "sum": i.get("summary")} for i in items[:10]]
-    top_exp = [{"title": e.get("title"), "type": e.get("type"), "due": e.get("due")} for e in expiring[:5]]
+    top_exp = [{"title": e.get("title"), "type": e.get("type"), "due": e.get("due")} for e in expiring[:8]]
 
     prompt = (
         f"今天香港日期係 {now_hkt.strftime('%Y-%m-%d')}。\n"
@@ -653,40 +824,50 @@ def main():
     merged_items.sort(key=lambda x: x.get("published_at", ""), reverse=True)
     merged_items = merged_items[:MAX_ITEMS]
 
-    # 2. Quota-smart metadata sync (Maintenance + Major Events + Expiring + Evo Routes + Daily Brief)
+    # 2. Quota-smart split metadata sync
     maintenance = data["maintenance"]
     events = data["events"]
     expiring = data["expiring"]
     evos = data["evos"]
+    all_evos = data.get("all_evos", [])
     daily_brief = data["daily_brief"]
     last_meta_sync = data.get("last_meta_sync", "")
 
-    run_meta = should_run_meta_sync(last_meta_sync, now_hkt)
-    if run_meta:
-        maintenance, events, expiring = fetch_maintenance_events_and_expiring(data, now_hkt)
-        evos = fetch_evo_recommendations(evos, now_hkt)
+    if should_run_meta_sync(last_meta_sync, now_hkt):
+        maintenance, events, sbcs = fetch_maintenance_events_and_sbcs(data, now_hkt)
+        time.sleep(2)
+        objectives = fetch_objectives_and_promos(now_hkt)
+        time.sleep(2)
+        evos = fetch_featured_evos(evos, now_hkt)
+        time.sleep(2)
+        all_evos = fetch_all_active_evos_catalog(evos, all_evos, now_hkt)
+        expiring = merge_expiring_lists(sbcs, objectives, evos, all_evos, expiring, now_hkt)
+        time.sleep(1)
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
         last_meta_sync = now_hkt.isoformat()
     elif processed and ai_ok:
-        # Refresh 30s daily brief lightly whenever new translated leaks arrive
         daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
 
     output = {
-        "version": "5.0",
+        "version": "6.0",
         "updated_at": now_hkt.isoformat(),
         "last_meta_sync": last_meta_sync,
-        "status": "AI 自動翻譯、進化路線與到期偵測運作正常" if ai_ok else "已保留最新情報（請檢查 GEMINI_API_KEY 額度或狀態）",
+        "status": "v6 全齊版同步正常" if ai_ok else "已保留最新情報（請檢查 GEMINI_API_KEY 狀態）",
         "events": events,
         "maintenance": maintenance,
         "daily_brief": daily_brief,
         "items": merged_items,
         "evos": evos,
+        "all_evos": all_evos,
         "expiring": expiring,
     }
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"[OK] Saved {len(merged_items)} leaks, {len(evos)} evos, {len(expiring)} expiring items.")
+    print(
+        f"[OK] Saved {len(merged_items)} leaks, {len(evos)} featured evos, "
+        f"{len(all_evos)} catalog evos, {len(expiring)} expiring items."
+    )
 
 
 if __name__ == "__main__":

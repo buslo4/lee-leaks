@@ -1,7 +1,7 @@
 {
   "name": "李 LEAKS — FC 27 流出追蹤",
   "short_name": "李 LEAKS",
-  "description": "FC 27 廣東話流出情報、進化路線推薦、球會 CSV 照倉與自動 SBC 到期提醒",
+  "description": "FC 27 廣東話流出情報、兩層進化總表與路線推薦、球會 CSV 照倉與全齊自動到期提醒",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
