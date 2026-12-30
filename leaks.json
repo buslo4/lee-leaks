@@ -1,18 +1,116 @@
 {
-  "updated_at": "2026-12-30T04:13:00+08:00",
+  "updated_at": "2026-12-30T12:20:00+08:00",
+  "status": "已預載最新情報，正等待下次雲端自動同步",
   "items": [
     {
-      "id": "init-001",
+      "id": "seed-running-riot-01",
       "category": "流出",
-      "title": "系統已就緒：等待首次自動抓取",
-      "summary": "去 GitHub 專案嘅 Actions 分頁手動行一次「Update FC 27 Leaks」，之後每隔 30 分鐘就會自動抓取 Reddit 同新聞情報源並翻譯成廣東話懶人包。",
+      "title": "新活動 Running Riot 全 31 人名單流出！拉芬拿 91 領銜",
+      "summary": "冬季百搭 1 月 1 日完結後，將由全新高節奏活動 Running Riot 接力（1 月 1 至 8 日）。流出陣容包括 91 拉芬拿、90 馬昆奴斯、90 長谷川唯、90 甘美治、89 維爾茨、89 Paralluelo、88 居萊爾等。",
       "players": [
-        "FC 27",
-        "TOTY"
+        "Raphinha",
+        "Marquinhos",
+        "Hasegawa",
+        "Wirtz"
       ],
-      "source": "系統提示",
-      "url": "https://www.fut.gg/",
-      "published_at": "2026-12-30T04:13:00+08:00"
+      "source": "FUT Evolution / LDShop",
+      "url": "https://www.futevolution.com/news/fc-27-running-riot-full-team-leaked",
+      "published_at": "2026-12-29T18:00:00+08:00"
+    },
+    {
+      "id": "seed-ww-team2-02",
+      "category": "活動",
+      "title": "冬季百搭 Team 2 ＋ 15 張 Mini Release 現已上架",
+      "summary": "Winter Wildcards 活動去到 1 月 2 日凌晨 2:00 完結。Team 2 由 96 比利、簡迪、列貝利、巴雷拉領軍，並加入大量轉位卡如 ST 丹般恩、CB 拉比奧特等。",
+      "players": [
+        "Pelé",
+        "Kanté",
+        "Barella",
+        "Winter Wildcards"
+      ],
+      "source": "GAMES.GG",
+      "url": "https://games.gg/ea-sports-fc-27/guides/ea-sports-fc-27-winter-wildcards-release-date-season-3-roadmap/",
+      "published_at": "2026-12-27T20:00:00+08:00"
+    },
+    {
+      "id": "seed-evos-03",
+      "category": "進化",
+      "title": "免費防線神進化：寒霜覆層 Frost Layer ＋ 攔截+ 上架",
+      "summary": "免費 83 分以下 CB 進化「寒霜覆層」打 3 場升 84 分（0 金技），可配合免費「攔截+」（86 分以下 0 金技）單獨用或串連進階，Lacroix、van de Ven、Araujo 都係熱門選擇。",
+      "players": [
+        "Frost Layer",
+        "Intercept+",
+        "Lacroix",
+        "Araujo"
+      ],
+      "source": "FUT Mind",
+      "url": "https://www.fut.gg/evolutions/",
+      "published_at": "2026-12-28T02:00:00+08:00"
+    },
+    {
+      "id": "seed-barclaysmen-04",
+      "category": "活動",
+      "title": "免費 86 英超 Barclaysmen 英雄卡 1 月 12 日自動升 87",
+      "summary": "1 月 15 日前登入遊玩 FC 27 即可免費領取 6 選 1 英超經典英雄（史杜列治、雲達華治、柏達臣、奧高查、基拔圖施華、侯活），1 月 12 日自動升級至 87 分，配合任務進化更可升到 88。",
+      "players": [
+        "Barclaysmen",
+        "Sturridge",
+        "Okocha",
+        "van der Vaart"
+      ],
+      "source": "EA Official",
+      "url": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen",
+      "published_at": "2026-12-26T15:00:00+08:00"
+    }
+  ],
+  "expiring": [
+    {
+      "id": "exp-ww-c4",
+      "title": "Winter Wildcards 冬季挑戰 4（可交易包）",
+      "type": "SBC",
+      "due": "2026-12-31T02:00:00+08:00",
+      "note": "低成本可交易卡包，記得凌晨 2 點刷新前清埋",
+      "url": "https://www.fut.gg/sbc/category/expiring-soon/"
+    },
+    {
+      "id": "exp-ww-promo",
+      "title": "Winter Wildcards 冬季百搭 Team 2 下架",
+      "type": "活動",
+      "due": "2027-01-02T02:00:00+08:00",
+      "note": "結束後即刻切換 Running Riot 新活動，留意卡包時間",
+      "url": "https://www.fut.gg/expiring-soon/"
+    },
+    {
+      "id": "exp-kounde",
+      "title": "88 冬季百搭 高迪（Jules Koundé）SBC",
+      "type": "SBC",
+      "due": "2027-01-04T02:00:00+08:00",
+      "note": "頂級西甲法國中堅／右閘，未做要趁最後幾日",
+      "url": "https://www.fut.gg/sbc/category/expiring-soon/"
+    },
+    {
+      "id": "exp-base-icon",
+      "title": "88+ 基礎超級球星升級（Base Icon Upgrade）",
+      "type": "SBC",
+      "due": "2027-01-14T02:00:00+08:00",
+      "note": "每 3 日刷新 1 次，卡池 137 位 88–95 基礎 Icon",
+      "url": "https://www.fut.gg/sbc/category/expiring-soon/"
+    },
+    {
+      "id": "exp-barclaysmen",
+      "title": "免費領取英超 Barclaysmen 86 英雄卡",
+      "type": "任務",
+      "due": "2027-01-16T01:59:00+08:00",
+      "note": "期間登入即領，1 月 12 日會自動升上 87 分",
+      "url": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen"
+    },
+    {
+      "id": "exp-marchisio",
+      "title": "馬基斯奧（Claudio Marchisio）冬季百搭 SBC",
+      "type": "SBC",
+      "due": "2027-01-18T02:00:00+08:00",
+      "note": "意甲全能中場英雄，分數制 SBC（總分約 330,000）",
+      "url": "https://www.fut.gg/sbc/category/expiring-soon/"
     }
   ]
 }

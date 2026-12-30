@@ -1,4 +1,4 @@
-const CACHE_NAME = "lee-leaks-v1";
+const CACHE_NAME = "lee-leaks-v3";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.png", "./icon-192.png"];
 
 self.addEventListener("install", (event) => {
@@ -19,7 +19,6 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  // leaks.json & HTML: Network-first so latest leaks always appear immediately
   if (url.pathname.endsWith("leaks.json") || event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
@@ -33,7 +32,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: Cache-first with background fallback
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );

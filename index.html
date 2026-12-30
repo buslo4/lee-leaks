@@ -50,32 +50,11 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      object-fit: cover;
-    }
-    .brand h1 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-    }
-    .brand span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .refresh-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    .brand h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .refresh-box { display: flex; align-items: center; gap: 8px; }
     .countdown {
       font-size: 0.75rem;
       color: var(--accent);
@@ -95,16 +74,12 @@
     }
     .icon-btn:active { transform: scale(0.96); }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
+    .container { max-width: 780px; margin: 0 auto; padding: 14px 16px; }
 
     .urgent-banner {
       display: none;
-      background: linear-gradient(90deg, rgba(255, 91, 110, 0.2), rgba(255, 176, 32, 0.16));
-      border: 1px solid rgba(255, 91, 110, 0.45);
+      background: linear-gradient(90deg, rgba(255, 91, 110, 0.22), rgba(255, 176, 32, 0.16));
+      border: 1px solid rgba(255, 91, 110, 0.5);
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 14px;
@@ -132,7 +107,6 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      transition: border-color 0.2s;
     }
     .portal-link:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -189,34 +163,31 @@
       gap: 8px;
     }
     .badge {
+      display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
     }
-    .badge.SBC { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
-    .badge.進化 { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
-    .badge.活動 { background: rgba(255, 176, 32, 0.2); color: #fcd34d; }
-    .badge.更新 { background: rgba(255, 91, 110, 0.2); color: #fda4af; }
+    .badge.SBC { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+    .badge.進化 { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; }
+    .badge.活動 { background: rgba(255, 176, 32, 0.22); color: #fcd34d; }
+    .badge.任務 { background: rgba(0, 202, 152, 0.22); color: #5eead4; }
+    .badge.更新 { background: rgba(255, 91, 110, 0.22); color: #fda4af; }
+    .badge-auto {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      margin-left: 4px;
+    }
     .time { font-size: 0.74rem; color: var(--muted); }
-    .card h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .card p {
-      font-size: 0.88rem;
-      color: #cdd9e5;
-      margin-bottom: 10px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 0.88rem; color: #cdd9e5; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tag {
       font-size: 0.73rem;
       background: var(--surface-2);
@@ -232,10 +203,27 @@
       font-size: 0.76rem;
       color: var(--muted);
     }
-    .card-foot a {
+    .card-foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 12px;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 0.96rem; font-weight: 800; }
+    .section-head .sub { font-size: 0.75rem; color: var(--muted); }
+    .toggle-add-btn {
+      background: var(--accent-soft);
       color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+      border: 1px solid rgba(0, 202, 152, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .form-card {
@@ -243,11 +231,11 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .form-row {
       display: grid;
-      grid-template-columns: 1fr 110px;
+      grid-template-columns: 1fr 105px;
       gap: 8px;
       margin-bottom: 8px;
     }
@@ -260,12 +248,7 @@
       font-size: 0.88rem;
       width: 100%;
     }
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
     .preset-btn {
       background: var(--surface-2);
       color: var(--muted);
@@ -289,7 +272,7 @@
     }
     .rem-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       background: var(--surface);
@@ -300,27 +283,35 @@
       margin-bottom: 10px;
     }
     .rem-item.urgent { border-left-color: var(--danger); }
+    .rem-item.soon { border-left-color: var(--warn); }
     .rem-item.done { opacity: 0.45; }
-    .rem-left { display: flex; align-items: center; gap: 10px; flex: 1; }
-    .rem-left input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    .rem-title { font-weight: 700; font-size: 0.92rem; }
-    .rem-meta { font-size: 0.76rem; color: var(--muted); }
+    .rem-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+    .rem-left input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0;
+    }
+    .rem-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+    .rem-note { font-size: 0.8rem; color: #b7c7d8; margin-bottom: 4px; }
+    .rem-meta { font-size: 0.75rem; color: var(--muted); }
+    .rem-meta .urgent-txt { color: #ff7b8a; font-weight: 700; }
+    .rem-meta .soon-txt { color: #fcd34d; font-weight: 700; }
     .rem-left.done-text .rem-title { text-decoration: line-through; }
-    .del-btn {
+    .rem-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    .del-btn, .ext-link {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.75rem;
+      padding: 4px 8px;
+      font-size: 0.73rem;
       cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
     }
+    .ext-link { color: var(--accent); border-color: rgba(0, 202, 152, 0.35); }
 
     nav.bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: rgba(19, 28, 38, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
@@ -342,12 +333,9 @@
       border-radius: 10px;
       cursor: pointer;
     }
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
     .hidden { display: none !important; }
-    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 0.9rem; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 0.88rem; }
   </style>
 </head>
 <body>
@@ -372,11 +360,11 @@
 
     <section id="tabLeaks">
       <div class="portals">
+        <a class="portal-link" href="https://www.fut.gg/expiring-soon/" target="_blank" rel="noopener">⏰ FUT.GG 即將到期</a>
         <a class="portal-link" href="https://www.fut.gg/" target="_blank" rel="noopener">⚡ FUT.GG</a>
         <a class="portal-link" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/" target="_blank" rel="noopener">🌐 Web App</a>
         <a class="portal-link" href="https://www.futbin.com/" target="_blank" rel="noopener">📊 FUTBIN</a>
         <a class="portal-link" href="https://www.reddit.com/r/EASportsFC/new/" target="_blank" rel="noopener">💬 Reddit FC</a>
-        <a class="portal-link" href="https://x.com/search?q=%22FC%2027%22%20leak&f=live" target="_blank" rel="noopener">🐦 X 實時流出</a>
       </div>
 
       <input id="searchInput" class="search-input" type="search" placeholder="🔍 搜尋球員名、SBC、進化、TOTY..." />
@@ -394,9 +382,17 @@
     </section>
 
     <section id="tabReminders" class="hidden">
-      <div class="form-card">
+      <div class="section-head">
+        <div>
+          <h2>自動追蹤即將到期項目</h2>
+          <div class="sub">雲端自動更新 SBC / 進化 / 活動限期，做完可剔選隱藏</div>
+        </div>
+        <button id="toggleFormBtn" class="toggle-add-btn">＋ 自訂備忘</button>
+      </div>
+
+      <div id="manualFormCard" class="form-card hidden">
         <div class="form-row">
-          <input id="remTitle" type="text" placeholder="例如：A 費 冰封後防線 III / 88 高迪 SBC" />
+          <input id="remTitle" type="text" placeholder="自訂項目，例如：A 費 冰封後防線 III" />
           <select id="remType">
             <option value="SBC">SBC</option>
             <option value="進化">進化</option>
@@ -410,8 +406,17 @@
           <button type="button" class="preset-btn" data-preset="3d">+3 日 02:00</button>
           <button type="button" class="preset-btn" data-preset="7d">+7 日 02:00</button>
         </div>
-        <button id="addRemBtn" class="primary-btn">＋ 加入到期提醒</button>
+        <button id="addRemBtn" class="primary-btn">儲存自訂提醒</button>
       </div>
+
+      <div class="chips" id="expChips">
+        <button class="chip active" data-etype="全部">全部</button>
+        <button class="chip" data-etype="SBC">SBC</button>
+        <button class="chip" data-etype="進化">進化</button>
+        <button class="chip" data-etype="任務">任務</button>
+        <button class="chip" data-etype="活動">活動</button>
+      </div>
+
       <div id="reminderList"></div>
     </section>
   </main>
@@ -429,10 +434,13 @@
     }
 
     const AUTO_REFRESH_SEC = 300;
-    const STORAGE_KEY = "lee_leaks_reminders_v1";
+    const MANUAL_KEY = "lee_leaks_reminders_v1";
+    const AUTO_DONE_KEY = "lee_leaks_auto_done_v1";
 
     let allItems = [];
+    let autoExpiring = [];
     let currentCat = "全部";
+    let currentExpType = "全部";
     let remainSec = AUTO_REFRESH_SEC;
 
     function formatHKTime(iso) {
@@ -453,17 +461,28 @@
       return `${Math.floor(h / 24)} 日前`;
     }
 
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/`/g, "");
+    }
+
     async function loadLeaks() {
       try {
         const res = await fetch(`leaks.json?t=${Date.now()}`);
         const data = await res.json();
         allItems = data.items || [];
+        autoExpiring = data.expiring || [];
         document.getElementById("lastUpdated").textContent =
           `最後更新：${formatHKTime(data.updated_at)}`;
         renderLeaks();
+        renderReminders();
       } catch (e) {
         document.getElementById("leakList").innerHTML =
-          `<div class="empty">暫時載入唔到 leaks.json，請稍後再試。</div>`;
+          `<div class="empty">暫時載入唔到 leaks.json，請稍後再刷新。</div>`;
       }
       remainSec = AUTO_REFRESH_SEC;
     }
@@ -480,14 +499,14 @@
 
       const list = document.getElementById("leakList");
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">搵唔到符合條件嘅流出情報。</div>`;
+        list.innerHTML = `<div class="empty">暫時未有符合條件嘅流出情報，可以試下切換「全部」或按右上角刷新。</div>`;
         return;
       }
 
       list.innerHTML = filtered.map(item => `
         <article class="card">
           <div class="card-top">
-            <span class="badge ${item.category}">${item.category}</span>
+            <span class="badge ${escapeAttr(item.category)}">${escapeHtml(item.category)}</span>
             <span class="time">${relativeTime(item.published_at)} · ${formatHKTime(item.published_at)}</span>
           </div>
           <h2>${escapeHtml(item.title)}</h2>
@@ -505,84 +524,108 @@
     }
 
     function quickSearch(word) {
-      const input = document.getElementById("searchInput");
-      input.value = word;
+      document.getElementById("searchInput").value = word;
       renderLeaks();
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-    function escapeAttr(s) {
-      return escapeHtml(s).replace(/`/g, "");
-    }
-
-    function getReminders() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    function getManualReminders() {
+      try { return JSON.parse(localStorage.getItem(MANUAL_KEY) || "[]"); }
       catch { return []; }
     }
-    function saveReminders(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    function saveManualReminders(list) {
+      localStorage.setItem(MANUAL_KEY, JSON.stringify(list));
       renderReminders();
+    }
+    function getAutoDoneMap() {
+      try { return JSON.parse(localStorage.getItem(AUTO_DONE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function toggleAutoDone(id) {
+      const m = getAutoDoneMap();
+      m[id] = !m[id];
+      localStorage.setItem(AUTO_DONE_KEY, JSON.stringify(m));
+      renderReminders();
+    }
+    function toggleManualDone(id) {
+      const list = getManualReminders().map(r => r.id === id ? { ...r, done: !r.done } : r);
+      saveManualReminders(list);
+    }
+    function deleteManual(id) {
+      saveManualReminders(getManualReminders().filter(r => r.id !== id));
     }
 
     function formatRemaining(dueIso) {
       const ms = new Date(dueIso).getTime() - Date.now();
-      if (ms <= 0) return { text: "已到期", urgent: true };
+      if (isNaN(ms)) return { text: "未知時間", level: "normal" };
+      if (ms <= 0) return { text: "已到期", level: "expired" };
       const hrs = Math.floor(ms / 3600000);
       const mins = Math.floor((ms % 3600000) / 60000);
-      if (hrs < 24) return { text: `仲剩 ${hrs} 小時 ${mins} 分鐘`, urgent: true };
+      if (hrs < 24) return { text: `仲剩 ${hrs} 小時 ${mins} 分鐘`, level: "urgent" };
       const days = Math.floor(hrs / 24);
-      return { text: `仲剩 ${days} 日 ${hrs % 24} 小時`, urgent: false };
+      if (days <= 3) return { text: `仲剩 ${days} 日 ${hrs % 24} 小時`, level: "soon" };
+      return { text: `仲剩 ${days} 日 ${hrs % 24} 小時`, level: "normal" };
     }
 
     function renderReminders() {
-      const list = getReminders().sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.due) - new Date(b.due));
-      const activeCount = list.filter(r => !r.done).length;
-      document.getElementById("remCount").textContent = activeCount ? `(${activeCount})` : "";
+      const autoDone = getAutoDoneMap();
+      const merged = [
+        ...autoExpiring.map(x => ({ ...x, isAuto: true, done: Boolean(autoDone[x.id]) })),
+        ...getManualReminders().map(x => ({ ...x, isAuto: false })),
+      ].sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.due) - new Date(b.due));
 
-      const urgents = list.filter(r => !r.done && formatRemaining(r.due).urgent);
+      const activeList = merged.filter(r => !r.done && formatRemaining(r.due).level !== "expired");
+      document.getElementById("remCount").textContent = activeList.length ? `(${activeList.length})` : "";
+
+      const urgents = merged.filter(r => {
+        if (r.done) return false;
+        const ms = new Date(r.due).getTime() - Date.now();
+        return ms > 0 && ms <= 48 * 3600 * 1000;
+      });
       const banner = document.getElementById("urgentBanner");
       if (urgents.length) {
         const first = urgents[0];
         const st = formatRemaining(first.due);
         banner.style.display = "block";
-        banner.innerHTML = `⚠️ <strong>緊急到期</strong>：${escapeHtml(first.title)}（${st.text}）${urgents.length > 1 ? ` ＋ 另外 ${urgents.length - 1} 項` : ""}`;
+        banner.innerHTML = `⚠️ <strong>就快到期</strong>：${escapeHtml(first.title)}（${st.text}）${urgents.length > 1 ? ` ＋ 另外 ${urgents.length - 1} 項` : ""}`;
       } else {
         banner.style.display = "none";
       }
 
+      const filtered = merged.filter(r => currentExpType === "全部" || r.type === currentExpType);
       const container = document.getElementById("reminderList");
-      if (!list.length) {
-        container.innerHTML = `<div class="empty">未有到期提醒，可以記低你想做嘅 SBC 同進化限期！</div>`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty">暫時未有呢個分類嘅到期項目。</div>`;
         return;
       }
 
-      container.innerHTML = list.map(r => {
+      container.innerHTML = filtered.map(r => {
         const st = formatRemaining(r.due);
+        const cls = r.done ? "done" : (st.level === "urgent" || st.level === "expired" ? "urgent" : (st.level === "soon" ? "soon" : ""));
+        const timeCls = st.level === "urgent" || st.level === "expired" ? "urgent-txt" : (st.level === "soon" ? "soon-txt" : "");
+        const toggleFn = r.isAuto ? `toggleAutoDone('${escapeAttr(r.id)}')` : `toggleManualDone('${escapeAttr(r.id)}')`;
         return `
-          <div class="rem-item ${st.urgent && !r.done ? "urgent" : ""} ${r.done ? "done" : ""}">
+          <div class="rem-item ${cls}">
             <div class="rem-left ${r.done ? "done-text" : ""}">
-              <input type="checkbox" ${r.done ? "checked" : ""} onchange="toggleRem('${r.id}')" />
+              <input type="checkbox" ${r.done ? "checked" : ""} onchange="${toggleFn}" />
               <div>
-                <div class="rem-title"><span class="badge ${r.type}">${r.type}</span> ${escapeHtml(r.title)}</div>
-                <div class="rem-meta">${formatHKTime(r.due)} · ${r.done ? "已完成" : st.text}</div>
+                <div class="rem-title">
+                  <span class="badge ${escapeAttr(r.type)}">${escapeHtml(r.type)}</span>
+                  ${r.isAuto ? `<span class="badge-auto">自動</span>` : `<span class="badge-auto">自訂</span>`}
+                  ${escapeHtml(r.title)}
+                </div>
+                ${r.note ? `<div class="rem-note">${escapeHtml(r.note)}</div>` : ""}
+                <div class="rem-meta">
+                  截止：${formatHKTime(r.due)} · <span class="${timeCls}">${r.done ? "已完成／已略過" : st.text}</span>
+                </div>
               </div>
             </div>
-            <button class="del-btn" onclick="deleteRem('${r.id}')">刪除</button>
+            <div class="rem-actions">
+              ${r.url ? `<a class="ext-link" href="${escapeAttr(r.url)}" target="_blank" rel="noopener">詳情 ↗</a>` : ""}
+              ${!r.isAuto ? `<button class="del-btn" onclick="deleteManual('${escapeAttr(r.id)}')">刪除</button>` : ""}
+            </div>
           </div>
         `;
       }).join("");
-    }
-
-    function toggleRem(id) {
-      const list = getReminders().map(r => r.id === id ? { ...r, done: !r.done } : r);
-      saveReminders(list);
-    }
-    function deleteRem(id) {
-      saveReminders(getReminders().filter(r => r.id !== id));
     }
 
     function setPresetDate(mode) {
@@ -608,25 +651,35 @@
     document.getElementById("categoryChips").addEventListener("click", e => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll("#categoryChips .chip").forEach(c => c.classList.remove("active"));
       btn.classList.add("active");
       currentCat = btn.dataset.cat;
       renderLeaks();
     });
-
+    document.getElementById("expChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#expChips .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentExpType = btn.dataset.etype;
+      renderReminders();
+    });
+    document.getElementById("toggleFormBtn").addEventListener("click", () => {
+      document.getElementById("manualFormCard").classList.toggle("hidden");
+    });
     document.querySelectorAll(".preset-btn").forEach(btn => {
       btn.addEventListener("click", () => setPresetDate(btn.dataset.preset));
     });
-
     document.getElementById("addRemBtn").addEventListener("click", () => {
       const title = document.getElementById("remTitle").value.trim();
       const type = document.getElementById("remType").value;
       const due = document.getElementById("remDue").value;
       if (!title || !due) return alert("請填好項目名稱同到期時間！");
-      const list = getReminders();
-      list.push({ id: String(Date.now()), title, type, due: new Date(due).toISOString(), done: false });
-      saveReminders(list);
+      const list = getManualReminders();
+      list.push({ id: `manual-${Date.now()}`, title, type, due: new Date(due).toISOString(), done: false });
+      saveManualReminders(list);
       document.getElementById("remTitle").value = "";
+      document.getElementById("manualFormCard").classList.add("hidden");
     });
 
     function switchTab(tabId) {
