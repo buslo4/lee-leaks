@@ -1,13 +1,19 @@
 {
   "version": "7.1",
-  "updated_at": "2026-12-31T00:31:48.306405+08:00",
+  "updated_at": "2026-12-31T01:29:45.447424+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.1 高峰 15 分鐘高頻追蹤、嚴格純淨廣東話過濾正常",
   "rejected_ids": [
     "5a0872408a17",
     "a79d8fcf8488",
-    "4d1614368a62"
+    "4d1614368a62",
+    "3e8879aa398d",
+    "515c3e44eded",
+    "ee16e665ee7a",
+    "25d83afb099f",
+    "f9aaaf48cd27",
+    "43476c15b7ad"
   ],
   "events": [
     {
@@ -228,6 +234,32 @@
       "published_at": "2026-12-29T03:02:08+08:00"
     },
     {
+      "id": "661d9a938abd",
+      "category": "進化",
+      "reliability": "官宣",
+      "title": "FC 27 Frost Layer 進化最佳球員推薦",
+      "summary": "最新 Frost Layer 進化正式推出，玩家可以提升指定球員嘅能力值同特技。本文分析咗最適合放入呢個 Evolution 嘅熱門球員選擇，助你輕鬆組建夢幻陣容。",
+      "players": [
+        "Frost Layer"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNWI0aW50TDlXc1V1Q0hUbUtxU1preE5FVDh2cDJVOW54WWhlZXdHY3hneXppRzZxTlJFTm9Wa1U5NHc5MW1fNFZpRWNVYXVraGFnd2pXSW93M0Iyd1I5eGxnbXFzMnhHYVQzZEFVQkc2UDlBOVpJNENkOERnU0NHN1VQMEo?oc=5",
+      "published_at": "2026-12-29T02:50:07+08:00"
+    },
+    {
+      "id": "cef7bbcfe3a2",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "FC 27 Running Riot Team 1 陣容流出",
+      "summary": "網絡流出全新 Running Riot Team 1 完整球員名單、數值及金技 (PS+)。今次活動帶來多位能力大提升嘅球星，值得巴打們密切留意登場日期同市價走勢。",
+      "players": [
+        "Running Riot"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRVRGVk14MUdhOW85SnIzdkk3X3BOTXdIVGpDMmpJME84dEEtNlRiNXRpbGYtVzVrbkJDNHJFWGJ4VEcxbU5WMFMxWlYyNGZmN3Y3N1FEVUhiem40ZHBWalFCcmFKWW0teGxKalhuLVl0WE5Xci1uOEY0OXVpR0RkUHVEaHpUY04xUDNpUjlERTJOVy1xaW1wS3JQYzByMUtHQ0I4ZzV0U2ZrYjBHOWdDdGdVb3BNdExa?oc=5",
+      "published_at": "2026-12-29T02:45:37+08:00"
+    },
+    {
       "id": "seed-jobe-sbc-06",
       "category": "SBC",
       "reliability": "官宣",
@@ -241,6 +273,47 @@
       "source": "EA FC 27 / FUT.GG",
       "url": "https://www.fut.gg/sbc/",
       "published_at": "2026-12-29T02:00:00+08:00"
+    },
+    {
+      "id": "301c0057d9ee",
+      "category": "活動",
+      "reliability": "社群傳聞",
+      "title": "Running Riot 活動球員名單社群預測",
+      "summary": "社群最新預測 Running Riot 活動登場球員，推測多位熱門球星將獲得大幅提升。心水球員隨時出現在新活動中，巴打們可以提前留心陣容準備。",
+      "players": [
+        "Running Riot"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQalZ4ZS1fYnpleUZsd1BYZjQ2WTdnckQzU0lZRUVpYk9BbGFlakRjNkVkc1o2VVdxLTQ5cFNYSFFPYWxOT0dUM0JYLXFyY1NhZjR5blVhWVM2UGhhVy1XTjhsNUhZTFk1ZG5xN2lzZV9hc2d2c0lfaC11b3FHRUNyNjFn?oc=5",
+      "published_at": "2026-12-28T23:59:27+08:00"
+    },
+    {
+      "id": "483f44dee705",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 TOTY 年度最佳陣容投票！Osimhen 入圍",
+      "summary": "EA FC 27 Team of the Year (TOTY) 投票正式展開！前鋒 Osimhen 成功入圍候選名單，玩家需要在 1 月 8 日晚上 6 點 59 分前投票投選心水陣容。",
+      "players": [
+        "Osimhen",
+        "TOTY"
+      ],
+      "source": "Google News (EA FC UT)",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTnVKT09leUZtNnU2QzRzMGR5RXVXU3hxNGFFWndzZUtXaExGNDdKR01Vdi15N1dGZEFIYjVzd3g4TVhnanFfY1F1amxoZV9RdGlxcE13RTA3NVNXdnR5enM0Z3ZLYlFxSEoxWjMxRWMwSlZRNHI4NWxqZTBERTM3ZUxMZW83WDJaS3RlT3c4NGcxbEI5VFJKN3pNZFNWRy1kNGV6RzZn?oc=5",
+      "published_at": "2026-12-28T22:55:01+08:00"
+    },
+    {
+      "id": "3a267d4589e5",
+      "category": "SBC",
+      "reliability": "官宣",
+      "title": "89分 Claudio Marchisio Hero SBC 最平解法",
+      "summary": "評分 89 嘅 Winter Wildcards Hero Claudio Marchisio SBC 推出！作為全能中場熱門人選，攻略整理咗現時市面上最平嘅作業及解法，幫巴打慳 Coins 完成。",
+      "players": [
+        "Claudio Marchisio",
+        "Winter Wildcards Hero"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE43dGdzb1k0VUtLY0hlYUtlbXBHNEZMX3V5RnZjSGVsNWpNcUxwWHowTk0tRHNzcFhNOFEw?oc=5",
+      "published_at": "2026-12-28T02:23:45+08:00"
     },
     {
       "id": "seed-evos-03",
