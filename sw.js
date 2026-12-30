@@ -1,9 +1,9 @@
-const CACHE_NAME = "lee-leaks-v3";
+const CACHE_NAME = "lee-leaks-v4";
 const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.png", "./icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   );
 });
 
@@ -15,10 +15,17 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
+  // leaks.json & navigations: always Network-first so latest data & updates load cleanly
   if (url.pathname.endsWith("leaks.json") || event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)

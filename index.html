@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-HK" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>李 LEAKS — FC 27 流出追蹤</title>
-  <meta name="theme-color" content="#00ca98" />
+  <meta name="theme-color" content="#00ca98" id="themeColorMeta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="李 LEAKS" />
@@ -12,88 +12,218 @@
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <style>
-    :root {
+    :root, [data-theme="dark"] {
       --bg: #0b1117;
+      --header-bg: rgba(11, 17, 23, 0.92);
+      --nav-bg: rgba(19, 28, 38, 0.96);
       --surface: #131c26;
       --surface-2: #1b2633;
       --border: #253445;
       --accent: #00ca98;
+      --accent-ink: #052017;
       --accent-soft: rgba(0, 202, 152, 0.14);
       --text: #eef4f8;
+      --text-2: #cdd9e5;
       --muted: #8fa3b8;
       --danger: #ff5b6e;
-      --warn: #ffb020;
+      --danger-soft: rgba(255, 91, 110, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.16);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.2);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    [data-theme="light"] {
+      --bg: #f2f5f8;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --border: #d7e0ea;
+      --accent: #00a87e;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(0, 168, 126, 0.12);
+      --text: #111827;
+      --text-2: #334155;
+      --muted: #64748b;
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.1);
+      --warn: #b45309;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.12);
+      --purple: #6d28d9;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "PingFang SC", sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 90px;
       line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
     }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 17, 23, 0.92);
+      z-index: 30;
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
     }
     .header-inner {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
-    .brand h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.5px; }
-    .brand span { display: block; font-size: 0.72rem; color: var(--muted); }
-    .refresh-box { display: flex; align-items: center; gap: 8px; }
-    .countdown {
-      font-size: 0.75rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .brand-text { min-width: 0; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px; line-height: 1.2; }
+    .brand span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .icon-btn {
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill-btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      padding: 6px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .icon-btn:active { transform: scale(0.96); }
+    .pill-btn:active { transform: scale(0.95); }
+    .countdown-mini {
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .container { max-width: 780px; margin: 0 auto; padding: 14px 16px; }
+    .container { max-width: 800px; margin: 0 auto; padding: 12px 14px; }
 
-    .urgent-banner {
+    /* Banners */
+    .banner {
       display: none;
-      background: linear-gradient(90deg, rgba(255, 91, 110, 0.22), rgba(255, 176, 32, 0.16));
-      border: 1px solid rgba(255, 91, 110, 0.5);
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .banner-update {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .banner-maint {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      color: var(--text);
+    }
+    .banner-maint strong { color: var(--warn); }
+    .banner-maint a { color: var(--accent); font-weight: 700; margin-left: 6px; }
+    .banner-urgent {
+      background: var(--danger-soft);
+      border: 1px solid rgba(255, 91, 110, 0.48);
       cursor: pointer;
     }
-    .urgent-banner strong { color: #ff7b8a; }
+    .banner-urgent strong { color: var(--danger); }
 
-    .portals {
+    /* Major Event Countdown Strip */
+    .event-strip {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .event-strip::-webkit-scrollbar { display: none; }
+    .event-pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .event-pill .ev-name { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .event-pill .ev-time {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 30-second Daily Brief Card */
+    .brief-card {
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%);
+      border: 1px solid rgba(0, 202, 152, 0.4);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow);
+    }
+    .brief-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .brief-head h2 { font-size: 0.92rem; font-weight: 800; color: var(--accent); }
+    .brief-head span { font-size: 0.72rem; color: var(--muted); }
+    .brief-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .brief-list li {
+      font-size: 0.84rem;
+      color: var(--text-2);
+      padding-left: 16px;
+      position: relative;
+    }
+    .brief-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 900;
+      position: absolute;
+      left: 3px;
+    }
+
+    /* Portals & Search */
+    .portals {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
     .portals::-webkit-scrollbar { display: none; }
@@ -103,9 +233,9 @@
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
     }
     .portal-link:hover { border-color: var(--accent); color: var(--accent); }
@@ -116,8 +246,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.92rem;
+      padding: 10px 13px;
+      font-size: 0.9rem;
       margin-bottom: 10px;
       outline: none;
     }
@@ -125,9 +255,9 @@
 
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
@@ -137,74 +267,238 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
     .chip.active {
       background: var(--accent);
-      color: #062118;
+      color: var(--accent-ink);
       border-color: var(--accent);
     }
+    .chip.used-on {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+      text-decoration: line-through;
+    }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
     }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       margin-bottom: 8px;
-      gap: 8px;
+      gap: 6px;
     }
+    .badge-group { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.71rem;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 6px;
       background: var(--accent-soft);
       color: var(--accent);
     }
-    .badge.SBC { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
-    .badge.進化 { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; }
-    .badge.活動 { background: rgba(255, 176, 32, 0.22); color: #fcd34d; }
-    .badge.任務 { background: rgba(0, 202, 152, 0.22); color: #5eead4; }
-    .badge.更新 { background: rgba(255, 91, 110, 0.22); color: #fda4af; }
-    .badge-auto {
-      font-size: 0.68rem;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      margin-left: 4px;
+    .badge.SBC { background: var(--purple-soft); color: var(--purple); }
+    .badge.進化 { background: var(--info-soft); color: var(--info); }
+    .badge.活動 { background: var(--warn-soft); color: var(--warn); }
+    .badge.任務 { background: var(--accent-soft); color: var(--accent); }
+    .badge.更新 { background: var(--danger-soft); color: var(--danger); }
+
+    .rel-badge {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
     }
-    .time { font-size: 0.74rem; color: var(--muted); }
-    .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .card p { font-size: 0.88rem; color: #cdd9e5; margin-bottom: 10px; }
+    .rel-official { background: var(--accent-soft); color: var(--accent); border-color: rgba(0,202,152,0.35); }
+    .rel-high { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,0.35); }
+    .rel-rumor { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+    .new-dot {
+      font-size: 0.66rem;
+      font-weight: 900;
+      background: var(--danger);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .time { font-size: 0.72rem; color: var(--muted); }
+    .card h2 { font-size: 0.98rem; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 0.87rem; color: var(--text-2); margin-bottom: 10px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .tag {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       background: var(--surface-2);
       color: var(--accent);
       padding: 2px 8px;
       border-radius: 6px;
       cursor: pointer;
+      font-weight: 600;
     }
     .card-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
-    .card-foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .card-foot a { color: var(--accent); text-decoration: none; font-weight: 700; }
 
+    /* Evo Recommender Tab */
+    .evo-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .evo-toolbar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .evo-toolbar-top h2 { font-size: 0.92rem; font-weight: 800; }
+    .evo-filter-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; }
+    .used-hint { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+
+    .evo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .evo-card-head {
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .evo-card-head:hover { background: var(--surface-2); }
+    .evo-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+    .evo-meta { font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
+    .cost-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .cost-free { background: var(--accent-soft); color: var(--accent); }
+    .cost-paid { background: var(--warn-soft); color: var(--warn); }
+    .evo-body {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px 14px;
+      background: var(--bg);
+    }
+
+    .route-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .route-box.best-route { border-color: rgba(0, 202, 152, 0.45); border-left-color: var(--accent); }
+    .route-box.blocked-route {
+      opacity: 0.52;
+      border-left-color: var(--danger);
+    }
+    .route-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .route-label { font-size: 0.86rem; font-weight: 800; }
+    .best-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .blocked-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .step-flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .step-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .step-pill.step-used {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+    .step-arrow { color: var(--muted); font-weight: 800; font-size: 0.8rem; }
+    .order-warn {
+      background: var(--danger-soft);
+      border: 1px solid rgba(255, 91, 110, 0.35);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .player-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+    .player-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .route-note { font-size: 0.81rem; color: var(--text-2); }
+
+    /* Reminders Tab */
     .section-head {
       display: flex;
       align-items: center;
@@ -212,26 +506,25 @@
       margin: 4px 0 12px;
       gap: 8px;
     }
-    .section-head h2 { font-size: 0.96rem; font-weight: 800; }
-    .section-head .sub { font-size: 0.75rem; color: var(--muted); }
+    .section-head h2 { font-size: 0.95rem; font-weight: 800; }
+    .section-head .sub { font-size: 0.74rem; color: var(--muted); }
     .toggle-add-btn {
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(0, 202, 152, 0.35);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
+      padding: 5px 11px;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-
     .form-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 13px;
     }
     .form-row {
       display: grid;
@@ -245,7 +538,7 @@
       color: var(--text);
       border-radius: 10px;
       padding: 9px 11px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       width: 100%;
     }
     .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
@@ -255,19 +548,18 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 5px 9px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       cursor: pointer;
     }
-    .preset-btn:hover { color: var(--accent); border-color: var(--accent); }
     .primary-btn {
       width: 100%;
       background: var(--accent);
-      color: #052017;
+      color: var(--accent-ink);
       border: none;
       border-radius: 10px;
       padding: 10px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
     .rem-item {
@@ -281,6 +573,7 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
+      box-shadow: var(--shadow);
     }
     .rem-item.urgent { border-left-color: var(--danger); }
     .rem-item.soon { border-left-color: var(--warn); }
@@ -289,11 +582,11 @@
     .rem-left input[type="checkbox"] {
       width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0;
     }
-    .rem-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
-    .rem-note { font-size: 0.8rem; color: #b7c7d8; margin-bottom: 4px; }
-    .rem-meta { font-size: 0.75rem; color: var(--muted); }
-    .rem-meta .urgent-txt { color: #ff7b8a; font-weight: 700; }
-    .rem-meta .soon-txt { color: #fcd34d; font-weight: 700; }
+    .rem-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+    .rem-note { font-size: 0.79rem; color: var(--text-2); margin-bottom: 4px; }
+    .rem-meta { font-size: 0.74rem; color: var(--muted); }
+    .rem-meta .urgent-txt { color: var(--danger); font-weight: 700; }
+    .rem-meta .soon-txt { color: var(--warn); font-weight: 700; }
     .rem-left.done-text .rem-title { text-decoration: line-through; }
     .rem-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
     .del-btn, .ext-link {
@@ -302,40 +595,68 @@
       color: var(--muted);
       border-radius: 8px;
       padding: 4px 8px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
     }
     .ext-link { color: var(--accent); border-color: rgba(0, 202, 152, 0.35); }
+    .badge-auto {
+      font-size: 0.67rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--muted);
+      margin-left: 3px;
+    }
 
+    /* Footer utility */
+    .app-foot {
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding: 14px 8px 4px;
+    }
+    .foot-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+
+    /* 3-Tab Bottom Nav */
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(19, 28, 38, 0.96);
+      background: var(--nav-bg);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: center;
-      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
-      gap: 12px;
-      z-index: 30;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      gap: 6px;
+      z-index: 40;
     }
     .nav-btn {
       flex: 1;
-      max-width: 240px;
+      max-width: 190px;
       background: transparent;
       border: none;
       color: var(--muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 6px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
     .hidden { display: none !important; }
-    .empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 0.88rem; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.86rem; }
   </style>
 </head>
 <body>
@@ -343,49 +664,58 @@
     <div class="header-inner">
       <div class="brand">
         <img src="icon-192.png" alt="李 LEAKS" />
-        <div>
+        <div class="brand-text">
           <h1>李 LEAKS</h1>
           <span id="lastUpdated">載入緊情報...</span>
         </div>
       </div>
-      <div class="refresh-box">
-        <span class="countdown" id="countdown">05:00</span>
-        <button class="icon-btn" id="refreshBtn">↻ 刷新</button>
+      <div class="header-actions">
+        <span class="countdown-mini" id="countdown">05:00</span>
+        <button class="pill-btn" id="langBtn" title="切換繁體／簡體">简</button>
+        <button class="pill-btn" id="themeBtn" title="切換深色／淺色">☀️</button>
+        <button class="pill-btn" id="refreshBtn" title="立即刷新">↻</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div id="urgentBanner" class="urgent-banner"></div>
+    <div id="updateBanner" class="banner banner-update"></div>
+    <div id="maintBanner" class="banner banner-maint"></div>
+    <div id="urgentBanner" class="banner banner-urgent"></div>
 
+    <!-- 分頁一：最新流出 -->
     <section id="tabLeaks">
-      <div class="portals">
-        <a class="portal-link" href="https://www.fut.gg/expiring-soon/" target="_blank" rel="noopener">⏰ FUT.GG 即將到期</a>
-        <a class="portal-link" href="https://www.fut.gg/" target="_blank" rel="noopener">⚡ FUT.GG</a>
-        <a class="portal-link" href="https://www.ea.com/ea-sports-fc/ultimate-team/web-app/" target="_blank" rel="noopener">🌐 Web App</a>
-        <a class="portal-link" href="https://www.futbin.com/" target="_blank" rel="noopener">📊 FUTBIN</a>
-        <a class="portal-link" href="https://www.reddit.com/r/EASportsFC/new/" target="_blank" rel="noopener">💬 Reddit FC</a>
-      </div>
+      <div id="eventStrip" class="event-strip"></div>
+      <div id="dailyBriefWrap"></div>
+
+      <div class="portals" id="portalsWrap"></div>
 
       <input id="searchInput" class="search-input" type="search" placeholder="🔍 搜尋球員名、SBC、進化、TOTY..." />
 
-      <div class="chips" id="categoryChips">
-        <button class="chip active" data-cat="全部">全部</button>
-        <button class="chip" data-cat="流出">流出</button>
-        <button class="chip" data-cat="SBC">SBC</button>
-        <button class="chip" data-cat="進化">進化</button>
-        <button class="chip" data-cat="活動">活動</button>
-        <button class="chip" data-cat="更新">更新</button>
-      </div>
-
+      <div class="chips" id="categoryChips"></div>
       <div id="leakList"></div>
     </section>
 
+    <!-- 分頁二：進化推薦 -->
+    <section id="tabEvos" class="hidden">
+      <div class="evo-toolbar">
+        <div class="evo-toolbar-top">
+          <h2 id="evoToolbarTitle">⚡ 熱門進化路線推薦</h2>
+          <button class="del-btn" id="resetUsedEvosBtn">🔄 重設已用</button>
+        </div>
+        <div class="evo-filter-row" id="evoFilterRow"></div>
+        <div class="used-hint" id="usedHintText">點選你已用過嘅進化（或直接撳路線入面嘅步驟），App 會自動剔走受阻路線並置頂最佳替代方案：</div>
+        <div class="chips" id="usedEvoBar" style="margin-bottom:0;"></div>
+      </div>
+      <div id="evoList"></div>
+    </section>
+
+    <!-- 分頁三：到期提醒 -->
     <section id="tabReminders" class="hidden">
       <div class="section-head">
         <div>
-          <h2>自動追蹤即將到期項目</h2>
-          <div class="sub">雲端自動更新 SBC / 進化 / 活動限期，做完可剔選隱藏</div>
+          <h2 id="remHeading">自動追蹤即將到期項目</h2>
+          <div class="sub" id="remSub">雲端自動更新 SBC / 進化 / 活動限期，做完可剔選隱藏</div>
         </div>
         <button id="toggleFormBtn" class="toggle-add-btn">＋ 自訂備忘</button>
       </div>
@@ -400,65 +730,67 @@
           </select>
         </div>
         <input id="remDue" type="datetime-local" />
-        <div class="preset-row">
-          <button type="button" class="preset-btn" data-preset="tonight">今晚 02:00</button>
-          <button type="button" class="preset-btn" data-preset="tomorrow">聽晚 02:00</button>
-          <button type="button" class="preset-btn" data-preset="3d">+3 日 02:00</button>
-          <button type="button" class="preset-btn" data-preset="7d">+7 日 02:00</button>
-        </div>
+        <div class="preset-row" id="presetRow"></div>
         <button id="addRemBtn" class="primary-btn">儲存自訂提醒</button>
       </div>
 
-      <div class="chips" id="expChips">
-        <button class="chip active" data-etype="全部">全部</button>
-        <button class="chip" data-etype="SBC">SBC</button>
-        <button class="chip" data-etype="進化">進化</button>
-        <button class="chip" data-etype="任務">任務</button>
-        <button class="chip" data-etype="活動">活動</button>
-      </div>
-
+      <div class="chips" id="expChips"></div>
       <div id="reminderList"></div>
     </section>
+
+    <div class="app-foot">
+      <span id="footVersion">李 LEAKS v4.0</span>
+      <button id="forceReloadBtn" class="foot-link">清快取強制更新</button>
+    </div>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="tabLeaks">🔥 最新流出</button>
-    <button class="nav-btn" data-tab="tabReminders">⏰ 到期提醒 <span id="remCount"></span></button>
+    <button class="nav-btn active" data-tab="tabLeaks" id="navLeaks">🔥 流出</button>
+    <button class="nav-btn" data-tab="tabEvos" id="navEvos">⚡ 進化推薦</button>
+    <button class="nav-btn" data-tab="tabReminders" id="navReminders">⏰ 到期 <span id="remCount"></span></button>
   </nav>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    // ===== 繁簡即時轉換引擎（零外部依賴）=====
+    const PHRASE_T2S = [["廣東話", "广东话"], ["睇原文", "看原文"], ["搵唔到", "找不到"], ["撳一下", "点一下"], ["簡體", "简体"], ["繁體", "繁体"], ["唔使", "不用"], ["唔好", "不要"], ["唔怕", "不怕"], ["唔會", "不会"], ["唔同", "不同"], ["唔夠", "不够"], ["唔算", "不算"], ["唔啱", "不合"], ["啱啱", "刚刚"], ["仲剩", "还剩"], ["聽晚", "明晚"], ["只睇", "只看"], ["點解", "为什么"]];
+    const T_CHARS = "撳睇搵揀冇咗喺係嘅啲個這為與於從對將後裡裏會開關門問間時長進選還過達運遠適遲連蹤導實寫審專層屬幣幫廣應彈強歸當錄徑復態總慣慘慮慶憂戰戲戶掃採換揮損搶擊擋擔據擠擬攔擴擺數敵斷無舊暫曆曉東條來極構標樣機檔檢權歡歲歷殘氣決沒測準滅滿濾滾濃濟點熱燈營愛獎獨獸獻現環產畫異發盡盤眾睜碼確礎礙離種稱穩競筆節範築簡篩簽類級約紅納純紙紛緊細組終結絕給絡統絲經綜綠維網緒線練編緩緬締緣縛縮績繳續繼罷羅義習職聯聲聽肅勝腳臉臘臨舉興艦萬葉著蓋夢蒼蓮蔭蕩蕭薩藍藝藥蘇處號虧雖蠻衛衝裝補製複襲見規視親覺覽觀觸訂計訊討訓記設許訴診註評詞詢試詩話該詳誇認語誤說誰課調談請論諦諸諾謀講謝謹證識譯議護譽讀變讓讚貝貞負財貢貧貨販貪貫責貯貴買費貼賀資賈賊賓賜賞賢賣質賬賭賴賺賽購贈贏趕趙趨跡踐踴躍車軌軍軒軟較載輔輕輛輝輩輪輸轉轟辦辭辯農邊邏郵鄉鄰鄭鄧醫釋針釣鈍鈔鈕鈞鈴鐵銀銅銘銜銷鋒錯錢錦錫鍋鍵鍾鎮鎖鏈鏡鐘閃閉閏閒閘鬧聞閥閣閱閹隊階際陸陳陰陽陣險隨隱隻雙雜雞難雲電霧靈靜響頁頂項順須頑顧頓頒預領頗頻題額顏願顛顯風飄飛飯飲飾飽餅養餌餘館馬駁駐駕駛駝駭驗騎騙騷驅驍驕驚驛驟體髮鬥鬱魚魯鮮鳥鳳鳴鴨鴻鵝鶴鷹鹽麗麥麵麼黃黨齊齋齒齡龍龜備儲傳傷傾僅價儀億優傑傘倉們偉側偵偽兒兌兩冊凍凜凱別刪則創劃劇劉劍劑動務勞勢勸勵區華協單卻廠壓厭厲參疊嘆啟吳員啞喚喪喲嗎嗚嘔嘗噴嚇嚴囉國圖團圓圍園聖場塊堅報塗塵墮壘壞壯壺壽夠夥奪奮奧妝婦媽娛嬰孫學寧寬寵寶尋爾屆岡島峽崗嵐嶺帥師帳帶幹並莊庫龐廢廳棄張彌彎彙彥徵徹恆恥悅懸悶惡惱慚憐憑憲憶懇懷戀拋擁擇擾攝攤攢斂晝暈暢書術殺楊槍樂樓樞樹橋欄歐毀畢漢沖況洩洶渾淨淺減渦溫湧湯溝漁漲漸潔潛潤潰澤濤濫濱灘灣災烏煉煙煩煥燒爐爛爭爺牆牘牽犧狀猶獄獅獲獵瑪瓊畝瘋療皚皺盧監瞞瞭矯磚礦禦禪禮禿積窮竊竅籌籃粵糞糧糾紀紡紮紳絆絞絨綁綱綴綸縫縱織繞繪纖纜罰翹聰脅脈脫脹腦腫膚膠膩膽臟艙艱虛蝕豐籤懶檻薦橫蘭萊業賦週瀏遊";
+    const S_CHARS = "点看找选没了在是的些个这为与于从对将后里里会开关门问间时长进选还过达运远适迟连踪导实写审专层属币帮广应弹强归当录径复态总惯惨虑庆忧战戏户扫采换挥损抢击挡担据挤拟拦扩摆数敌断无旧暂历晓东条来极构标样机档检权欢岁历残气决没测准灭满滤滚浓济点热灯营爱奖独兽献现环产画异发尽盘众睁码确础碍离种称稳竞笔节范筑简筛签类级约红纳纯纸纷紧细组终结绝给络统丝经综绿维网绪线练编缓缅缔缘缚缩绩缴续继罢罗义习职联声听肃胜脚脸腊临举兴舰万叶着盖梦苍莲荫荡萧萨蓝艺药苏处号亏虽蛮卫冲装补制复袭见规视亲觉览观触订计讯讨训记设许诉诊注评词询试诗话该详夸认语误说谁课调谈请论谛诸诺谋讲谢谨证识译议护誉读变让赞贝贞负财贡贫货贩贪贯责贮贵买费贴贺资贾贼宾赐赏贤卖质账赌赖赚赛购赠赢赶赵趋迹践踊跃车轨军轩软较载辅轻辆辉辈轮输转轰办辞辩农边逻邮乡邻郑邓医释针钓钝钞钮钧铃铁银铜铭衔销锋错钱锦锡锅键钟镇锁链镜钟闪闭闰闲闸闹闻阀阁阅阉队阶际陆陈阴阳阵险随隐只双杂鸡难云电雾灵静响页顶项顺须顽顾顿颁预领颇频题额颜愿颠显风飘飞饭饮饰饱饼养饵余馆马驳驻驾驶驼骇验骑骗骚驱骁骄惊驿骤体发斗郁鱼鲁鲜鸟凤鸣鸭鸿鹅鹤鹰盐丽麦面么黄党齐斋齿龄龙龟备储传伤倾仅价仪亿优杰伞仓们伟侧侦伪儿兑两册冻凛凯别删则创划剧刘剑剂动务劳势劝励区华协单却厂压厌厉参叠叹启吴员哑唤丧哟吗呜呕尝喷吓严啰国图团圆围园圣场块坚报涂尘堕垒坏壮壶寿够伙夺奋奥妆妇妈娱婴孙学宁宽宠宝寻尔届冈岛峡岗岚岭帅师帐带干并庄库庞废厅弃张弥弯汇彦征彻恒耻悦悬闷恶恼惭怜凭宪忆恳怀恋抛拥择扰摄摊攒敛昼晕畅书术杀杨枪乐楼枢树桥栏欧毁毕汉冲况泄汹浑净浅减涡温涌汤沟渔涨渐洁潜润溃泽涛滥滨滩湾灾乌炼烟烦焕烧炉烂争爷墙牍牵牺状犹狱狮获猎玛琼亩疯疗皑皱卢监瞒了矫砖矿御禅礼秃积穷窃窍筹篮粤粪粮纠纪纺扎绅绊绞绒绑纲缀纶缝纵织绕绘纤缆罚翘聪胁脉脱胀脑肿肤胶腻胆脏舱艰虚蚀丰签懒槛荐横兰莱业赋周浏游";
+    const CHAR_MAP = Object.create(null);
+    for (let i = 0; i < T_CHARS.length; i++) CHAR_MAP[T_CHARS[i]] = S_CHARS[i];
 
-    const AUTO_REFRESH_SEC = 300;
-    const MANUAL_KEY = "lee_leaks_reminders_v1";
-    const AUTO_DONE_KEY = "lee_leaks_auto_done_v1";
+    const STORAGE_KEYS = {
+      MANUAL_REM: "lee_leaks_reminders_v1",
+      AUTO_DONE: "lee_leaks_auto_done_v1",
+      USED_EVOS: "lee_leaks_used_evos_v1",
+      THEME: "lee_leaks_theme_v1",
+      LANG: "lee_leaks_lang_v1",
+      LAST_VISIT: "lee_leaks_last_visit_v1",
+    };
 
-    let allItems = [];
-    let autoExpiring = [];
-    let currentCat = "全部";
-    let currentExpType = "全部";
-    let remainSec = AUTO_REFRESH_SEC;
+    let lang = localStorage.getItem(STORAGE_KEYS.LANG) || "tc";
+    let theme = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
 
-    function formatHKTime(iso) {
-      if (!iso) return "";
-      const d = new Date(iso);
-      if (isNaN(d)) return "";
-      return d.toLocaleString("zh-HK", {
-        month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
-      });
-    }
+    // Read previous visit timestamp ONCE on load so new items stay badged during this session
+    const prevVisitIso = localStorage.getItem(STORAGE_KEYS.LAST_VISIT) || "";
+    const prevVisitMs = prevVisitIso ? new Date(prevVisitIso).getTime() : 0;
+    setTimeout(() => {
+      localStorage.setItem(STORAGE_KEYS.LAST_VISIT, new Date().toISOString());
+    }, 4000);
 
-    function relativeTime(iso) {
-      const diffMin = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
-      if (isNaN(diffMin) || diffMin < 1) return "啱啱";
-      if (diffMin < 60) return `${diffMin} 分鐘前`;
-      const h = Math.floor(diffMin / 60);
-      if (h < 24) return `${h} 小時前`;
-      return `${Math.floor(h / 24)} 日前`;
+    function tr(text) {
+      if (lang !== "sc" || !text) return String(text || "");
+      let out = String(text);
+      for (let i = 0; i < PHRASE_T2S.length; i++) {
+        if (out.includes(PHRASE_T2S[i][0])) {
+          out = out.split(PHRASE_T2S[i][0]).join(PHRASE_T2S[i][1]);
+        }
+      }
+      let res = "";
+      for (let i = 0; i < out.length; i++) {
+        const ch = out[i];
+        res += CHAR_MAP[ch] || ch;
+      }
+      return res;
     }
 
     function escapeHtml(s) {
@@ -469,58 +801,241 @@
     function escapeAttr(s) {
       return escapeHtml(s).replace(/`/g, "");
     }
+    function h(s) {
+      return escapeHtml(tr(s));
+    }
 
-    async function loadLeaks() {
-      try {
-        const res = await fetch(`leaks.json?t=${Date.now()}`);
-        const data = await res.json();
-        allItems = data.items || [];
-        autoExpiring = data.expiring || [];
-        document.getElementById("lastUpdated").textContent =
-          `最後更新：${formatHKTime(data.updated_at)}`;
-        renderLeaks();
-        renderReminders();
-      } catch (e) {
-        document.getElementById("leakList").innerHTML =
-          `<div class="empty">暫時載入唔到 leaks.json，請稍後再刷新。</div>`;
+    // ===== Theme & Language =====
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeColorMeta").setAttribute("content", theme === "dark" ? "#00ca98" : "#00a87e");
+      localStorage.setItem(STORAGE_KEYS.THEME, theme);
+    }
+
+    function applyLangUI() {
+      document.documentElement.lang = lang === "sc" ? "zh-CN" : "zh-HK";
+      document.getElementById("langBtn").textContent = lang === "tc" ? "简" : "繁";
+      localStorage.setItem(STORAGE_KEYS.LANG, lang);
+
+      document.getElementById("searchInput").placeholder = tr("🔍 搜尋球員名、SBC、進化、TOTY...");
+      document.getElementById("evoToolbarTitle").textContent = tr("⚡ 熱門進化路線推薦");
+      document.getElementById("resetUsedEvosBtn").textContent = tr("🔄 重設已用");
+      document.getElementById("usedHintText").textContent = tr("點選你已用過嘅進化（或直接撳路線入面嘅步驟），App 會自動剔走受阻路線並置頂最佳替代方案：");
+      document.getElementById("remHeading").textContent = tr("自動追蹤即將到期項目");
+      document.getElementById("remSub").textContent = tr("雲端自動更新 SBC / 進化 / 活動限期，做完可剔選隱藏");
+      document.getElementById("toggleFormBtn").textContent = tr("＋ 自訂備忘");
+      document.getElementById("remTitle").placeholder = tr("自訂項目，例如：A 費 冰封後防線 III");
+      document.getElementById("addRemBtn").textContent = tr("儲存自訂提醒");
+      document.getElementById("forceReloadBtn").textContent = tr("清快取強制更新");
+      document.getElementById("navLeaks").textContent = tr("🔥 流出");
+      document.getElementById("navEvos").textContent = tr("⚡ 進化推薦");
+      document.getElementById("navReminders").innerHTML = `${h("⏰ 到期")} <span id="remCount"></span>`;
+
+      renderStaticControls();
+      renderAll();
+    }
+
+    // ===== App State =====
+    const AUTO_REFRESH_SEC = 300;
+    let feedData = { events: [], maintenance: {}, daily_brief: {}, items: [], evos: [], expiring: [] };
+    let currentCat = "全部";
+    let currentExpType = "全部";
+    let freeEvosOnly = false;
+    let hideBlockedRoutes = false;
+    let expandedEvoIds = new Set();
+    let remainSec = AUTO_REFRESH_SEC;
+    let waitingSW = null;
+
+    function getUsedEvos() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.USED_EVOS) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveUsedEvos(setObj) {
+      localStorage.setItem(STORAGE_KEYS.USED_EVOS, JSON.stringify(Array.from(setObj)));
+      renderEvos();
+    }
+    function toggleUsedEvo(evoId) {
+      const s = getUsedEvos();
+      if (s.has(evoId)) s.delete(evoId); else s.add(evoId);
+      saveUsedEvos(s);
+    }
+
+    function formatHKTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return "";
+      return d.toLocaleString(lang === "sc" ? "zh-CN" : "zh-HK", {
+        month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
+      });
+    }
+
+    function relativeTime(iso) {
+      const diffMin = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+      if (isNaN(diffMin) || diffMin < 1) return tr("啱啱");
+      if (diffMin < 60) return tr(`${diffMin} 分鐘前`);
+      const hVal = Math.floor(diffMin / 60);
+      if (hVal < 24) return tr(`${hVal} 小時前`);
+      return tr(`${Math.floor(hVal / 24)} 日前`);
+    }
+
+    function nextDaily0200HKT() {
+      const now = new Date();
+      // Compute target 02:00 UTC+8 in UTC milliseconds
+      const hktNowMs = now.getTime() + 8 * 3600 * 1000;
+      const hktDate = new Date(hktNowMs);
+      const y = hktDate.getUTCFullYear();
+      const m = hktDate.getUTCMonth();
+      let d = hktDate.getUTCDate();
+      if (hktDate.getUTCHours() >= 2) d += 1;
+      const targetUtcMs = Date.UTC(y, m, d, 2, 0, 0) - 8 * 3600 * 1000;
+      return targetUtcMs;
+    }
+
+    function formatCountdownShort(ms) {
+      if (ms <= 0) return tr("進行中");
+      const totalSec = Math.floor(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (days > 0) return tr(`${days}日 ${hrs}時`);
+      return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function renderEventStrip() {
+      const strip = document.getElementById("eventStrip");
+      const evs = (feedData.events && feedData.events.length)
+        ? feedData.events
+        : [{ id: "evt-daily", name: "EA 每日刷新", type: "daily_0200" }];
+      const nowMs = Date.now();
+      strip.innerHTML = evs.map(ev => {
+        const targetMs = ev.type === "daily_0200" ? nextDaily0200HKT() : new Date(ev.target).getTime();
+        const diff = targetMs - nowMs;
+        if (ev.type !== "daily_0200" && (isNaN(diff) || diff <= 0)) return "";
+        return `
+          <div class="event-pill">
+            <span class="ev-name">${h(ev.name)}</span>
+            <span class="ev-time">${escapeHtml(formatCountdownShort(diff))}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMaintenance() {
+      const m = feedData.maintenance || {};
+      const el = document.getElementById("maintBanner");
+      if (m.active && (m.title || m.window)) {
+        el.style.display = "block";
+        el.innerHTML = `🛠️ <strong>${h(m.title || "EA 停機維護預警")}</strong> ${m.window ? `（${h(m.window)}）` : ""} ${h(m.note || "")} ${m.url ? `<a href="${escapeAttr(m.url)}" target="_blank" rel="noopener">${h("官方公告 ↗")}</a>` : ""}`;
+      } else {
+        el.style.display = "none";
       }
-      remainSec = AUTO_REFRESH_SEC;
+    }
+
+    function renderDailyBrief() {
+      const wrap = document.getElementById("dailyBriefWrap");
+      const b = feedData.daily_brief || {};
+      if (!b.bullets || !b.bullets.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="brief-card">
+          <div class="brief-head">
+            <h2>📰 ${h("今日 30 秒懶人日報")}</h2>
+            <span>${escapeHtml(b.date || "")}</span>
+          </div>
+          <ul class="brief-list">
+            ${b.bullets.map(line => `<li>${h(line)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderStaticControls() {
+      const portals = [
+        ["⏰ FUT.GG 即將到期", "https://www.fut.gg/expiring-soon/"],
+        ["⚡ FUT.GG 進化實驗室", "https://www.fut.gg/evolutions/"],
+        ["🌐 Web App", "https://www.ea.com/ea-sports-fc/ultimate-team/web-app/"],
+        ["📊 FUTBIN", "https://www.futbin.com/"],
+        ["💬 Reddit FC", "https://www.reddit.com/r/EASportsFC/new/"],
+      ];
+      document.getElementById("portalsWrap").innerHTML = portals
+        .map(([label, url]) => `<a class="portal-link" href="${url}" target="_blank" rel="noopener">${h(label)}</a>`)
+        .join("");
+
+      const cats = ["全部", "流出", "SBC", "進化", "活動", "更新"];
+      document.getElementById("categoryChips").innerHTML = cats
+        .map(c => `<button class="chip ${currentCat === c ? "active" : ""}" data-cat="${c}">${h(c)}</button>`)
+        .join("");
+
+      const etypes = ["全部", "SBC", "進化", "任務", "活動"];
+      document.getElementById("expChips").innerHTML = etypes
+        .map(c => `<button class="chip ${currentExpType === c ? "active" : ""}" data-etype="${c}">${h(c)}</button>`)
+        .join("");
+
+      const presets = [["tonight", "今晚 02:00"], ["tomorrow", "聽晚 02:00"], ["3d", "+3 日 02:00"], ["7d", "+7 日 02:00"]];
+      document.getElementById("presetRow").innerHTML = presets
+        .map(([k, label]) => `<button type="button" class="preset-btn" data-preset="${k}">${h(label)}</button>`)
+        .join("");
+
+      const sel = document.getElementById("remType");
+      const curVal = sel.value || "SBC";
+      sel.innerHTML = ["SBC", "進化", "任務"]
+        .map(v => `<option value="${v}" ${curVal === v ? "selected" : ""}>${h(v)}</option>`)
+        .join("");
+    }
+
+    function relBadgeHtml(rel) {
+      if (rel === "官宣") return `<span class="rel-badge rel-official">✅ ${h("官宣")}</span>`;
+      if (rel === "社群傳聞") return `<span class="rel-badge rel-rumor">👀 ${h("社群傳聞")}</span>`;
+      return `<span class="rel-badge rel-high">🔥 ${h("高可信流出")}</span>`;
     }
 
     function renderLeaks() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = allItems.filter(item => {
+      const items = feedData.items || [];
+      const filtered = items.filter(item => {
         const catOk = currentCat === "全部" || item.category === currentCat;
         if (!catOk) return false;
         if (!q) return true;
-        const hay = `${item.title} ${item.summary} ${(item.players || []).join(" ")}`.toLowerCase();
+        const hay = `${item.title} ${item.summary} ${tr(item.title)} ${tr(item.summary)} ${(item.players || []).join(" ")}`.toLowerCase();
         return hay.includes(q);
       });
 
       const list = document.getElementById("leakList");
       if (!filtered.length) {
-        list.innerHTML = `<div class="empty">暫時未有符合條件嘅流出情報，可以試下切換「全部」或按右上角刷新。</div>`;
+        list.innerHTML = `<div class="empty">${h("暫時未有符合條件嘅流出情報，可以切換「全部」或按右上角刷新。")}</div>`;
         return;
       }
 
-      list.innerHTML = filtered.map(item => `
-        <article class="card">
-          <div class="card-top">
-            <span class="badge ${escapeAttr(item.category)}">${escapeHtml(item.category)}</span>
-            <span class="time">${relativeTime(item.published_at)} · ${formatHKTime(item.published_at)}</span>
-          </div>
-          <h2>${escapeHtml(item.title)}</h2>
-          <p>${escapeHtml(item.summary)}</p>
-          ${(item.players && item.players.length) ? `
-            <div class="tags">
-              ${item.players.map(p => `<span class="tag" onclick="quickSearch('${escapeAttr(p)}')">#${escapeHtml(p)}</span>`).join("")}
-            </div>` : ""}
-          <div class="card-foot">
-            <span>來源：${escapeHtml(item.source || "")}</span>
-            <a href="${escapeAttr(item.url)}" target="_blank" rel="noopener">睇原文 ↗</a>
-          </div>
-        </article>
-      `).join("");
+      list.innerHTML = filtered.map(item => {
+        const pubMs = new Date(item.published_at).getTime();
+        const isNew = prevVisitMs > 0 && !isNaN(pubMs) && pubMs > prevVisitMs;
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="badge-group">
+                <span class="badge ${escapeAttr(item.category)}">${h(item.category)}</span>
+                ${relBadgeHtml(item.reliability)}
+                ${isNew ? `<span class="new-dot">NEW</span>` : ""}
+              </div>
+              <span class="time">${escapeHtml(relativeTime(item.published_at))} · ${escapeHtml(formatHKTime(item.published_at))}</span>
+            </div>
+            <h2>${h(item.title)}</h2>
+            <p>${h(item.summary)}</p>
+            ${(item.players && item.players.length) ? `
+              <div class="tags">
+                ${item.players.map(p => `<span class="tag" onclick="quickSearch('${escapeAttr(p)}')">#${h(p)}</span>`).join("")}
+              </div>` : ""}
+            <div class="card-foot">
+              <span>${h("來源：")}${escapeHtml(item.source || "")}</span>
+              <a href="${escapeAttr(item.url)}" target="_blank" rel="noopener">${h("睇原文 ↗")}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     function quickSearch(word) {
@@ -528,27 +1043,136 @@
       renderLeaks();
     }
 
+    // ===== Evo Recommender Tab =====
+    function renderEvos() {
+      const evos = feedData.evos || [];
+      const used = getUsedEvos();
+
+      // Filter toolbar toggles
+      document.getElementById("evoFilterRow").innerHTML = `
+        <button class="chip ${freeEvosOnly ? "active" : ""}" id="btnFreeOnly">🆓 ${h("只睇免費 Evo")}</button>
+        <button class="chip ${hideBlockedRoutes ? "active" : ""}" id="btnHideBlocked">🙈 ${h("隱藏已用受阻路線")}</button>
+      `;
+      document.getElementById("btnFreeOnly").onclick = () => { freeEvosOnly = !freeEvosOnly; renderEvos(); };
+      document.getElementById("btnHideBlocked").onclick = () => { hideBlockedRoutes = !hideBlockedRoutes; renderEvos(); };
+
+      // Collect all unique step evo_ids for quick toggle bar
+      const stepMap = new Map();
+      evos.forEach(ev => {
+        stepMap.set(ev.id, ev.name.split(" (")[0]);
+        (ev.routes || []).forEach(r => {
+          (r.steps || []).forEach(s => {
+            if (!stepMap.has(s.evo_id)) stepMap.set(s.evo_id, s.name);
+          });
+        });
+      });
+
+      document.getElementById("usedEvoBar").innerHTML = Array.from(stepMap.entries()).map(([id, name]) => {
+        const isUsed = used.has(id);
+        return `<button class="chip ${isUsed ? "used-on" : ""}" onclick="toggleUsedEvo('${escapeAttr(id)}')">${isUsed ? "❌ " : ""}${h(name)}</button>`;
+      }).join("");
+
+      const visibleEvos = evos.filter(ev => !freeEvosOnly || ev.is_free);
+      const container = document.getElementById("evoList");
+      if (!visibleEvos.length) {
+        container.innerHTML = `<div class="empty">${h("暫時未有符合篩選條件嘅進化推薦。")}</div>`;
+        return;
+      }
+
+      // Auto-expand first evo on first visit
+      if (expandedEvoIds.size === 0 && visibleEvos.length) {
+        expandedEvoIds.add(visibleEvos[0].id);
+      }
+
+      container.innerHTML = visibleEvos.map(ev => {
+        const isOpen = expandedEvoIds.has(ev.id);
+        const evaluated = (ev.routes || []).map((r, idx) => {
+          const blockedSteps = (r.steps || []).filter(s => used.has(s.evo_id));
+          return { ...r, idx, blocked: blockedSteps.length > 0, blockedNames: blockedSteps.map(s => s.name) };
+        });
+        // Feasible routes first, blocked routes pushed down
+        evaluated.sort((a, b) => Number(a.blocked) - Number(b.blocked) || a.idx - b.idx);
+        const feasibleCount = evaluated.filter(r => !r.blocked).length;
+        const displayRoutes = hideBlockedRoutes ? evaluated.filter(r => !r.blocked) : evaluated;
+        const dueTxt = ev.due ? `${h("截止：")}${formatHKTime(ev.due)}` : "";
+
+        return `
+          <div class="evo-card">
+            <div class="evo-card-head" onclick="toggleExpandEvo('${escapeAttr(ev.id)}')">
+              <div>
+                <div class="evo-title">${isOpen ? "▾ " : "▸ "}${h(ev.name)}</div>
+                <div class="evo-meta">
+                  ${h(ev.requirements)}<br/>
+                  ${h(ev.upgrades)}${dueTxt ? ` · ${dueTxt}` : ""}
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+                <span class="cost-tag ${ev.is_free ? "cost-free" : "cost-paid"}">${h(ev.cost)}</span>
+                <span style="font-size:0.71rem;color:var(--muted);">${h(`可行路線：${feasibleCount}/${evaluated.length}`)}</span>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="evo-body">
+                ${displayRoutes.length ? displayRoutes.map((r, rPos) => {
+                  const isBest = !r.blocked && rPos === 0;
+                  return `
+                    <div class="route-box ${isBest ? "best-route" : ""} ${r.blocked ? "blocked-route" : ""}">
+                      <div class="route-head">
+                        <span class="route-label">${h(r.label)}</span>
+                        ${isBest ? `<span class="best-pill">👑 ${h("當前最佳可行路線")}</span>` : ""}
+                        ${r.blocked ? `<span class="blocked-pill">❌ ${h("已用：")}${h(r.blockedNames.join("、"))}</span>` : ""}
+                      </div>
+                      <div class="step-flow">
+                        ${(r.steps || []).map((s, sIdx) => {
+                          const sUsed = used.has(s.evo_id);
+                          return `${sIdx > 0 ? `<span class="step-arrow">→</span>` : ""}<button type="button" class="step-pill ${sUsed ? "step-used" : ""}" title="${h("按此標記為已用／未用")}" onclick="toggleUsedEvo('${escapeAttr(s.evo_id)}')">Step ${sIdx + 1}: ${h(s.name)}${sUsed ? " ❌" : ""}</button>`;
+                        }).join("")}
+                      </div>
+                      ${r.order_warning ? `<div class="order-warn">${h(r.order_warning)}</div>` : ""}
+                      <div class="player-row">
+                        ${(r.players || []).map(p => `<span class="player-chip">⭐ ${h(p)}</span>`).join("")}
+                      </div>
+                      ${r.note ? `<div class="route-note">${h(r.note)}</div>` : ""}
+                    </div>
+                  `;
+                }).join("") : `<div class="empty">${h("呢個進化嘅路線都包含你標記為已用嘅步驟，可按右上角「重設已用」或查 FUT.GG。")}</div>`}
+                <div style="text-align:right;margin-top:4px;">
+                  <a class="ext-link" href="${escapeAttr(ev.url || "https://www.fut.gg/evolutions/")}" target="_blank" rel="noopener">${h("去 FUT.GG 核對冷門卡數值 ↗")}</a>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleExpandEvo(evoId) {
+      if (expandedEvoIds.has(evoId)) expandedEvoIds.delete(evoId);
+      else expandedEvoIds.add(evoId);
+      renderEvos();
+    }
+
+    // ===== Expiring & Manual Reminders =====
     function getManualReminders() {
-      try { return JSON.parse(localStorage.getItem(MANUAL_KEY) || "[]"); }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.MANUAL_REM) || "[]"); }
       catch { return []; }
     }
     function saveManualReminders(list) {
-      localStorage.setItem(MANUAL_KEY, JSON.stringify(list));
+      localStorage.setItem(STORAGE_KEYS.MANUAL_REM, JSON.stringify(list));
       renderReminders();
     }
     function getAutoDoneMap() {
-      try { return JSON.parse(localStorage.getItem(AUTO_DONE_KEY) || "{}"); }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.AUTO_DONE) || "{}"); }
       catch { return {}; }
     }
     function toggleAutoDone(id) {
       const m = getAutoDoneMap();
       m[id] = !m[id];
-      localStorage.setItem(AUTO_DONE_KEY, JSON.stringify(m));
+      localStorage.setItem(STORAGE_KEYS.AUTO_DONE, JSON.stringify(m));
       renderReminders();
     }
     function toggleManualDone(id) {
-      const list = getManualReminders().map(r => r.id === id ? { ...r, done: !r.done } : r);
-      saveManualReminders(list);
+      saveManualReminders(getManualReminders().map(r => r.id === id ? { ...r, done: !r.done } : r));
     }
     function deleteManual(id) {
       saveManualReminders(getManualReminders().filter(r => r.id !== id));
@@ -556,25 +1180,27 @@
 
     function formatRemaining(dueIso) {
       const ms = new Date(dueIso).getTime() - Date.now();
-      if (isNaN(ms)) return { text: "未知時間", level: "normal" };
-      if (ms <= 0) return { text: "已到期", level: "expired" };
+      if (isNaN(ms)) return { text: tr("未知時間"), level: "normal" };
+      if (ms <= 0) return { text: tr("已到期"), level: "expired" };
       const hrs = Math.floor(ms / 3600000);
       const mins = Math.floor((ms % 3600000) / 60000);
-      if (hrs < 24) return { text: `仲剩 ${hrs} 小時 ${mins} 分鐘`, level: "urgent" };
+      if (hrs < 24) return { text: tr(`仲剩 ${hrs} 小時 ${mins} 分鐘`), level: "urgent" };
       const days = Math.floor(hrs / 24);
-      if (days <= 3) return { text: `仲剩 ${days} 日 ${hrs % 24} 小時`, level: "soon" };
-      return { text: `仲剩 ${days} 日 ${hrs % 24} 小時`, level: "normal" };
+      if (days <= 3) return { text: tr(`仲剩 ${days} 日 ${hrs % 24} 小時`), level: "soon" };
+      return { text: tr(`仲剩 ${days} 日 ${hrs % 24} 小時`), level: "normal" };
     }
 
     function renderReminders() {
       const autoDone = getAutoDoneMap();
+      const autoList = feedData.expiring || [];
       const merged = [
-        ...autoExpiring.map(x => ({ ...x, isAuto: true, done: Boolean(autoDone[x.id]) })),
+        ...autoList.map(x => ({ ...x, isAuto: true, done: Boolean(autoDone[x.id]) })),
         ...getManualReminders().map(x => ({ ...x, isAuto: false })),
       ].sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.due) - new Date(b.due));
 
       const activeList = merged.filter(r => !r.done && formatRemaining(r.due).level !== "expired");
-      document.getElementById("remCount").textContent = activeList.length ? `(${activeList.length})` : "";
+      const countEl = document.getElementById("remCount");
+      if (countEl) countEl.textContent = activeList.length ? `(${activeList.length})` : "";
 
       const urgents = merged.filter(r => {
         if (r.done) return false;
@@ -586,7 +1212,7 @@
         const first = urgents[0];
         const st = formatRemaining(first.due);
         banner.style.display = "block";
-        banner.innerHTML = `⚠️ <strong>就快到期</strong>：${escapeHtml(first.title)}（${st.text}）${urgents.length > 1 ? ` ＋ 另外 ${urgents.length - 1} 項` : ""}`;
+        banner.innerHTML = `⚠️ <strong>${h("就快到期")}</strong>：${h(first.title)}（${escapeHtml(st.text)}）${urgents.length > 1 ? h(` ＋ 另外 ${urgents.length - 1} 項`) : ""}`;
       } else {
         banner.style.display = "none";
       }
@@ -594,7 +1220,7 @@
       const filtered = merged.filter(r => currentExpType === "全部" || r.type === currentExpType);
       const container = document.getElementById("reminderList");
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty">暫時未有呢個分類嘅到期項目。</div>`;
+        container.innerHTML = `<div class="empty">${h("暫時未有呢個分類嘅到期項目。")}</div>`;
         return;
       }
 
@@ -609,19 +1235,19 @@
               <input type="checkbox" ${r.done ? "checked" : ""} onchange="${toggleFn}" />
               <div>
                 <div class="rem-title">
-                  <span class="badge ${escapeAttr(r.type)}">${escapeHtml(r.type)}</span>
-                  ${r.isAuto ? `<span class="badge-auto">自動</span>` : `<span class="badge-auto">自訂</span>`}
-                  ${escapeHtml(r.title)}
+                  <span class="badge ${escapeAttr(r.type)}">${h(r.type)}</span>
+                  <span class="badge-auto">${h(r.isAuto ? "自動" : "自訂")}</span>
+                  ${h(r.title)}
                 </div>
-                ${r.note ? `<div class="rem-note">${escapeHtml(r.note)}</div>` : ""}
+                ${r.note ? `<div class="rem-note">${h(r.note)}</div>` : ""}
                 <div class="rem-meta">
-                  截止：${formatHKTime(r.due)} · <span class="${timeCls}">${r.done ? "已完成／已略過" : st.text}</span>
+                  ${h("截止：")}${escapeHtml(formatHKTime(r.due))} · <span class="${timeCls}">${r.done ? h("已完成／已略過") : escapeHtml(st.text)}</span>
                 </div>
               </div>
             </div>
             <div class="rem-actions">
-              ${r.url ? `<a class="ext-link" href="${escapeAttr(r.url)}" target="_blank" rel="noopener">詳情 ↗</a>` : ""}
-              ${!r.isAuto ? `<button class="del-btn" onclick="deleteManual('${escapeAttr(r.id)}')">刪除</button>` : ""}
+              ${r.url ? `<a class="ext-link" href="${escapeAttr(r.url)}" target="_blank" rel="noopener">${h("詳情 ↗")}</a>` : ""}
+              ${!r.isAuto ? `<button class="del-btn" onclick="deleteManual('${escapeAttr(r.id)}')">${h("刪除")}</button>` : ""}
             </div>
           </div>
         `;
@@ -646,35 +1272,121 @@
         `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T02:00`;
     }
 
+    function renderAll() {
+      if (feedData.updated_at) {
+        document.getElementById("lastUpdated").textContent = `${tr("最後更新：")}${formatHKTime(feedData.updated_at)}`;
+      }
+      renderEventStrip();
+      renderMaintenance();
+      renderDailyBrief();
+      renderLeaks();
+      renderEvos();
+      renderReminders();
+    }
+
+    async function loadLeaks() {
+      try {
+        const res = await fetch(`leaks.json?t=${Date.now()}`);
+        feedData = await res.json();
+        renderAll();
+      } catch (e) {
+        document.getElementById("leakList").innerHTML =
+          `<div class="empty">${h("暫時載入唔到 leaks.json，請稍後再刷新。")}</div>`;
+      }
+      remainSec = AUTO_REFRESH_SEC;
+    }
+
+    // ===== Service Worker & Auto New-Version Detection =====
+    function showUpdateBanner(sw) {
+      waitingSW = sw;
+      const b = document.getElementById("updateBanner");
+      b.style.display = "block";
+      b.textContent = tr("✨ 發現新版本，按此立即更新介面");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js");
+          if (reg.waiting) showUpdateBanner(reg.waiting);
+          reg.addEventListener("updatefound", () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener("statechange", () => {
+              if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                showUpdateBanner(nw);
+              }
+            });
+          });
+          navigator.serviceWorker.addEventListener("controllerchange", () => {
+            window.location.reload();
+          });
+        } catch {}
+      });
+    }
+
+    document.getElementById("updateBanner").addEventListener("click", () => {
+      if (waitingSW) waitingSW.postMessage({ type: "SKIP_WAITING" });
+      else window.location.reload();
+    });
+
+    document.getElementById("forceReloadBtn").addEventListener("click", async () => {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.update().catch(() => {})));
+      }
+      window.location.reload();
+    });
+
+    // ===== Event Listeners =====
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      theme = theme === "dark" ? "light" : "dark";
+      applyTheme();
+    });
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "tc" ? "sc" : "tc";
+      applyLangUI();
+    });
     document.getElementById("searchInput").addEventListener("input", renderLeaks);
-    document.getElementById("refreshBtn").addEventListener("click", loadLeaks);
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistration().then(r => r && r.update().catch(() => {}));
+      }
+      loadLeaks();
+    });
     document.getElementById("categoryChips").addEventListener("click", e => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
-      document.querySelectorAll("#categoryChips .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
       currentCat = btn.dataset.cat;
+      renderStaticControls();
       renderLeaks();
     });
     document.getElementById("expChips").addEventListener("click", e => {
       const btn = e.target.closest(".chip");
       if (!btn) return;
-      document.querySelectorAll("#expChips .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
       currentExpType = btn.dataset.etype;
+      renderStaticControls();
       renderReminders();
+    });
+    document.getElementById("presetRow").addEventListener("click", e => {
+      const btn = e.target.closest(".preset-btn");
+      if (btn) setPresetDate(btn.dataset.preset);
+    });
+    document.getElementById("resetUsedEvosBtn").addEventListener("click", () => {
+      saveUsedEvos(new Set());
     });
     document.getElementById("toggleFormBtn").addEventListener("click", () => {
       document.getElementById("manualFormCard").classList.toggle("hidden");
-    });
-    document.querySelectorAll(".preset-btn").forEach(btn => {
-      btn.addEventListener("click", () => setPresetDate(btn.dataset.preset));
     });
     document.getElementById("addRemBtn").addEventListener("click", () => {
       const title = document.getElementById("remTitle").value.trim();
       const type = document.getElementById("remType").value;
       const due = document.getElementById("remDue").value;
-      if (!title || !due) return alert("請填好項目名稱同到期時間！");
+      if (!title || !due) return alert(tr("請填好項目名稱同到期時間！"));
       const list = getManualReminders();
       list.push({ id: `manual-${Date.now()}`, title, type, due: new Date(due).toISOString(), done: false });
       saveManualReminders(list);
@@ -683,8 +1395,9 @@
     });
 
     function switchTab(tabId) {
-      document.getElementById("tabLeaks").classList.toggle("hidden", tabId !== "tabLeaks");
-      document.getElementById("tabReminders").classList.toggle("hidden", tabId !== "tabReminders");
+      ["tabLeaks", "tabEvos", "tabReminders"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
     }
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -692,17 +1405,21 @@
     });
     document.getElementById("urgentBanner").addEventListener("click", () => switchTab("tabReminders"));
 
+    // Tick every second: refresh countdown + live event countdowns
     setInterval(() => {
       remainSec--;
       if (remainSec <= 0) loadLeaks();
       const m = String(Math.floor(remainSec / 60)).padStart(2, "0");
       const s = String(remainSec % 60).padStart(2, "0");
       document.getElementById("countdown").textContent = `${m}:${s}`;
+      renderEventStrip();
     }, 1000);
 
     setInterval(renderReminders, 60000);
+
+    applyTheme();
     setPresetDate("tonight");
-    renderReminders();
+    applyLangUI();
     loadLeaks();
   </script>
 </body>

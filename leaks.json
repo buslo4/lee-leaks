@@ -1,12 +1,47 @@
 {
-  "updated_at": "2026-12-30T12:20:00+08:00",
-  "status": "已預載最新情報，正等待下次雲端自動同步",
+  "version": "4.0",
+  "updated_at": "2026-12-30T12:50:00+08:00",
+  "last_meta_sync": "2026-12-30T12:50:00+08:00",
+  "status": "v4 已預載最新情報、進化路線與到期清單",
+  "events": [
+    {
+      "id": "evt-daily",
+      "name": "EA 每日刷新",
+      "type": "daily_0200"
+    },
+    {
+      "id": "evt-running-riot",
+      "name": "Running Riot",
+      "target": "2027-01-02T02:00:00+08:00"
+    },
+    {
+      "id": "evt-toty",
+      "name": "TOTY 預測開波",
+      "target": "2027-01-16T02:00:00+08:00"
+    }
+  ],
+  "maintenance": {
+    "active": false,
+    "title": "",
+    "window": "",
+    "note": "",
+    "url": "https://x.com/EASFCDirect"
+  },
+  "daily_brief": {
+    "date": "2026-12-30",
+    "bullets": [
+      "新活動 Running Riot 全 31 人名單流出（91 拉芬拿、90 馬昆奴斯、90 長谷川唯領銜），1 月 2 日凌晨 2:00 接力冬季百搭。",
+      "冬季挑戰 4 聽晚凌晨 2:00 到期記得清埋可交易包；88 高迪 SBC 剩最後 5 日，準備好肥嘅玩家留意截數。",
+      "免費神進化「寒霜覆層」＋「攔截+」同時在線，串連養中堅切記「先寒霜、後金勾」，免鎖死 0 金技條件。"
+    ]
+  },
   "items": [
     {
       "id": "seed-running-riot-01",
       "category": "流出",
+      "reliability": "高可信流出",
       "title": "新活動 Running Riot 全 31 人名單流出！拉芬拿 91 領銜",
-      "summary": "冬季百搭 1 月 1 日完結後，將由全新高節奏活動 Running Riot 接力（1 月 1 至 8 日）。流出陣容包括 91 拉芬拿、90 馬昆奴斯、90 長谷川唯、90 甘美治、89 維爾茨、89 Paralluelo、88 居萊爾等。",
+      "summary": "冬季百搭 1 月 2 日凌晨 2:00 完結後，將由全新高節奏活動 Running Riot 接力（1 隊制）。流出陣容包括 91 拉芬拿、90 馬昆奴斯、90 長谷川唯、90 甘美治、89 維爾茨、89 Paralluelo、88 居萊爾等。",
       "players": [
         "Raphinha",
         "Marquinhos",
@@ -18,9 +53,26 @@
       "published_at": "2026-12-29T18:00:00+08:00"
     },
     {
+      "id": "seed-evos-03",
+      "category": "進化",
+      "reliability": "官宣",
+      "title": "免費防線神進化：寒霜覆層 Frost Layer ＋ 攔截+ 現已上架",
+      "summary": "免費 83 分以下 CB 進化「寒霜覆層」打 3 場升 84 分（0 金技），可配合免費「攔截+」（86 分以下 0 金技）單獨用或串連進階，Lacroix、van de Ven、Araujo 均係最熱門選擇。",
+      "players": [
+        "Frost Layer",
+        "Intercept+",
+        "Lacroix",
+        "Araujo"
+      ],
+      "source": "EA FC 27 / FUT.GG",
+      "url": "https://www.fut.gg/evolutions/",
+      "published_at": "2026-12-28T02:00:00+08:00"
+    },
+    {
       "id": "seed-ww-team2-02",
       "category": "活動",
-      "title": "冬季百搭 Team 2 ＋ 15 張 Mini Release 現已上架",
+      "reliability": "官宣",
+      "title": "冬季百搭 Team 2 ＋ 15 張 Mini Release 最後衝刺",
       "summary": "Winter Wildcards 活動去到 1 月 2 日凌晨 2:00 完結。Team 2 由 96 比利、簡迪、列貝利、巴雷拉領軍，並加入大量轉位卡如 ST 丹般恩、CB 拉比奧特等。",
       "players": [
         "Pelé",
@@ -28,28 +80,29 @@
         "Barella",
         "Winter Wildcards"
       ],
-      "source": "GAMES.GG",
+      "source": "EA Official / GAMES.GG",
       "url": "https://games.gg/ea-sports-fc-27/guides/ea-sports-fc-27-winter-wildcards-release-date-season-3-roadmap/",
       "published_at": "2026-12-27T20:00:00+08:00"
     },
     {
-      "id": "seed-evos-03",
-      "category": "進化",
-      "title": "免費防線神進化：寒霜覆層 Frost Layer ＋ 攔截+ 上架",
-      "summary": "免費 83 分以下 CB 進化「寒霜覆層」打 3 場升 84 分（0 金技），可配合免費「攔截+」（86 分以下 0 金技）單獨用或串連進階，Lacroix、van de Ven、Araujo 都係熱門選擇。",
+      "id": "seed-toty-rumor-05",
+      "category": "流出",
+      "reliability": "社群傳聞",
+      "title": "TOTY 熱身週預測 1 月 9 日展開，建議開始留高分包",
+      "summary": "社群料源普遍預期 Running Riot 完結後會先開一週 TOTY Warmup 任務同升級包，1 月 16 日凌晨 2:00 正式放 TOTY 前鋒入池；可交易 85–86 肥逢週二三易抽高。",
       "players": [
-        "Frost Layer",
-        "Intercept+",
-        "Lacroix",
-        "Araujo"
+        "TOTY",
+        "TOTY Warmup",
+        "Fodder"
       ],
-      "source": "FUT Mind",
-      "url": "https://www.fut.gg/evolutions/",
-      "published_at": "2026-12-28T02:00:00+08:00"
+      "source": "Reddit r/EASportsFC",
+      "url": "https://www.reddit.com/r/EASportsFC/new/",
+      "published_at": "2026-12-27T11:30:00+08:00"
     },
     {
       "id": "seed-barclaysmen-04",
       "category": "活動",
+      "reliability": "官宣",
       "title": "免費 86 英超 Barclaysmen 英雄卡 1 月 12 日自動升 87",
       "summary": "1 月 15 日前登入遊玩 FC 27 即可免費領取 6 選 1 英超經典英雄（史杜列治、雲達華治、柏達臣、奧高查、基拔圖施華、侯活），1 月 12 日自動升級至 87 分，配合任務進化更可升到 88。",
       "players": [
@@ -61,6 +114,210 @@
       "source": "EA Official",
       "url": "https://www.ea.com/games/ea-sports-fc/fc-27/news/fc-27-season-3-pl-barclaysmen",
       "published_at": "2026-12-26T15:00:00+08:00"
+    }
+  ],
+  "evos": [
+    {
+      "id": "evo-frost-layer",
+      "name": "寒霜覆層 (Frost Layer)",
+      "is_free": true,
+      "cost": "免費",
+      "requirements": "總評 ≤ 83 · 位置 CB · 0 金技 · 銀技 ≤ 7",
+      "upgrades": "總評升至 84 · 雙速上限 85 · 防守/身體/反應冷靜全面強化（保留 0 金技）",
+      "due": "2027-01-10T02:00:00+08:00",
+      "url": "https://www.fut.gg/evolutions/",
+      "routes": [
+        {
+          "id": "r-frost-intercept",
+          "label": "雙連神獸線（先補底再加金勾）",
+          "steps": [
+            {
+              "evo_id": "evo-frost-layer",
+              "name": "寒霜覆層"
+            },
+            {
+              "evo_id": "evo-intercept-plus",
+              "name": "攔截+"
+            }
+          ],
+          "order_warning": "⚠️ 嚴格次序：必須先做「寒霜覆層」再食「攔截+」！先食金勾變 1 金技會即時喪失寒霜入場資格。",
+          "players": [
+            "82 普金 Lacroix (車路士)",
+            "81 普金 van de Ven (熱刺)",
+            "83 普金 Kim Min Jae (拜仁)"
+          ],
+          "note": "4 場免費造出 84 分 190cm+ 高速金攔截中堅，日後 TOTY 出 84–85 CB 大進化直接變畢業卡。"
+        },
+        {
+          "id": "r-frost-backline",
+          "label": "左腳防線連進線（兼顧 LB/CB）",
+          "steps": [
+            {
+              "evo_id": "evo-frost-layer",
+              "name": "寒霜覆層"
+            },
+            {
+              "evo_id": "evo-frozen-backline",
+              "name": "冰封後防線"
+            }
+          ],
+          "order_warning": "⚠️ 嚴格次序：必須先完成「寒霜覆層」補齊防守同反應，再入「冰封後防線」拎金快步+。",
+          "players": [
+            "81 普金 van de Ven (CB/LB)",
+            "83 普金 Hancko (馬體會)",
+            "83 普金 Iñigo Martínez"
+          ],
+          "note": "啱用嚟造 70 高位超高速左腳中堅，追對面直塞身後極有安全感。"
+        },
+        {
+          "id": "r-frost-solo",
+          "label": "單食養胚線（保留 0 金技等 TOTY）",
+          "steps": [
+            {
+              "evo_id": "evo-frost-layer",
+              "name": "寒霜覆層"
+            }
+          ],
+          "order_warning": "",
+          "players": [
+            "82 普金 Lacroix",
+            "81 普金 van de Ven",
+            "82 普金 de Ligt (曼聯)"
+          ],
+          "note": "已用走攔截+ 或唔想太早鎖死金技格嘅最佳後備方案，留住 84 分 0 金技等下月免費大進化。"
+        }
+      ]
+    },
+    {
+      "id": "evo-intercept-plus",
+      "name": "攔截+ (Intercept+)",
+      "is_free": true,
+      "cost": "免費",
+      "requirements": "總評 ≤ 86 · 任何位置 · 0 金技",
+      "upgrades": "賦予「金攔截+ (Intercept+)」· 唔加總評（唔影響日後總評上限）",
+      "due": "2027-01-12T02:00:00+08:00",
+      "url": "https://www.fut.gg/evolutions/",
+      "routes": [
+        {
+          "id": "r-int-after-frost",
+          "label": "先寒霜後金勾（84 胚子連進）",
+          "steps": [
+            {
+              "evo_id": "evo-frost-layer",
+              "name": "寒霜覆層"
+            },
+            {
+              "evo_id": "evo-intercept-plus",
+              "name": "攔截+"
+            }
+          ],
+          "order_warning": "⚠️ 切勿倒轉！必須先完 3 場「寒霜覆層」，最後先補「攔截+」。",
+          "players": [
+            "82 普金 Lacroix",
+            "81 普金 van de Ven"
+          ],
+          "note": "一次過補齊數值同頂級防守金技，長線升值潛力最高。"
+        },
+        {
+          "id": "r-int-solo-ready",
+          "label": "單食補齊即戰力神獸（最推薦拆用）",
+          "steps": [
+            {
+              "evo_id": "evo-intercept-plus",
+              "name": "攔截+"
+            }
+          ],
+          "order_warning": "",
+          "players": [
+            "86 雷霆 Araujo (利物浦)",
+            "85 天生榮耀 Bisseck (國米)",
+            "86 冬季 De Winter (AC米蘭)"
+          ],
+          "note": "如果寒霜覆層已經用咗喺其他卡，直接畀 86 Araujo（本身齊 6 防守銀技唯獨缺攔截）即刻變即戰力怪獸。"
+        }
+      ]
+    },
+    {
+      "id": "evo-frozen-backline",
+      "name": "冰封後防線 (Frozen Backline)",
+      "is_free": true,
+      "cost": "免費",
+      "requirements": "後衛（LB/RB/CB）· 依階段總評上限升級",
+      "upgrades": "全面提升雙速、防守與盤帶 · 尾階解鎖「金快步+ (Quick Step+)」",
+      "due": "2027-01-08T02:00:00+08:00",
+      "url": "https://www.fut.gg/evolutions/",
+      "routes": [
+        {
+          "id": "r-fb-triple",
+          "label": "三連究極左腳中堅線",
+          "steps": [
+            {
+              "evo_id": "evo-frost-layer",
+              "name": "寒霜覆層"
+            },
+            {
+              "evo_id": "evo-frozen-backline",
+              "name": "冰封後防線"
+            },
+            {
+              "evo_id": "evo-intercept-plus",
+              "name": "攔截+"
+            }
+          ],
+          "order_warning": "⚠️ 三步次序不能亂：寒霜補底 → 冰封後防線前段 → 若尾階未超金技上限再接攔截+，落手前必睇遊戲預覽！",
+          "players": [
+            "81 普金 van de Ven",
+            "83 普金 Hancko"
+          ],
+          "note": "資源全砸單一主力左中堅嘅頂配方案。"
+        },
+        {
+          "id": "r-fb-direct",
+          "label": "直接單進 88 頂級邊中堅（最穩陣）",
+          "steps": [
+            {
+              "evo_id": "evo-frozen-backline",
+              "name": "冰封後防線"
+            }
+          ],
+          "order_warning": "",
+          "players": [
+            "85 冬季進化 Álvaro Carreras (皇馬)",
+            "85 明日之星 Hato (車路士)",
+            "84 TOTW Romero (馬體會)"
+          ],
+          "note": "如果寒霜覆層同攔截+ 都已分配畀其他卡，直接進 A 費上 88 拎金快步+ 係 70 高位最穩配置。"
+        }
+      ]
+    },
+    {
+      "id": "evo-winter-finisher",
+      "name": "冬季終結者進階 (Winter Finisher)",
+      "is_free": false,
+      "cost": "付費 50,000 幣 / 500 FP",
+      "requirements": "總評 ≤ 85 · ST / LW / RW · 最多 1 金技",
+      "upgrades": "射門、冷靜大幅補強 · 升逆足至 4★/5★ · 賦予搓射或低射銀/金技",
+      "due": "2027-01-09T02:00:00+08:00",
+      "url": "https://www.fut.gg/evolutions/",
+      "routes": [
+        {
+          "id": "r-wf-direct",
+          "label": "付費單進前場快馬（TOTY 前慎用幣）",
+          "steps": [
+            {
+              "evo_id": "evo-winter-finisher",
+              "name": "冬季終結者進階"
+            }
+          ],
+          "order_warning": "",
+          "players": [
+            "85 普金/特殊 Adeyemi",
+            "84 特殊 Barcola",
+            "85 特殊 Nico Williams"
+          ],
+          "note": "強度唔錯但要使 5 萬幣；除非係真愛主力卡，否則建議先按上面「只睇免費 Evo」留幣過 TOTY。"
+        }
+      ]
     }
   ],
   "expiring": [
@@ -77,7 +334,7 @@
       "title": "Winter Wildcards 冬季百搭 Team 2 下架",
       "type": "活動",
       "due": "2027-01-02T02:00:00+08:00",
-      "note": "結束後即刻切換 Running Riot 新活動，留意卡包時間",
+      "note": "結束後即刻切換 Running Riot 新活動，留意留包時間",
       "url": "https://www.fut.gg/expiring-soon/"
     },
     {
