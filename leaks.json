@@ -1,6 +1,6 @@
 {
   "version": "7.2",
-  "updated_at": "2026-12-31T05:33:22.012544+08:00",
+  "updated_at": "2026-12-31T06:34:03.979450+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常",
@@ -16,7 +16,8 @@
     "43476c15b7ad",
     "22e215513074",
     "51a028439306",
-    "7ad93b2d0bb5"
+    "7ad93b2d0bb5",
+    "38ed3c7b46e7"
   ],
   "events": [
     {
@@ -115,6 +116,19 @@
       "source": "Google News (FC 27 Leaks)",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa003YjBvMVVMcEFPUTkyR2dQakpaMFdOOHFwSHNuWlc1RmJIdjN4c1NRR2ZIN2ZKeDAtMHB5djBfYVN4VnlQQmJIeTdOZWt1VlBuTW01VmRpNmZJX1U2UGxscmVxWnhUZDNGX0NJaHY0aVJrRktqS0gxbjB1cFN2TC00OGJHSnhKdXdvejc4SlgxSHE4RHpta0lfS2RGVWtsOXZMWFYxMHlZVnJqNTBDSEdzN0g1SjJGcldJeHJBNlExS0Q2?oc=5",
       "published_at": "2026-12-30T17:33:48+08:00"
+    },
+    {
+      "id": "cad54781950d",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 Running Riot活動陣容公佈",
+      "summary": "官方公佈FC 27最新「Running Riot」活動全部球員名單同埋推出倒數時間，各位UT玩家要準備好迎接新卡啦！",
+      "players": [
+        "Running Riot"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQ09CUHBSbGFJQ3M5Q2NxaGR0OXN5cFdxY2sxSE1mNktZdDQzdVVNaTk0aElDMWFncmhOWTFOT0txLUlpRXRrYVRqWXZzUnRwVXJ2bFVURnlPcUNoa1JualZBbXdkbHNXT0Z2YnlRZ1drU1BjRFlhajRqeTlTN01BSV8tNWJtSHU0?oc=5",
+      "published_at": "2026-12-30T15:07:00+08:00"
     },
     {
       "id": "7a72895bc10d",
@@ -338,6 +352,19 @@
       "source": "Google News (EA FC UT)",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTnVKT09leUZtNnU2QzRzMGR5RXVXU3hxNGFFWndzZUtXaExGNDdKR01Vdi15N1dGZEFIYjVzd3g4TVhnanFfY1F1amxoZV9RdGlxcE13RTA3NVNXdnR5enM0Z3ZLYlFxSEoxWjMxRWMwSlZRNHI4NWxqZTBERTM3ZUxMZW83WDJaS3RlT3c4NGcxbEI5VFJKN3pNZFNWRy1kNGV6RzZn?oc=5",
       "published_at": "2026-12-28T22:55:01+08:00"
+    },
+    {
+      "id": "dbee4e91bb09",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "FC 27 TOTW 16黑卡預測名單",
+      "summary": "網上流出FC 27第16周TOTW黑卡預測名單，預計多位今週有好表現嘅球星會入選，快啲睇定有冇心水球員升級啦！",
+      "players": [
+        "TOTW 16"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9XSWNrbnlidWJZcjhEVWdhQ0Y5Vi1qNEZtX1VHOE1tYU5icUJzUEFDUlJ2UHhxTmRrMEl5X0tPb1FWZ2J4QnFfc09ua0h3QmNfc0FfOU9jMjROT2FZd1pLc0VrOEUzT3R2aERpbl9OdTJ1dw?oc=5",
+      "published_at": "2026-12-28T12:18:25+08:00"
     },
     {
       "id": "bd60adb979d5",
