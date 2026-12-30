@@ -1,9 +1,9 @@
 {
   "version": "7.2",
-  "updated_at": "2026-12-31T04:13:51.252674+08:00",
+  "updated_at": "2026-12-31T04:37:27.969577+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
-  "status": "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
+  "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常",
   "rejected_ids": [
     "5a0872408a17",
     "a79d8fcf8488",
@@ -51,6 +51,32 @@
     ]
   },
   "items": [
+    {
+      "id": "a7662b505d4a",
+      "category": "SBC",
+      "reliability": "官宣",
+      "title": "Winter Wildcards 挑戰 5 SBC 攻略",
+      "summary": "冬日外卡挑戰 5 SBC已經推出，呢篇攻略提供最抵嘅解法同豐厚獎勵，幫大家極速完成任務賺取 promo 包。",
+      "players": [
+        "Winter Wildcards"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbjQxRWNKUVFQYlN2ZzlGRzE1Y0xoOUFVYkZqSE1BbERHbkdxTnFTY2JMNUNLUHZzc2N5MTlySF9ZR3hLbndDa29Kb0phMHlsT1daUEdseEh2d2c5UTRIc0FvWmUtck5WXy1OQXpmdGYzcGdvS2tfWTY5eUZ5azgyNm9fQ3FhelN0aWJSa3ZWcTFIX3M?oc=5",
+      "published_at": "2026-12-31T02:53:00+08:00"
+    },
+    {
+      "id": "3051e899b7f2",
+      "category": "SBC",
+      "reliability": "官宣",
+      "title": "冬日外卡挑戰 5 慳錢解法分享",
+      "summary": "FC 27 冬日外卡挑戰 5 已經上架，有 YouTuber 分享最新至抵嘅 SBC 解法同貼士，教你用最少成本搞掂任務。",
+      "players": [
+        "Winter Wildcards"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5wMC1paFNzY3huNUdWY2ZGWGFSTFVHbk15ekExT2o2VUkxZ2FVeXpSV1VsNFBkdEZha01V?oc=5",
+      "published_at": "2026-12-31T02:09:44+08:00"
+    },
     {
       "id": "f21261420ef8",
       "category": "SBC",
