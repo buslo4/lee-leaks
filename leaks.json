@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2026-12-31T14:56:27.731504+08:00",
+  "updated_at": "2026-12-31T16:05:35.296301+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -50,9 +50,9 @@
   "daily_brief": {
     "date": "2026-12-31",
     "bullets": [
-      "今日焦點有最新流出嘅 Viviane Asseyi 80 OVR 新卡，加上 Running Riot 活動同冬日外卡挑戰 5 SBC 已經全面上架，快啲入game睇吓啦。",
-      "最急要清嘅係兩日後即係 1 月 2 日凌晨就會下架嘅冬季百搭 Team 2，仲有愛華頓前鋒 Thierno Barry 同基礎 Icon 升級 SBC 都要把握時間做。",
-      "市場同陣容方面，大家可以留意 88 高迪 SBC 嘅性價比，同時記得善用仲有幾日先到期嘅冰封後防線同冬季終結者進階黎升級球員。"
+      "今日焦點有最新流出嘅 Viviane Asseyi 80 OVR 新卡，同埋強勢登場嘅 Running Riot 活動同愛華頓前鋒 Thierno Barry SBC，萬勿錯過。",
+      "最急要清嘅係後日（1月2號凌晨）就下架嘅冬季百搭 Team 2，仲有 88 高迪 SBC 都要把握時間極速入油交牌啦。",
+      "進化同囤包方面，可以繼續部署冰封後防線同冬季終結者等進化任務，同時留意基礎 Icon 升級 SBC 嘅性價比再決定去唔去馬。"
     ]
   },
   "items": [
@@ -262,6 +262,19 @@
       "published_at": "2026-12-29T17:20:00+08:00"
     },
     {
+      "id": "194d3634a377",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "史迪拿 83 OVR 數值流出",
+      "summary": "最新 FC 27 數據流出！史迪拿（Angelo Stiller）將會獲得 83 OVR 評分，仲有唔同嘅數值同金技加持，即睇佢嘅詳細能力值。",
+      "players": [
+        "Angelo Stiller"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1MWGlPaFpWZWE1bHFTcGV0dXRRN1gwMkQ1OUlON2xqNmVkbkltVzE5ZXAzSWZ1UGJTMkVEdlhxY1Q0VkMwTEw1UnN1YVEtT2gzSUhZYU9TUXd1emx6c2hmUEtobWVvZF9uTlFRVg?oc=5",
+      "published_at": "2026-12-29T08:14:53+08:00"
+    },
+    {
       "id": "313f35d04512",
       "category": "SBC",
       "reliability": "官宣",
@@ -455,6 +468,19 @@
       "source": "EA Official / GAMES.GG",
       "url": "https://games.gg/ea-sports-fc-27/guides/ea-sports-fc-27-winter-wildcards-release-date-season-3-roadmap/",
       "published_at": "2026-12-27T20:00:00+08:00"
+    },
+    {
+      "id": "ab659e533e78",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "基亞基 86 OVR 勁爆流出",
+      "summary": "FC 27 早期情報流出，法國新星基亞基（Rayan Cherki）能力值高達 86 OVR，具備極佳嘅個人技術同金技，絕對係陣容升級之選。",
+      "players": [
+        "Rayan Cherki"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54bHRVay1qdWZvcEsyTGdXcFZta01lUFgxdWxPd1pnT2hjN21YMjR1ekxlTGo4enhXZ1EzQnFDRnNHWHBPOVlVUGVSNldIUWcwa01LNnpHTHBreDhxMHhLYW1Ed01ySXA1TWc?oc=5",
+      "published_at": "2026-12-27T19:02:56+08:00"
     },
     {
       "id": "fcf7d1101051",
