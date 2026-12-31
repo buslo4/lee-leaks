@@ -1,6 +1,6 @@
 {
   "version": "7.2",
-  "updated_at": "2026-12-31T07:29:28.233787+08:00",
+  "updated_at": "2026-12-31T08:41:35.640910+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常",
@@ -365,6 +365,19 @@
       "source": "Google News (FC 27 Leaks)",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9XSWNrbnlidWJZcjhEVWdhQ0Y5Vi1qNEZtX1VHOE1tYU5icUJzUEFDUlJ2UHhxTmRrMEl5X0tPb1FWZ2J4QnFfc09ua0h3QmNfc0FfOU9jMjROT2FZd1pLc0VrOEUzT3R2aERpbl9OdTJ1dw?oc=5",
       "published_at": "2026-12-28T12:18:25+08:00"
+    },
+    {
+      "id": "714b8f9222ca",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "Maarten Paes 能力值流出",
+      "summary": "FC 27 早期數據流出！门將 Maarten Paes 嘅能力值評為 71 OVR，詳細既數據同埋專屬 PlayStyles 金技亦都率先曝光。",
+      "players": [
+        "Maarten Paes"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1OeHJ6RWtsTU9TZjlldlZHUHMwaERGb0Fia0JuNEFRTmN1VlQ0VXZnVnlYakR6UXNOSDh2c0JVOVhjU0JMcG5nN3JCZjBNanVtRFJNamhEV3N5RGtJSkVCMllDZW5RS0NrUkE?oc=5",
+      "published_at": "2026-12-28T12:17:41+08:00"
     },
     {
       "id": "bd60adb979d5",
