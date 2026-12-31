@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-01T03:38:17.533711+08:00",
+  "updated_at": "2027-01-01T04:20:39.840973+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -55,9 +55,9 @@
   "daily_brief": {
     "date": "2027-01-01",
     "bullets": [
-      "今日焦點有最新官宣嘅 Running Riot 活動全陣容，同時網上亦流出咗 TOTY 年度最佳陣容嘅完整推出日曆，各位UT迷要mark實日子準備喇。",
-      "最急要清嘅未過期項目就係聽朝凌晨兩點就會下架嘅冬季百搭 Team 2，仲有尚餘幾日限期嘅 88 高迪 SBC 記得把握時間極速完成。",
-      "進化同市場方面可以留意最新流出嘅冰冷終結者同位置卓越推介，幫你打造射門極準前鋒，同時要開始為即將到嚟嘅 TOTY 儲定 fodder 啦。"
+      "FC 27 最新 Running Riot 活動全球員名單正式曝光，同時官宣 87 占士洛迪古斯冬季外卡 SBC 已經上架，快啲入Game睇吓啦！",
+      "Winter Wildcards Team 2 將於聽朝凌晨兩點下架，仲有 88 高迪 SBC 都要把握時間盡快清埋佢，切勿錯過限期。",
+      "網上已流出最新冰冷終結者同位置卓越嘅進化推介，大家記得趁 TOTY 日曆出爐前儲定 fodder 迎接年度最佳陣容。"
     ]
   },
   "items": [
@@ -86,6 +86,20 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNc3BBY2tCcjVmbmNhdWM4bzNmV3NYS1dhVUlfaHFGRmgyYVFpbXF4MjZiMXhkZWRlSnB0OW5vRzdfZU50TmJyYjRJZlNFQmlrSWRxRVQtQTNKcVRicHRoWkNlUjBzbHdmZVg0R0Q3NWhGMWpWTUlKSlFJcE5RR3hWY1EzOGhqZw?oc=5",
       "published_at": "2027-01-01T02:31:00+08:00"
+    },
+    {
+      "id": "b88ce4b092e4",
+      "category": "SBC",
+      "reliability": "官宣",
+      "title": "87占士洛迪古斯 冬季外卡SBC",
+      "summary": "推出87總評嘅占士洛迪古斯冬季外卡SBC，呢張卡能力值全面，係砌迪亞斯或西甲陣容嘅抵玩之選，各位巴打快啲去搞掂佢啦。",
+      "players": [
+        "James Rodriguez",
+        "Winter Wildcards"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE13aHMwRWstWS00S012d0xnMWtLOEUxbGZ6YnJnLWZaMUlMVl94RlFadVgwZW1DampqNzVZ?oc=5",
+      "published_at": "2027-01-01T02:08:51+08:00"
     },
     {
       "id": "5f185a23a30c",
