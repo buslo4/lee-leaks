@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2026-12-31T20:14:20.116392+08:00",
+  "updated_at": "2026-12-31T21:15:34.152071+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -52,12 +52,38 @@
   "daily_brief": {
     "date": "2026-12-31",
     "bullets": [
-      "官方啱啱公開咗 FC 27 TOTY 年度最佳陣容嘅完整推出時間表，同時冬日外卡挑戰 5 同埋 Running Riot SBC 亦已經全面上架，快啲登入遊戲睇吓點樣拎盡豐富獎勵啦。",
-      "各位玩家要留意進度，Winter Wildcards Team 2 將會在 2 日後即 1 月 2 日凌晨下架，而 88 高迪 SBC 亦會喺 4 日後完結，記得把握最後機會去清晒呢啲未過期嘅限時挑戰。",
-      "網上亦流出咗最新嘅「位置卓越」進化推介名單，可以幫心水球員升能力解鎖強章，建議大家盡快睇定心水目標，準備好喺市場同包入面入手心儀球員嚟強化陣容。"
+      "官方剛推出 FC 27 Running Riot 全球員名單同埋挑戰 5 SBC，同時流出埋 TOTY 年度最佳陣容嘅完整推出日曆添！",
+      "大家要留意黎緊 2027 年 1 月 2 日凌晨就會下架嘅冬季百搭 Team 2，仲有 88 高迪 SBC 都要快手清！",
+      "建議大家把握機會去睇下位置卓越進化推介，留定啲 fodder 準備迎接好快殺到埋身嘅 TOTY 開包潮啦！"
     ]
   },
   "items": [
+    {
+      "id": "5f185a23a30c",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 Running Riot 活動全球員名單一覽",
+      "summary": "Dot Esports 公布咗 EA Sports FC 27 Ultimate Team 最新 Running Riot 活動嘅完整球員名單，等玩家們可以即刻睇清楚今轉有邊啲強勁球員登場，快啲入Game去Check下啦！",
+      "players": [
+        "Running Riot"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBnQmJHWDBaLThRTTVDM1VDSE5zR1gzekxkbklrWlpDdW5iSnM0cTRoUkxMMHhFLWxYd3p4OHVCMWtua19jT0l3TFp5aGVTa3JBNmFCV05FV1hyRmVNOHQ0WEVSWHhXRG1Wd1RqTXQtMEM1ZDdfV2tGbg?oc=5",
+      "published_at": "2026-12-31T20:29:00+08:00"
+    },
+    {
+      "id": "a0598689fd5b",
+      "category": "活動",
+      "reliability": "高可信流出",
+      "title": "FC 27 年度最佳陣容 TOTY 完整推出日曆",
+      "summary": "Yahoo Tech 披露咗 EA Sports FC 27 Ultimate Team 年度最佳陣容 TOTY 嘅完整推出日期時間表，各位UT迷要記住夾定時間準備開包同儲定 fodder 啦！",
+      "players": [
+        "TOTY"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOaXZCUXNtdV94Yi1aMEthOFVKcXZ4Q0Q1dnAyWFhvd3Q3OW1wY2JkM25xVmNHSEJOVVQ2bnBYNm1aaTNILXV5eU03QzN3SUtpSEJGd0gyN010U0xMR3VDYno1RGVHVFM2aDBhX19ZTnVWT3hHbmU3azBfZHVPY3dITkZOQlZYaS1HeUE?oc=5",
+      "published_at": "2026-12-31T20:05:28+08:00"
+    },
     {
       "id": "e70fa2b7ac8a",
       "category": "活動",
