@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2026-12-31T21:15:34.152071+08:00",
+  "updated_at": "2026-12-31T22:21:14.705768+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -23,7 +23,8 @@
     "0b65a5149318",
     "714b8f9222ca",
     "d5f557515a29",
-    "ee5327d21278"
+    "ee5327d21278",
+    "01b4748fef2c"
   ],
   "events": [
     {
@@ -52,9 +53,9 @@
   "daily_brief": {
     "date": "2026-12-31",
     "bullets": [
-      "官方剛推出 FC 27 Running Riot 全球員名單同埋挑戰 5 SBC，同時流出埋 TOTY 年度最佳陣容嘅完整推出日曆添！",
-      "大家要留意黎緊 2027 年 1 月 2 日凌晨就會下架嘅冬季百搭 Team 2，仲有 88 高迪 SBC 都要快手清！",
-      "建議大家把握機會去睇下位置卓越進化推介，留定啲 fodder 準備迎接好快殺到埋身嘅 TOTY 開包潮啦！"
+      "官方最新公佈左 FC 27 Running Riot 活動同陣容名單，同時亦流出左年度最佳陣容 TOTY 嘅完整推出日期時間表，各位玩家要留意喇。",
+      "冬季百搭 Team 2 將會在 1 月 2 日凌晨下架，大家記得把握最後機會清走手頭上嘅限時任務同埋相關嘅 SBC 獎勵呀。",
+      "建議大家依家開始儲定 fodder 迎接 TOTY，亦可以留意網上流出嘅「位置卓越」同埋各款未過期進化嚟提升陣容實力。"
     ]
   },
   "items": [
@@ -298,6 +299,20 @@
       "source": "FUT Evolution / LDShop",
       "url": "https://www.futevolution.com/news/fc-27-running-riot-full-team-leaked",
       "published_at": "2026-12-29T18:00:00+08:00"
+    },
+    {
+      "id": "39dd27bbb83c",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 Champions 第三季獎品同代幣商店",
+      "summary": "EA Sports FC 27 官方公佈咗 Champions 第三季嘅排位獎勵同埋全新代幣商店兌換詳情，玩家可以透過打 FUT Champions 拎取豐富獎品。",
+      "players": [
+        "FUT Champions",
+        "Season 3"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNclQzbTRjR2Z3TnFZX2l2UFJOQl9pTWRDV2RCS1JzZDd0T3M4V2FLS3JONFM3X3pOZUN2bjNzaDFqYjluQk1kaGZWeUJVZkttWVNsRDVwaV9Yd210cjhsdjdENlBrMlYwNzVhN19ZZHppbVN0UW1lRXNXLVo0eXZ1SFNQQkczV2NwUjZhZjRyV2Y1SngyRWJabg?oc=5",
+      "published_at": "2026-12-29T17:48:10+08:00"
     },
     {
       "id": "37d5a57272be",
