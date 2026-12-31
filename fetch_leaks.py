@@ -75,7 +75,7 @@ def is_peak_hkt(now_hkt: datetime) -> bool:
 
 def load_existing_data():
     default = {
-        "version": "7.2",
+        "version": "7.3",
         "updated_at": "",
         "last_x_sync": "",
         "last_meta_sync": "",
@@ -161,7 +161,20 @@ def is_properly_translated_cn(title: str, summary: str = "") -> bool:
     return True
 
 
+LOW_OVR_JUNK_RE = re.compile(r"\b([4-7][0-9])\s*(?:ovr|rated|rating)\b", re.IGNORECASE)
+
+
+def is_low_ovr_junk(title: str, desc: str = "") -> bool:
+    """Filter out automated database pages for random 40-79 OVR bronze/silver players."""
+    t = f"{title or ''} {desc or ''}"
+    if any(k in t.lower() for k in ("evo", "evolution", "進化", "sbc", "totw", "toty", "promo", "silver stars")):
+        return False
+    return bool(LOW_OVR_JUNK_RE.search(t))
+
+
 def is_fc_relevant(title: str, desc: str = "") -> bool:
+    if is_low_ovr_junk(title, desc):
+        return False
     return bool(FC_RELEVANCE_RE.search(f"{title or ''} {desc or ''}"))
 
 
@@ -390,7 +403,7 @@ def translate_with_gemini(new_entries):
     prompt = (
         "你係香港 EA Sports FC 27 Ultimate Team 資深玩家兼情報編輯。\n"
         "以下係一批最新抓取嘅英文新聞 JSON，請嚴格篩選同翻譯：\n"
-        "1. 【嚴格過濾】只保留同 EA Sports FC 27 Ultimate Team（流出 Leaks、SBC、進化 Evo、新活動 Promo、黑卡 TOTW、Patch 更新）直接有關嘅新聞！任何現實足球花邊、其他遊戲排行、無關專訪一律設 keep 為 false。\n"
+        "1. 【嚴格過濾】只保留同 EA Sports FC 27 Ultimate Team（流出 Leaks、SBC、進化 Evo、新活動 Promo、黑卡 TOTW、Patch 更新）直接有關嘅新聞！任何現實足球花邊、無關專訪，以及冷門銅卡/銀卡（低於 80 OVR）嘅普通球員數值資料庫頁面一律設 keep 為 false。\n"
         "2. 【必須全廣東話】凡 keep=true 嘅項目，title（28字內）同 summary（45–85字，講清楚球員、評分、位置/金技/日期）都必須用香港廣東話撰寫（除球員/活動專有名詞外，絕不可照搬整句英文）。\n"
         "3. category 必須從 ['流出', 'SBC', '進化', '活動', '更新'] 揀一個。\n"
         "4. reliability 根據來源與內容判斷，必須從 ['官宣', '高可信流出', '社群傳聞'] 揀一個。\n"
@@ -882,16 +895,25 @@ def build_daily_brief(items, expiring, now_hkt: datetime, existing_brief):
     if not items and not expiring:
         return existing_brief
 
-    top_items = [{"cat": i.get("category"), "rel": i.get("reliability"), "title": i.get("title"), "sum": i.get("summary")} for i in items[:8]]
-    top_exp = [{"title": e.get("title"), "type": e.get("type"), "due": e.get("due")} for e in expiring[:8]]
+    today_str = now_hkt.strftime("%Y-%m-%d")
+    now_str = now_hkt.strftime("%Y-%m-%d %H:%M")
+    top_items = [
+        {"cat": i.get("category"), "rel": i.get("reliability"), "title": i.get("title"), "sum": i.get("summary")}
+        for i in items[:8]
+    ]
+    top_exp = [
+        {"title": e.get("title"), "type": e.get("type"), "due": e.get("due")}
+        for e in expiring[:8]
+    ]
 
     prompt = (
-        f"今天香港日期係 {now_hkt.strftime('%Y-%m-%d')}。\n"
-        "請根據以下最新 FC 27 流出同即將到期清單，用香港廣東話寫出『30 秒懶人日報』：\n"
-        "- 剛好 3 句重點（每句 35–55 字），分別涵蓋：1) 最大熱流出/新活動；2) 最急要清嘅 SBC/任務；3) 進化或市場/囤包建議。\n"
+        f"現在香港時間係 {now_str} (UTC+8)。\n"
+        "請根據以下【尚未過期】嘅最新 FC 27 流出、剛上架新卡同即將到期清單，用香港廣東話寫出今日『30 秒懶人日報』：\n"
+        "- 嚴禁再提及任何已經過期或截數嘅舊 SBC／活動！所有時間字眼（今晚／聽晚／仲剩幾多日）必須以現在時間為準。\n"
+        "- 剛好 3 句重點（每句 35–55 字），分別涵蓋：1) 最新流出或剛上架嘅焦點新卡/活動；2) 接下來最急要清嘅未過期 SBC/任務；3) 進化或市場/囤包建議。\n"
         "- 只輸出純 JSON Object：{\"bullets\": [\"句1\", \"句2\", \"句3\"]}\n\n"
         f"最新流出：{json.dumps(top_items, ensure_ascii=False)}\n"
-        f"即將到期：{json.dumps(top_exp, ensure_ascii=False)}"
+        f"未過期即將到期：{json.dumps(top_exp, ensure_ascii=False)}"
     )
 
     text_out = call_gemini(prompt, use_search=False, expect_json=True)
@@ -899,7 +921,7 @@ def build_daily_brief(items, expiring, now_hkt: datetime, existing_brief):
     if isinstance(parsed, dict) and isinstance(parsed.get("bullets"), list):
         bullets = [str(b).strip() for b in parsed["bullets"] if str(b).strip() and has_cjk(b)][:3]
         if bullets:
-            return {"date": now_hkt.strftime("%Y-%m-%d"), "bullets": bullets}
+            return {"date": today_str, "bullets": bullets}
     return existing_brief
 
 
@@ -961,6 +983,12 @@ def main():
     retranslate_entries = []
     purged_junk = 0
     for item in data["items"]:
+        if is_low_ovr_junk(item.get("title", ""), item.get("summary", "")):
+            purged_junk += 1
+            if item.get("id"):
+                rejected_set.add(item["id"])
+                rejected_list.append(item["id"])
+            continue
         if needs_translation(item):
             if is_fc_relevant(item.get("title", ""), item.get("summary", "")) and len(retranslate_entries) < 8:
                 retranslate_entries.append({
@@ -1039,31 +1067,35 @@ def main():
     daily_brief = data["daily_brief"]
     last_meta_sync = data.get("last_meta_sync", "")
 
+    meta_updated = False
     if should_run_meta_sync(last_meta_sync, now_hkt):
         maintenance, events, fresh_exp, ok_a = fetch_maintenance_events_and_expiring(data, now_hkt)
         time.sleep(6)
         evos, all_evos, ok_b = fetch_all_evos_combined(evos, all_evos, now_hkt)
         expiring = merge_expiring_lists(fresh_exp, evos, all_evos, expiring, now_hkt)
         if ok_a or ok_b:
-            time.sleep(5)
-            daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
             last_meta_sync = now_hkt.isoformat()
+            meta_updated = True
             ai_ok = True
-    elif (processed or new_x_items) and ai_ok:
-        daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
 
-    # Always prune expired SBCs / Evos / Events on EVERY run (even when heavy Tier-3 sync is skipped)
+    # Always prune expired SBCs / Evos / Events on EVERY run BEFORE building daily_brief
     events = prune_expired_events(events, now_hkt)
     evos = prune_expired_items(evos, now_hkt, require_due=False)
     all_evos = prune_expired_items(all_evos, now_hkt, require_due=False)
     expiring = prune_expired_items(expiring, now_hkt, require_due=True)
 
+    # Always refresh daily_brief when date changed (new day!), or when meta/new leaks updated
+    brief_is_stale = (daily_brief or {}).get("date", "") != now_hkt.strftime("%Y-%m-%d")
+    if brief_is_stale or meta_updated or ((processed or new_x_items) and ai_ok):
+        time.sleep(4)
+        daily_brief = build_daily_brief(merged_items, expiring, now_hkt, daily_brief)
+
     output = {
-        "version": "7.2",
+        "version": "7.3",
         "updated_at": now_hkt.isoformat(),
         "last_x_sync": last_x_sync,
         "last_meta_sync": last_meta_sync,
-        "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常" if ai_ok else "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
+        "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常" if ai_ok else "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
         "rejected_ids": rejected_list[-MAX_REJECTED_IDS:],
         "events": events,
         "maintenance": maintenance,
