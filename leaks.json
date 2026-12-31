@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-01T04:31:47.994879+08:00",
+  "updated_at": "2027-01-01T05:29:50.254537+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -26,7 +26,8 @@
     "ee5327d21278",
     "01b4748fef2c",
     "ea473fce7e2d",
-    "20d9a2965d19"
+    "20d9a2965d19",
+    "8bdabeed0f1a"
   ],
   "events": [
     {
@@ -55,12 +56,26 @@
   "daily_brief": {
     "date": "2027-01-01",
     "bullets": [
-      "FC 27 最新 Running Riot 活動全球員名單正式曝光，同時官宣 87 占士洛迪古斯冬季外卡 SBC 已經上架，快啲入Game睇吓啦！",
-      "Winter Wildcards Team 2 將於聽朝凌晨兩點下架，仲有 88 高迪 SBC 都要把握時間盡快清埋佢，切勿錯過限期。",
-      "網上已流出最新冰冷終結者同位置卓越嘅進化推介，大家記得趁 TOTY 日曆出爐前儲定 fodder 迎接年度最佳陣容。"
+      "FC 27 一月重頭戲 TOTY 藍卡日曆同 Running Riot 活動已經全面曝光，極多強勁球員排住隊等緊大家。",
+      "Winter Wildcards Team 2 聽朝兩點就截數，仲未清嘅巴打快啲把握最後機會去搞掂佢喇。",
+      "依家要密鑼緊鼓儲定包同 fodder，同時留意最新嘅冰冷終結者同位置卓越進化推介嚟升級陣容。"
     ]
   },
   "items": [
+    {
+      "id": "772564ae1f9f",
+      "category": "活動",
+      "reliability": "高可信流出",
+      "title": "FC 27 一月活動前瞻：TOTY 藍卡與新 Promo 即將登場",
+      "summary": "EA Sports FC 27 一月份重頭戲即將開鑼！除左最受矚目嘅年度最佳陣容 TOTY 藍卡之外，仲有 Running Riot 等全新活動陸續有嚟，玩家們快啲儲定包同金幣啦！",
+      "players": [
+        "TOTY",
+        "Running Riot"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOYWV0dWQ1R3FvUlQzOXZ3aXJfZTg4UVdJWHgwcHRwUU1jSVZYN1lZbUFYTzBIeDlROGxiN0VPcjI5NGUzRzhUSGNUTTB4Wk9LSG40R3UzdllaMGo4eUlEZmduaHJzNk5jLVlUZ2J2Sy1EVzFYTGI0WnZTalVCZV9LSXlvUUZBYXdaclE?oc=5",
+      "published_at": "2027-01-01T03:31:47+08:00"
+    },
     {
       "id": "0c0e3977674d",
       "category": "進化",
