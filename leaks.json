@@ -1,6 +1,6 @@
 {
   "version": "7.2",
-  "updated_at": "2026-12-31T11:45:16.129437+08:00",
+  "updated_at": "2026-12-31T12:50:01.668869+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常",
@@ -52,6 +52,45 @@
     ]
   },
   "items": [
+    {
+      "id": "ca6c936e21a6",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "Ismaïl Seydi 61 OVR 數據流出",
+      "summary": "網上流出 Ismaïl Seydi 係 FC 27 Ultimate Team 嘅能力值，總評分 61 OVR，即睇詳細數值同金技配置。",
+      "players": [
+        "Ismaïl Seydi"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qMC1nN3RXeHNpbWZQSFNGV0ZRWUtZMEFFRS1fNXZ4eXl2Y3NoTGpuUGtEV1hwSDRNVmJZTXlQV2x3YUtUOHZrelJOdzdaRzRvZ29iSkl3WnVfUHFJcDV4cERFTzBqWExU?oc=5",
+      "published_at": "2026-12-31T07:24:09+08:00"
+    },
+    {
+      "id": "dadcd6b063f9",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "Pablo Rodríguez 69 OVR 數值曝光",
+      "summary": "最新 FC 27 數據庫流出 Pablo Rodríguez 嘅能力值，初始評分 69 OVR，包含各項能力同 PlayStyles 資料。",
+      "players": [
+        "Pablo Rodríguez"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9qdmpETnpLV2JiOTR1UHVSVk5tcXpuMEw5NVlpUmpfQldoOG5KYURQcTF6Y2RCUzhWSm9aQTFkSnRuNWUySUFGTTFrbmNVUGNHQVl0bWw5RTAybGk5MExZVlpVM2RUeE9JenQ3NE1n?oc=5",
+      "published_at": "2026-12-31T05:49:15+08:00"
+    },
+    {
+      "id": "0b65a5149318",
+      "category": "流出",
+      "reliability": "高可信流出",
+      "title": "Lassine Diarra 64 OVR 數據流出",
+      "summary": "有消息流出 Lassine Diarra 喺 FC 27 Ultimate Team 嘅能力數據，評分 64 OVR，附帶詳細位置同金技。",
+      "players": [
+        "Lassine Diarra"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5KWUhzQ2FBalptX3ZyZHlMbFNxYUVuY24tMGJidF9BbTNTZ19yYWYwQzZZc2dDOU1SSm4wU1JZOVowTjRlX2ZDOUJmMHB4anl4TVBlZEJUR2FqUHUtc2o3VTQzM3NDcHVOcHVn?oc=5",
+      "published_at": "2026-12-31T03:13:26+08:00"
+    },
     {
       "id": "a7662b505d4a",
       "category": "SBC",
