@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2026-12-31T19:29:35.224919+08:00",
+  "updated_at": "2026-12-31T20:14:20.116392+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -52,12 +52,25 @@
   "daily_brief": {
     "date": "2026-12-31",
     "bullets": [
-      "官方啱啱公佈咗 FC 27 全新 Running Riot 活動陣容，同時冬日外卡挑戰 5 SBC 亦已經上架，快啲登入遊戲拎獎勵啦！",
-      "依家有好多 S 級 SBC 仲未過期，包括 88 高迪同埋 88+ 基礎球星升級，大家記得把握時間清曬佢哋呀。",
-      "網上亦流出咗最新嘅位置卓越進化推介名單，建議大家可以趁住呢個機會揀啱心水球員升級，極速提升陣容實力。"
+      "官方啱啱公開咗 FC 27 TOTY 年度最佳陣容嘅完整推出時間表，同時冬日外卡挑戰 5 同埋 Running Riot SBC 亦已經全面上架，快啲登入遊戲睇吓點樣拎盡豐富獎勵啦。",
+      "各位玩家要留意進度，Winter Wildcards Team 2 將會在 2 日後即 1 月 2 日凌晨下架，而 88 高迪 SBC 亦會喺 4 日後完結，記得把握最後機會去清晒呢啲未過期嘅限時挑戰。",
+      "網上亦流出咗最新嘅「位置卓越」進化推介名單，可以幫心水球員升能力解鎖強章，建議大家盡快睇定心水目標，準備好喺市場同包入面入手心儀球員嚟強化陣容。"
     ]
   },
   "items": [
+    {
+      "id": "e70fa2b7ac8a",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 TOTY 全日曆出爐！",
+      "summary": "Destructoid 披露左 FC 27 年度最佳陣容（TOTY）嘅完整推出日期時間表，各位 Ultimate Team 玩家要mark定日子準備瘋狂開包喇！",
+      "players": [
+        "TOTY"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPT1RMdnpsRlpnaXRlWDRLelNHQ082WU1RRVhWUmw5SlFxQnZWVC1YMHdKT2FHbzhYQllXTXBQQ3RTcFdHZnM5U01qTkV5VjN5ZUVuRG5jeFd6M0xtQkJzeGgya0lTLU9qWC1xMjVuemZwMHNyWHlsZUtLNnd2NEVEUw?oc=5",
+      "published_at": "2026-12-31T20:05:00+08:00"
+    },
     {
       "id": "1ed25a029b5f",
       "category": "進化",
