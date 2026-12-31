@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-01T02:55:56.989540+08:00",
+  "updated_at": "2027-01-01T03:38:17.533711+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -55,12 +55,25 @@
   "daily_brief": {
     "date": "2027-01-01",
     "bullets": [
-      "今日焦點有 FC 27 官方公佈嘅 Running Riot 全員名單同埋 Winter Wildcards 挑戰 5 SBC，仲有 TOTY 完整推出日曆流出，大家快啲入Game望下啦。",
-      "最急要清係聽晚兩點即將下架嘅 Winter Wildcards 冬季百搭 Team 2，仲有幾日限期嘅 88 高迪同 Jobe Bellingham SBC 都要快手搞掂。",
-      "建議大家可以參考網上最新嘅冰冷終結者同位置卓越進化推介去升級前鋒，同時要把握時間儲定 fodder 迎接即将来臨嘅 TOTY 盛事。"
+      "今日焦點有最新官宣嘅 Running Riot 活動全陣容，同時網上亦流出咗 TOTY 年度最佳陣容嘅完整推出日曆，各位UT迷要mark實日子準備喇。",
+      "最急要清嘅未過期項目就係聽朝凌晨兩點就會下架嘅冬季百搭 Team 2，仲有尚餘幾日限期嘅 88 高迪 SBC 記得把握時間極速完成。",
+      "進化同市場方面可以留意最新流出嘅冰冷終結者同位置卓越推介，幫你打造射門極準前鋒，同時要開始為即將到嚟嘅 TOTY 儲定 fodder 啦。"
     ]
   },
   "items": [
+    {
+      "id": "0c0e3977674d",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "冰冷終結者進化最強球員推介",
+      "summary": "FC 27 最新「冰冷終結者」進化登場，呢篇攻略為玩家精選出能力最強、升級後性價比最高嘅球員，幫你打造射門極準嘅前鋒，萬勿錯過。",
+      "players": [
+        "Ice Cold Finisher"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYlp3RkN6blVpRjFhREd4clNmX2hCcnQ5TjhfU1lvaTdQVmlPMEp2ODA0Q0cxVHdzS3Z0RHp4Q2V3WHZBZlNYRUt1Y1JyUnNoRmF6MHliQ1RiMUlmamdHRmRUNjMyX3pTQVpvR1FkYkJrajVlMDNucEczQ0w3Yks4V09R?oc=5",
+      "published_at": "2027-01-01T02:31:57+08:00"
+    },
     {
       "id": "c2eeda6e3da2",
       "category": "進化",
