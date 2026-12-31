@@ -1,9 +1,9 @@
 {
-  "version": "7.2",
-  "updated_at": "2026-12-31T13:46:32.827696+08:00",
+  "version": "7.3",
+  "updated_at": "2026-12-31T14:56:27.731504+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
-  "status": "v7.2 高峰 15 分鐘高頻追蹤、即時清除過期項目與純淨廣東話過濾正常",
+  "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
   "rejected_ids": [
     "5a0872408a17",
     "a79d8fcf8488",
@@ -17,7 +17,11 @@
     "22e215513074",
     "51a028439306",
     "7ad93b2d0bb5",
-    "38ed3c7b46e7"
+    "38ed3c7b46e7",
+    "ca6c936e21a6",
+    "dadcd6b063f9",
+    "0b65a5149318",
+    "714b8f9222ca"
   ],
   "events": [
     {
@@ -44,52 +48,26 @@
     "url": "https://x.com/EASFCDirect"
   },
   "daily_brief": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "bullets": [
-      "新活動 Running Riot 全 31 人名單流出（91 拉芬拿、90 馬昆奴斯、90 長谷川唯領銜），1 月 2 日凌晨 2:00 接力冬季百搭。",
-      "聽晚凌晨 2:00 將上架 TOTW 16，同時 88 基沙文 SBC 與冬季挑戰 4 截數，未清可交易包記得趕尾班車。",
-      "免費防線神進化「寒霜覆層」＋「攔截+」同時在線，串連切記先寒霜後金勾，免鎖死 0 金技條件。"
+      "今日焦點有最新流出嘅 Viviane Asseyi 80 OVR 新卡，加上 Running Riot 活動同冬日外卡挑戰 5 SBC 已經全面上架，快啲入game睇吓啦。",
+      "最急要清嘅係兩日後即係 1 月 2 日凌晨就會下架嘅冬季百搭 Team 2，仲有愛華頓前鋒 Thierno Barry 同基礎 Icon 升級 SBC 都要把握時間做。",
+      "市場同陣容方面，大家可以留意 88 高迪 SBC 嘅性價比，同時記得善用仲有幾日先到期嘅冰封後防線同冬季終結者進階黎升級球員。"
     ]
   },
   "items": [
     {
-      "id": "ca6c936e21a6",
+      "id": "07dc55a152de",
       "category": "流出",
       "reliability": "高可信流出",
-      "title": "Ismaïl Seydi 61 OVR 數據流出",
-      "summary": "網上流出 Ismaïl Seydi 係 FC 27 Ultimate Team 嘅能力值，總評分 61 OVR，即睇詳細數值同金技配置。",
+      "title": "Viviane Asseyi 80 OVR 數值流出",
+      "summary": "FC 27 Ultimate Team 最新流出顯示，球員 Viviane Asseyi 評分達 80 OVR，具備特定位置資料同金技，預料好快會有官方消息。",
       "players": [
-        "Ismaïl Seydi"
+        "Viviane Asseyi"
       ],
       "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qMC1nN3RXeHNpbWZQSFNGV0ZRWUtZMEFFRS1fNXZ4eXl2Y3NoTGpuUGtEV1hwSDRNVmJZTXlQV2x3YUtUOHZrelJOdzdaRzRvZ29iSkl3WnVfUHFJcDV4cERFTzBqWExU?oc=5",
-      "published_at": "2026-12-31T07:24:09+08:00"
-    },
-    {
-      "id": "dadcd6b063f9",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Pablo Rodríguez 69 OVR 數值曝光",
-      "summary": "最新 FC 27 數據庫流出 Pablo Rodríguez 嘅能力值，初始評分 69 OVR，包含各項能力同 PlayStyles 資料。",
-      "players": [
-        "Pablo Rodríguez"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9qdmpETnpLV2JiOTR1UHVSVk5tcXpuMEw5NVlpUmpfQldoOG5KYURQcTF6Y2RCUzhWSm9aQTFkSnRuNWUySUFGTTFrbmNVUGNHQVl0bWw5RTAybGk5MExZVlpVM2RUeE9JenQ3NE1n?oc=5",
-      "published_at": "2026-12-31T05:49:15+08:00"
-    },
-    {
-      "id": "0b65a5149318",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Lassine Diarra 64 OVR 數據流出",
-      "summary": "有消息流出 Lassine Diarra 喺 FC 27 Ultimate Team 嘅能力數據，評分 64 OVR，附帶詳細位置同金技。",
-      "players": [
-        "Lassine Diarra"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5KWUhzQ2FBalptX3ZyZHlMbFNxYUVuY24tMGJidF9BbTNTZ19yYWYwQzZZc2dDOU1SSm4wU1JZOVowTjRlX2ZDOUJmMHB4anl4TVBlZEJUR2FqUHUtc2o3VTQzM3NDcHVOcHVn?oc=5",
-      "published_at": "2026-12-31T03:13:26+08:00"
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA1OFFPNDFOX3lhU01rY2VjUGFYWnhSRmw0bHpDam9RSWdMZVFiN0JvMDlGNGQta0pwT0kwa09IS2l6LW5TbTRLOHNSTXlSc0VGWTRwTThuZzgzRmstVkU4b1N3bURFNDkxd1pLdQ?oc=5",
+      "published_at": "2026-12-31T11:59:01+08:00"
     },
     {
       "id": "a7662b505d4a",
@@ -404,19 +382,6 @@
       "source": "Google News (FC 27 Leaks)",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9XSWNrbnlidWJZcjhEVWdhQ0Y5Vi1qNEZtX1VHOE1tYU5icUJzUEFDUlJ2UHhxTmRrMEl5X0tPb1FWZ2J4QnFfc09ua0h3QmNfc0FfOU9jMjROT2FZd1pLc0VrOEUzT3R2aERpbl9OdTJ1dw?oc=5",
       "published_at": "2026-12-28T12:18:25+08:00"
-    },
-    {
-      "id": "714b8f9222ca",
-      "category": "流出",
-      "reliability": "高可信流出",
-      "title": "Maarten Paes 能力值流出",
-      "summary": "FC 27 早期數據流出！门將 Maarten Paes 嘅能力值評為 71 OVR，詳細既數據同埋專屬 PlayStyles 金技亦都率先曝光。",
-      "players": [
-        "Maarten Paes"
-      ],
-      "source": "Google News (FC 27 Leaks)",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1OeHJ6RWtsTU9TZjlldlZHUHMwaERGb0Fia0JuNEFRTmN1VlQ0VXZnVnlYakR6UXNOSDh2c0JVOVhjU0JMcG5nN3JCZjBNanVtRFJNamhEV3N5RGtJSkVCMllDZW5RS0NrUkE?oc=5",
-      "published_at": "2026-12-28T12:17:41+08:00"
     },
     {
       "id": "bd60adb979d5",
