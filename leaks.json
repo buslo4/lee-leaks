@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T04:10:39.582015+08:00",
+  "updated_at": "2027-01-02T04:30:26.310161+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -58,12 +58,25 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有最新 Running Riot 活動全名單公佈，仲有 87 占士洛迪古斯同「Second Wind」全新進化登場，各位玩家記得入game睇睇。",
-      "提提大家，88 總評嘅冬季百搭高迪 SBC 淨係剩返兩日左右就截數，仲未找數嘅巴打要把握時間拿拿臨去清啦。",
-      "嚟緊 1 月 8 號有 TOTY 投票截止，建議大家依家開始密密儲定包同金幣，準備迎接年度最佳藍卡陣容啦。"
+      "今日焦點有最新推出嘅新年挑戰SBC同Second Wind體力進化，仲有Running Riot活動火熱進行中，大家記得上線睇下最新嘅球員推介同攻略啦。",
+      "game入面仲有好多未過期任務要趕快清，好似仲剩返兩日到期嘅88高迪SBC，同埋一月頭陸續截數嘅冰封後防線同冬季終結者進化，快手做完拎獎勵啦。",
+      "面對嚟緊1月8號截止嘅TOTY年度最佳陣容投票，以及一月份嘅重頭戲藍卡活動，建議玩家依家要密鑼緊鼓儲定金幣同埋 stockpiles 靚包。"
     ]
   },
   "items": [
+    {
+      "id": "b1b3c05c32dc",
+      "category": "SBC",
+      "reliability": "官宣",
+      "title": "FC 27 新年挑戰 SBC 攻略與獎勵",
+      "summary": "最新推出嘅新年挑戰 SBC 已經登場！玩家可以透過完成指定陣容挑戰嚟拎走豐富獎勵，即睇最平解法同性價比推介，快手做完拎包啦。",
+      "players": [
+        "New Year's Day Challenge"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZWl1VTBHMzRRUUY4ZURWWGRSS0lUTmtnQnBOeURMUldwQnZ1YUtVVzhvSC13TjgtUlcxMWtrYzVPbmtsSXU1VmZDMXlmcU82MVNqemFUYkxHTE9jVy1PLWFrN3pubV9OV1JQZHVwZnVYbWwtNGlzTGZUaDBGNTl5aUF5UGV5NnU5R3BRdQ?oc=5",
+      "published_at": "2027-01-02T03:44:00+08:00"
+    },
     {
       "id": "418884ec4779",
       "category": "進化",
@@ -90,6 +103,19 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSzh4VGVuUjVlelVqX09BWFh4a2h4WW02NUhCZ0pBcmZwc0hHSXhjcUlYMU9WQVE3MThVZHVaanlwUm1IbTdYR3J6UUU0cjV2VFQwTmJKSWxvZTFFa0JVYTdRZUJ5WHZqTXlNb3Z6dE0wODg4Uk8yZmdsWXI2UWVaUXpR?oc=5",
       "published_at": "2027-01-02T02:29:37+08:00"
+    },
+    {
+      "id": "430eed65c3e2",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "FC 27 熱火連擊進化最佳球員推介",
+      "summary": "熱火連擊（Hot Streak）進化資格同能力升級數值流出！呢個章節可以幫特定球員大幅提升能力值同加強金技，即睇邊個球員塞入去升級至最抵玩。",
+      "players": [
+        "Hot Streak Evolution"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Dd0hFdEpNaHYxem0xeHFmN1p1bl9ZZWNVcmZtdzdjblJ1WTNSa0QzbElVQ0Q4eUgtenhVQWpySlNabzB5Q0RuYTU3YUFPazEtaUlHdE1weGVKanlpbTM5QmhmVk1kU0NqMlFkcWtUQTRDTzhWa2FxVk9SQnU?oc=5",
+      "published_at": "2027-01-02T02:29:00+08:00"
     },
     {
       "id": "70564e9f5000",
