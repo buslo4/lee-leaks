@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T04:30:26.310161+08:00",
+  "updated_at": "2027-01-02T05:29:00.555542+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -34,7 +34,8 @@
     "5915d8d6b36c",
     "f00633791109",
     "de4a3fcc196e",
-    "ef165523c6c0"
+    "ef165523c6c0",
+    "f558f04f521d"
   ],
   "events": [
     {
@@ -58,12 +59,25 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有最新推出嘅新年挑戰SBC同Second Wind體力進化，仲有Running Riot活動火熱進行中，大家記得上線睇下最新嘅球員推介同攻略啦。",
-      "game入面仲有好多未過期任務要趕快清，好似仲剩返兩日到期嘅88高迪SBC，同埋一月頭陸續截數嘅冰封後防線同冬季終結者進化，快手做完拎獎勵啦。",
-      "面對嚟緊1月8號截止嘅TOTY年度最佳陣容投票，以及一月份嘅重頭戲藍卡活動，建議玩家依家要密鑼緊鼓儲定金幣同埋 stockpiles 靚包。"
+      "FC 27 啱啱推出咗元旦同新年挑戰 SBC，仲有全新嘅 Second Wind 進化活動，幫你快速提升球員體力同埋搶佔先機。",
+      "提提大家要快手清走仲淨係得返兩日、喺 1 月 4 日凌晨兩點就到期嘅 88 冬季百搭高迪 SBC，避免錯過心水球星。",
+      "黎緊 1 月 8 日有 Running Riot 活動接力同埋 TOTY 投票截止，建議大家依家開始密密儲定包同埋金幣迎戰。"
     ]
   },
   "items": [
+    {
+      "id": "6114369ab272",
+      "category": "SBC",
+      "reliability": "官宣",
+      "title": "元旦挑戰SBC登場",
+      "summary": "FC 27推出全新元旦挑戰SBC，玩家只需完成指定陣容即可解鎖豐富獎勵，助你喺UT開局迅速搶佔先機，即睇最抵解法。",
+      "players": [
+        "New Year's Day Challenge"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSFdGWlNpQUZiNkc5cHBud3lJYjljU2c4UEl0cXpFMGRzTklEY0NNdkdkTTU1TW1qQV9XNW5xNmU3eUtnY0ZBREIyaVhVZ1RKejZta25PLWstX2thVUMtczk5X3RVbjdPNXdRRkZVMS1kYU1UcUxaY2ZaRExkMnVqSlhXdw?oc=5",
+      "published_at": "2027-01-02T03:44:57+08:00"
+    },
     {
       "id": "b1b3c05c32dc",
       "category": "SBC",
