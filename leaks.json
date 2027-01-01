@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T02:44:00.920779+08:00",
+  "updated_at": "2027-01-02T03:29:13.647494+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -58,12 +58,25 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有最新官宣嘅 Running Riot 活動全陣容同 87 占士洛迪古斯冬季外卡 SBC，玩家仲可以開始留意即將殺到嘅 TOTY 藍卡情報。",
-      "距離依家最近過期嘅係仲有一個半鐘就落陣嘅冬季百搭 Team 2，而 88 高迪同 Jobe Bellingham SBC 就要把握時間清埋。",
-      "建議大家即刻去搞掂最新嘅「冰冷終結者」前鋒進化，同時密鑼緊鼓儲定 fodder 同金幣，準備迎接一月份嘅重頭戲 TOTY 藍卡。"
+      "FC 27 目前正舉行 Running Riot 活動並公開咗完整球員名單，黎緊仲有備受矚目嘅 TOTY 年度最佳陣容準備登場！",
+      "各位玩家要加緊留意，88總評嘅冬季百搭高迪 SBC 仲淨係得返大約一日半就截數，記得拿拿聲去清！",
+      "建議大家依家可以把握熱浪同冰冷終結者進化推介去升級球員，同時快啲儲定包同金幣迎接重頭戲 TOTY 啦。"
     ]
   },
   "items": [
+    {
+      "id": "e13371264202",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "FC 27 熱浪進化最強球員推介",
+      "summary": "為大家精選 FC 27 最新「熱浪」進化（Hot Streak Evolution）嘅最抵玩球員，教你點樣揀人升能力同拎盡金技！",
+      "players": [
+        "Hot Streak Evolution"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSzh4VGVuUjVlelVqX09BWFh4a2h4WW02NUhCZ0pBcmZwc0hHSXhjcUlYMU9WQVE3MThVZHVaanlwUm1IbTdYR3J6UUU0cjV2VFQwTmJKSWxvZTFFa0JVYTdRZUJ5WHZqTXlNb3Z6dE0wODg4Uk8yZmdsWXI2UWVaUXpR?oc=5",
+      "published_at": "2027-01-02T02:29:37+08:00"
+    },
     {
       "id": "70564e9f5000",
       "category": "活動",
