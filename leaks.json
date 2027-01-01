@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T03:29:13.647494+08:00",
+  "updated_at": "2027-01-02T04:10:39.582015+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -58,12 +58,26 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "FC 27 目前正舉行 Running Riot 活動並公開咗完整球員名單，黎緊仲有備受矚目嘅 TOTY 年度最佳陣容準備登場！",
-      "各位玩家要加緊留意，88總評嘅冬季百搭高迪 SBC 仲淨係得返大約一日半就截數，記得拿拿聲去清！",
-      "建議大家依家可以把握熱浪同冰冷終結者進化推介去升級球員，同時快啲儲定包同金幣迎接重頭戲 TOTY 啦。"
+      "今日焦點有最新 Running Riot 活動全名單公佈，仲有 87 占士洛迪古斯同「Second Wind」全新進化登場，各位玩家記得入game睇睇。",
+      "提提大家，88 總評嘅冬季百搭高迪 SBC 淨係剩返兩日左右就截數，仲未找數嘅巴打要把握時間拿拿臨去清啦。",
+      "嚟緊 1 月 8 號有 TOTY 投票截止，建議大家依家開始密密儲定包同金幣，準備迎接年度最佳藍卡陣容啦。"
     ]
   },
   "items": [
+    {
+      "id": "418884ec4779",
+      "category": "進化",
+      "reliability": "官宣",
+      "title": "FC 27 Second Wind進化懶人包 盤點最值得升級人選",
+      "summary": "最新推出嘅 Second Wind 進化活動專為體力不足嘅球員而設，文中盤點咗幾位升級後性價比極高嘅人選，能大幅提升體力同防守數值，即刻睇下邊位最啱入你隊 Ultimate Team！",
+      "players": [
+        "Second Wind",
+        "Evolution"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWEhRcXNmSnNydkdCeXNaVGdhb3dacjBPQi1OTHhjREZVTzZDb3dVQlNoVG5qRm8wZ2I4R1FvTkpodGtMUHg0eWtvTkcyMHBuU3pKX3pUSllqOWE4ekRtQnRYQ2lxRGRaMFg5cGJVSk9aLTlPd201Z25CaktRdlJ0dGpOTWVLUQ?oc=5",
+      "published_at": "2027-01-02T02:59:16+08:00"
+    },
     {
       "id": "e13371264202",
       "category": "進化",
