@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T06:29:28.741535+08:00",
+  "updated_at": "2027-01-02T07:28:48.616705+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -59,9 +59,9 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有全新元旦同新年挑戰SBC已經火熱上架，而遊戲入面亦正進行緊Running Riot活動，仲有TOTY年度最佳陣容投票開放中，大家千祈唔好錯過！",
-      "依家手上仲有兩日就到期嘅88冬季百搭高迪SBC要加緊時間清啦，另外仲有一系列未過期嘅冰封後防線同冬季終結者進進化任務等緊大家去完成。",
-      "最新流出嘅Hot Streak同Second Wind進化攻略已經公佈左，建議各位玩家快啲睇定邊個球員最抵玩，同時把握機會儲定包同金幣迎接一月嘅重頭戲啦。"
+      "今日焦點有全新元旦同新年挑戰 SBC 登場，仲有「熱浪」同「冰冷終結者」等高可信進化流出，快啲睇定邊個球員最值得升級。",
+      "最急要清嘅係仲剩大約兩日、喺 1 月 4 日凌晨截數嘅 88 冬季百搭高迪 SBC，各位球迷記得把握時間極速清走。",
+      "建議趁 TOTY 藍斯球星登場前，加緊打爆第三球季 SP 拎盡獎勵，同時留意各大熱門進化嘅性價比去囤定包。"
     ]
   },
   "items": [
@@ -77,6 +77,33 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNEdSM1lkT0Qxa3N0aUJ6X29FcmJFdHBVa0gzSGQ2am5mYU5WVGpwazNsZTBnWTlrcWR6ZS13c0hlMU1pdld0R2FZZDFveVQ3eUNuOEZwaWdlWnJRU0pIZ1ZFejh6Sk5YTXBxUmZFU3o3N2lyOXljbG1OdkFOUHBaYW14MkluNFZ6YURCVmxTRmlpeGlLV0RnN2R2XzllM0pSSHozaVE0dDRBUQ?oc=5",
       "published_at": "2027-01-02T06:26:27+08:00"
+    },
+    {
+      "id": "d208f66b70c1",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "冰冷終結者進化推介",
+      "summary": "最新 Ice Cold Finisher 進化登場，分析最強球員人選、升級數值同極速完成方法，幫你打造射門極致致命嘅神鋒！",
+      "players": [
+        "Ice Cold Finisher"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNanFldS1kQjlrZjdxdW9aSko4LWx4SW1OMEhSYm9IVzNtUjEtS1JaYVh5WHQ4REQta01xS2RvUjRqMXRELUhmbk9BU3Jabld0RnlIVE5UankzTGo2Y3lPWnhtLU1LOU1ONWVjblJWV3l6azlZbHZFVnRFWFozMlpBbHoyR1lpT0tzSWo2bVNma2JjQTdGN0R6VXVwLWRLZzBEcGZsNXpPSWg3Q2dsa01WbEdUM0lfdDRM?oc=5",
+      "published_at": "2027-01-02T06:26:05+08:00"
+    },
+    {
+      "id": "0d8a3915778d",
+      "category": "活動",
+      "reliability": "高可信流出",
+      "title": "第三球季 SP 升級攻略",
+      "summary": "教你喺 TOTY 年度藍斯球星登場前，用最快最有效率嘅方法打爆 Season 3 SP，拎盡所有豐富獎勵！",
+      "players": [
+        "Season 3",
+        "TOTY"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcWtGYklxM25BT2x4dDk1YWQ3VEk0TmhRVU1takt5cllZZjBqaTdWdjRFdlRRSi13ZGNSQmNzMVp6MmY2azFZT1RyLUJ1WnI0VnhuZGZzZGJPUHBvZFBYV1o0YTdteExoc0NVSndOcXpFcDlZUEY4M1FzWUZjOUNuemJKbFF4YVVMTHVlNThoR0k1TXNtQlUwVWpkcHNRRFVldm03OXNmeHVFcnlqTk5J?oc=5",
+      "published_at": "2027-01-02T06:25:49+08:00"
     },
     {
       "id": "6114369ab272",
@@ -185,19 +212,6 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYlp3RkN6blVpRjFhREd4clNmX2hCcnQ5TjhfU1lvaTdQVmlPMEp2ODA0Q0cxVHdzS3Z0RHp4Q2V3WHZBZlNYRUt1Y1JyUnNoRmF6MHliQ1RiMUlmamdHRmRUNjMyX3pTQVpvR1FkYkJrajVlMDNucEczQ0w3Yks4V09R?oc=5",
       "published_at": "2027-01-01T02:31:57+08:00"
-    },
-    {
-      "id": "c2eeda6e3da2",
-      "category": "進化",
-      "reliability": "高可信流出",
-      "title": "冰冷終結者進化推介",
-      "summary": "Destructoid 介紹 FC 27 最新「冰冷終結者」進化任務嘅最佳球員選擇，幫你喺 UT 入面升級前鋒，提升射門能力。",
-      "players": [
-        "Ice Cold Finisher"
-      ],
-      "source": "Google News (FC 27 SBC & Evo)",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNc3BBY2tCcjVmbmNhdWM4bzNmV3NYS1dhVUlfaHFGRmgyYVFpbXF4MjZiMXhkZWRlSnB0OW5vRzdfZU50TmJyYjRJZlNFQmlrSWRxRVQtQTNKcVRicHRoWkNlUjBzbHdmZVg0R0Q3NWhGMWpWTUlKSlFJcE5RR3hWY1EzOGhqZw?oc=5",
-      "published_at": "2027-01-01T02:31:00+08:00"
     },
     {
       "id": "b88ce4b092e4",
