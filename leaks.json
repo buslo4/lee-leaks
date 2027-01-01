@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T01:59:05.255520+08:00",
+  "updated_at": "2027-01-02T02:44:00.920779+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -41,11 +41,6 @@
       "id": "evt-daily",
       "name": "EA 每日刷新",
       "type": "daily_0200"
-    },
-    {
-      "id": "evt-running-riot",
-      "name": "Running Riot",
-      "target": "2027-01-02T02:00:00+08:00"
     },
     {
       "id": "evt-toty",
@@ -947,14 +942,6 @@
     }
   ],
   "expiring": [
-    {
-      "id": "exp-ww-promo",
-      "title": "Winter Wildcards 冬季百搭 Team 2 下架",
-      "type": "活動",
-      "due": "2027-01-02T02:00:00+08:00",
-      "note": "結束後即刻切換 Running Riot 新活動，留意留包時間",
-      "url": "https://www.fut.gg/expiring-soon/"
-    },
     {
       "id": "exp-kounde",
       "title": "88 冬季百搭 高迪（Jules Koundé）SBC",
