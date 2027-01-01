@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T05:29:00.555542+08:00",
+  "updated_at": "2027-01-02T06:29:28.741535+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -59,12 +59,25 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "FC 27 啱啱推出咗元旦同新年挑戰 SBC，仲有全新嘅 Second Wind 進化活動，幫你快速提升球員體力同埋搶佔先機。",
-      "提提大家要快手清走仲淨係得返兩日、喺 1 月 4 日凌晨兩點就到期嘅 88 冬季百搭高迪 SBC，避免錯過心水球星。",
-      "黎緊 1 月 8 日有 Running Riot 活動接力同埋 TOTY 投票截止，建議大家依家開始密密儲定包同埋金幣迎戰。"
+      "今日焦點有全新元旦同新年挑戰SBC已經火熱上架，而遊戲入面亦正進行緊Running Riot活動，仲有TOTY年度最佳陣容投票開放中，大家千祈唔好錯過！",
+      "依家手上仲有兩日就到期嘅88冬季百搭高迪SBC要加緊時間清啦，另外仲有一系列未過期嘅冰封後防線同冬季終結者進進化任務等緊大家去完成。",
+      "最新流出嘅Hot Streak同Second Wind進化攻略已經公佈左，建議各位玩家快啲睇定邊個球員最抵玩，同時把握機會儲定包同金幣迎接一月嘅重頭戲啦。"
     ]
   },
   "items": [
+    {
+      "id": "f06a9d75e298",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "FC 27 Hot Streak 進化攻略",
+      "summary": "分析 FC 27 最新 Hot Streak 進化嘅最佳球員選擇同升級路線，幫你揀出最高性價比嘅球員進行能力突破，即睇邊個球員最值得升級！",
+      "players": [
+        "Hot Streak"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNEdSM1lkT0Qxa3N0aUJ6X29FcmJFdHBVa0gzSGQ2am5mYU5WVGpwazNsZTBnWTlrcWR6ZS13c0hlMU1pdld0R2FZZDFveVQ3eUNuOEZwaWdlWnJRU0pIZ1ZFejh6Sk5YTXBxUmZFU3o3N2lyOXljbG1OdkFOUHBaYW14MkluNFZ6YURCVmxTRmlpeGlLV0RnN2R2XzllM0pSSHozaVE0dDRBUQ?oc=5",
+      "published_at": "2027-01-02T06:26:27+08:00"
+    },
     {
       "id": "6114369ab272",
       "category": "SBC",
