@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-01T22:57:20.926904+08:00",
+  "updated_at": "2027-01-01T23:43:11.296159+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -63,9 +63,9 @@
   "daily_brief": {
     "date": "2027-01-01",
     "bullets": [
-      "FC 27 今晚正式迎來冬季外卡活動落陣，隨即接力玩 Running Riot，仲有 87 占士洛迪古斯 SBC 剛上架，各位巴打快啲入 Game 睇下！",
-      "大家要留意未過期嘅執位清單，Winter Wildcards Team 2 聽晚凌晨兩點就會下架，88 高迪 SBC 亦好快到期，記得把握時間清走手頭上嘅任務。",
-      "市場同進化方面，大家可以研究最新嘅冰冷終結者進化推介去升級前鋒，同時要開始儲定 fodder 同金幣，準備迎接 1 月 8 號截止嘅 TOTY 投票同黎緊嘅藍卡！"
+      "FC 27 今晚正式迎嚟冬季外卡活動落陣，隨即接力玩 Running Riot，仲有全新 87 占士洛迪古斯 SBC 等緊大家去搞掂。",
+      "各位巴打要注意，冬季百搭 Team 2 將喺聽晚凌晨兩點下架，而 88 高迪 SBC 亦會喺 1 月 4 号截數，要快手清喇。",
+      "大家依家可以把握「冰冷終結者」同埋「冰封後防線」等進化推介幫球員升級，同時記得儲定 fodder 迎接即將登場嘅 TOTY 藍卡。"
     ]
   },
   "items": [
@@ -189,6 +189,19 @@
       "source": "Google News (FC 27 Leaks)",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTjczakl0cFZGMnhHVk5lSkJkcnN0MXEtSGhmZXUzaTllM2xsMzZWR2llOGpUV3VGaG52YjREamdYelNUYUlBN0ZKbGVOUmtVZmZXc2w3ZVZWNHdXc0VaeEVOOU1UXzMtbGpseXI1YkhPb0ZDMThONzd1MHRCS1RlSWlDenhjOE9mSGpQd0FxN3Y?oc=5",
       "published_at": "2026-12-31T18:21:00+08:00"
+    },
+    {
+      "id": "105ec4fb8b5e",
+      "category": "活動",
+      "reliability": "高可信流出",
+      "title": "FC 27 年度最佳陣容(TOTY)活動備戰攻略",
+      "summary": "話你知點樣為FC 27最重磅嘅TOTY年度最佳陣容活動做好準備，教你囤定足夠嘅包同球員黎迎戰呢個終極Promo。",
+      "players": [
+        "TOTY"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYlB0bjlGM3ZIVHVVamJJWXZXZVdHQVVZSEFQM0hiYXE3WnVuRERaT1NvMTJXWU50QnlvdWhBVi16VzJCanduaTZZa2Z1UFZIMHVOdFI1LWdKODFkNFpKSTE1U29OMFBQODJPQ0MtZ2pVa01ORXNpYUZPeUtPd1M4Y29FYXFZMWR1Zmc4Z3hLNnNILUU3TG9CeF9FSkhqODlHbHc?oc=5",
+      "published_at": "2026-12-31T16:00:00+08:00"
     },
     {
       "id": "07dc55a152de",
