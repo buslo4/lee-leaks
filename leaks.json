@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T19:01:57.537075+08:00",
+  "updated_at": "2027-01-02T19:41:52.670121+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -61,9 +61,9 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "FC 27 啱啱推出全新 Running Riot 活動加入 41 位新球員，仲有 Ultimate Gauntlet 7 俾大家任拎 Ivan Toney 同豐富卡包獎勵！",
-      "大家記得把握時間清走仲剩兩日、喺 1 月 4 日凌晨截數嘅 88 冬季百搭高迪 SBC，避免錯失心水球員！",
-      "冰凍後防進化第 3 階段已經正式上線，揀好心水後衛後就唔可以更改，快啲睇清楚邊個球員最啱升級突破啦！"
+      "FC 27 官方今日推出全新 Running Riot 活動加入 41 位新球員，仲有 Ultimate Gauntlet 7 任務等你拎免費 Ivan Toney 同豐富包包獎勵。",
+      "各位玩家要把握時間清晒 1 月 4 日凌晨截數嘅 88 冬季百搭高迪 Jules Koundé SBC，仲要記得打爆第三球季 SP 迎戰 TOTY。",
+      "冰凍後防進化第 3 階段已經正式開跑，揀啱心水後衛升級之餘，亦可以留意 Hot Streak 同冰冷終結者進化嘅最高性價比路線。"
     ]
   },
   "items": [
@@ -119,6 +119,19 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNEdSM1lkT0Qxa3N0aUJ6X29FcmJFdHBVa0gzSGQ2am5mYU5WVGpwazNsZTBnWTlrcWR6ZS13c0hlMU1pdld0R2FZZDFveVQ3eUNuOEZwaWdlWnJRU0pIZ1ZFejh6Sk5YTXBxUmZFU3o3N2lyOXljbG1OdkFOUHBaYW14MkluNFZ6YURCVmxTRmlpeGlLV0RnN2R2XzllM0pSSHozaVE0dDRBUQ?oc=5",
       "published_at": "2027-01-02T06:26:27+08:00"
+    },
+    {
+      "id": "d208f66b70c1",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "FC 27 冰冷終結者進化推介",
+      "summary": "最新 Ice Cold Finisher 進化登場，為玩家提供最佳球員升級選擇同數值提升攻略，即睇邊個球員最值得做！",
+      "players": [
+        "Ice Cold Finisher"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNanFldS1kQjlrZjdxdW9aSko4LWx4SW1OMEhSYm9IVzNtUjEtS1JaYVh5WHQ4REQta01xS2RvUjRqMXRELUhmbk9BU3Jabld0RnlIVE5UankzTGo2Y3lPWnhtLU1LOU1ONWVjblJWV3l6azlZbHZFVnRFWFozMlpBbHoyR1lpT0tzSWo2bVNma2JjQTdGN0R6VXVwLWRLZzBEcGZsNXpPSWg3Q2dsa01WbEdUM0lfdDRM?oc=5",
+      "published_at": "2027-01-02T06:26:05+08:00"
     },
     {
       "id": "0d8a3915778d",
