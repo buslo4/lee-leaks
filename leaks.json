@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T15:46:17.312441+08:00",
+  "updated_at": "2027-01-02T16:37:18.844116+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -60,9 +60,9 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有全新推出嘅元旦同新年挑戰 SBC，仲有極受關注嘅冰凍後防進化第 3 階段正式上線，快啲睇清楚邊個球員最啱升級。",
-      "各位玩家要加緊留意，88 冬季百搭高迪 SBC 仲淨係得大約兩日時間就截數，記得喺 1 月 4 號凌晨 2 點前清曬佢。",
-      "建議大家把握機會研究熱浪同冰冷終結者嘅進化推介，同時盡快打爆第三球季 SP，喺 TOTY 藍斯球星登場前拎盡所有豐富獎勵。"
+      "FC 27 啱啱推出全新 Running Riot 活動，一次過加入 41 位新球員卡，仲有元旦同新年挑戰 SBC 等緊大家去清！",
+      "仲剩返大約一日半時間咋！各位玩家記得喺 1 月 4 號凌晨 2 點前，快手清咗 88 冬季百搭高迪（Jules Koundé）SBC 呀。",
+      "冰凍後防進化第 3 階段已經正式開跑，大家快啲揀定心水後衛升級，同時記得把握機會極速打爆第 3 球季 SP 拎盡獎勵。"
     ]
   },
   "items": [
@@ -78,6 +78,19 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQUFZ0V3RoZVNtVlFrY3FCRi0xaGhmempVV1NKQUx5S1p3OS05cEFoN2RPLVd2RFd3azRrMDRsNHNmVWxhNHkxblJ5ckk2ZmRDWHNTbF9oYzVUTmYxbVFwcWgybXVUYmhhb0lRNW9mOXVlM3Bfb2VSRTBzOGZZQ2JKY0hNRW15eF92TExsd0x1cW1JQktiWjVFNHVqN0o0VFBvd3ZDdERocGplNmtsZVVUYk9QamtBRzg4UXFCTWVKS09RTkNJci1YTVI4dDYzbVU?oc=5",
       "published_at": "2027-01-02T13:15:00+08:00"
+    },
+    {
+      "id": "0dd178b41b29",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 Running Riot新活動登場",
+      "summary": "FC 27推出全新Running Riot活動，合共加入41位新球員卡，為Ultimate Team玩家帶來更多陣容配搭選擇，即刻登入遊戲睇吓有邊個中選啦。",
+      "players": [
+        "Running Riot"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5PZ3VhWjR1ZDkwUjJtRHJFbnVfTDVoQmFzWWphSXJ2QW1BeVhFS01wSi1XMm5wYklLS0pTWVNaQklGS2JkZE4wM2sxeTNBRUZmTWxLTG1RNHR0Nmxt?oc=5",
+      "published_at": "2027-01-02T11:00:00+08:00"
     },
     {
       "id": "f06a9d75e298",
