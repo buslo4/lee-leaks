@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T10:40:56.969527+08:00",
+  "updated_at": "2027-01-02T11:40:07.705728+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -59,9 +59,9 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有全新元旦同新年挑戰 SBC 登場，仲有「熱浪」同「冰冷終結者」等高可信進化流出，快啲睇定邊個球員最值得升級。",
-      "最急要清嘅係仲剩大約兩日、喺 1 月 4 日凌晨截數嘅 88 冬季百搭高迪 SBC，各位球迷記得把握時間極速清走。",
-      "建議趁 TOTY 藍斯球星登場前，加緊打爆第三球季 SP 拎盡獎勵，同時留意各大熱門進化嘅性價比去囤定包。"
+      "今日焦點有全新元旦同新年挑戰 SBC 登場，仲有「熱浪」同「冰冷終結者」等幾款高可信進化流出，快啲睇定邊個球員最值得升級啦。",
+      "最急要清嘅係仲淨翻兩日左右、喺 1 月 4 日凌晨兩點就到期嘅 88 冬季百搭高迪 SBC，各位玩家要把握時間極速清左佢。",
+      "建議大家把握機會快手打爆第三球季 SP 拎盡獎勵，同時留定資源準備迎接即將登場嘅 TOTY 年度藍斯球星，做好市場囤包策略。"
     ]
   },
   "items": [
@@ -369,6 +369,22 @@
       "source": "Google News (FC 27 Leaks)",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa003YjBvMVVMcEFPUTkyR2dQakpaMFdOOHFwSHNuWlc1RmJIdjN4c1NRR2ZIN2ZKeDAtMHB5djBfYVN4VnlQQmJIeTdOZWt1VlBuTW01VmRpNmZJX1U2UGxscmVxWnhUZDNGX0NJaHY0aVJrRktqS0gxbjB1cFN2TC00OGJHSnhKdXdvejc4SlgxSHE4RHpta0lfS2RGVWtsOXZMWFYxMHlZVnJqNTBDSEdzN0g1SjJGcldJeHJBNlExS0Q2?oc=5",
       "published_at": "2026-12-30T17:33:48+08:00"
+    },
+    {
+      "id": "a79b64c0796d",
+      "category": "活動",
+      "reliability": "社群傳聞",
+      "title": "FC 27 年度最佳陣容預測出爐",
+      "summary": "最新 FC 27 Men's TOTY 年度最佳陣容預測曝光，由哈利簡尼、麥巴比同耶馬爾領銜，呢幾位球星極有機會喺嚟緊嘅活動拎到全遊戲最強嘅頂級年度藍卡，大家要儲定 fodder 啦。",
+      "players": [
+        "Kane",
+        "Mbappé",
+        "Yamal",
+        "TOTY"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZGZKZl9PZFd6SHZUaVQ2OEk0c3BSX2dTUzYwYnFxczdETXFtZU1HeFMzR3hXX3hBOVVEejdtc2I5Z2RKd0pPOG5wSEFwc3lieXhrbWg0M1JIWWE2bG5abGN6OW14c3h3NzI1WUZIUU92Y252WFUyRF9QZlFuRlE3TDRkbV81UHE1X3JZT3pETXZNcXZSbmRLcHg0SFpuTTVjdW53OUg0enlxU3JrcnZUN3pqYWFxNFJGb0J1akNyQ0kyT1NsbW54MQ?oc=5",
+      "published_at": "2026-12-30T16:00:00+08:00"
     },
     {
       "id": "cad54781950d",
