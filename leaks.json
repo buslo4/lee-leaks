@@ -1,6 +1,6 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T18:27:33.877341+08:00",
+  "updated_at": "2027-01-02T19:01:57.537075+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
   "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
@@ -61,9 +61,9 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "今日焦點有全新 Running Riot 活動登場，加入咗 41 位新球員卡，仲有 Ultimate Gauntlet 7 畀大家解任務拎免費 Ivan Toney 同豐富獎勵！",
-      "大家要加緊留意，88 冬季百搭高迪 SBC 淨係剩番大約一日半就到期，還未做嘅玩家記得把握最後機會極速清走佢！",
-      "市場同進化方面，冰凍後防進化第 3 階段已經正式上線，揀啱心水後衛升級之餘，亦要趁 TOTY 藍斯球星登場前努力打爆第三球季 SP！"
+      "FC 27 啱啱推出全新 Running Riot 活動加入 41 位新球員，仲有 Ultimate Gauntlet 7 俾大家任拎 Ivan Toney 同豐富卡包獎勵！",
+      "大家記得把握時間清走仲剩兩日、喺 1 月 4 日凌晨截數嘅 88 冬季百搭高迪 SBC，避免錯失心水球員！",
+      "冰凍後防進化第 3 階段已經正式上線，揀好心水後衛後就唔可以更改，快啲睇清楚邊個球員最啱升級突破啦！"
     ]
   },
   "items": [
@@ -119,19 +119,6 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNEdSM1lkT0Qxa3N0aUJ6X29FcmJFdHBVa0gzSGQ2am5mYU5WVGpwazNsZTBnWTlrcWR6ZS13c0hlMU1pdld0R2FZZDFveVQ3eUNuOEZwaWdlWnJRU0pIZ1ZFejh6Sk5YTXBxUmZFU3o3N2lyOXljbG1OdkFOUHBaYW14MkluNFZ6YURCVmxTRmlpeGlLV0RnN2R2XzllM0pSSHozaVE0dDRBUQ?oc=5",
       "published_at": "2027-01-02T06:26:27+08:00"
-    },
-    {
-      "id": "d208f66b70c1",
-      "category": "進化",
-      "reliability": "高可信流出",
-      "title": "冰冷終結者進化推介",
-      "summary": "最新 Ice Cold Finisher 進化登場，分析最強球員人選、升級數值同極速完成方法，幫你打造射門極致致命嘅神鋒！",
-      "players": [
-        "Ice Cold Finisher"
-      ],
-      "source": "Google News (FC 27 SBC & Evo)",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNanFldS1kQjlrZjdxdW9aSko4LWx4SW1OMEhSYm9IVzNtUjEtS1JaYVh5WHQ4REQta01xS2RvUjRqMXRELUhmbk9BU3Jabld0RnlIVE5UankzTGo2Y3lPWnhtLU1LOU1ONWVjblJWV3l6azlZbHZFVnRFWFozMlpBbHoyR1lpT0tzSWo2bVNma2JjQTdGN0R6VXVwLWRLZzBEcGZsNXpPSWg3Q2dsa01WbEdUM0lfdDRM?oc=5",
-      "published_at": "2027-01-02T06:26:05+08:00"
     },
     {
       "id": "0d8a3915778d",
@@ -280,6 +267,19 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYlp3RkN6blVpRjFhREd4clNmX2hCcnQ5TjhfU1lvaTdQVmlPMEp2ODA0Q0cxVHdzS3Z0RHp4Q2V3WHZBZlNYRUt1Y1JyUnNoRmF6MHliQ1RiMUlmamdHRmRUNjMyX3pTQVpvR1FkYkJrajVlMDNucEczQ0w3Yks4V09R?oc=5",
       "published_at": "2027-01-01T02:31:57+08:00"
+    },
+    {
+      "id": "c2eeda6e3da2",
+      "category": "進化",
+      "reliability": "高可信流出",
+      "title": "冰冷終結者進化推介",
+      "summary": "Destructoid 盤點咗 FC 27 最新「冰冷終結者」進化（Ice Cold Finisher Evolution）嘅最佳球員人選，幫大家精準揀啱目標提升能力。",
+      "players": [
+        "Ice Cold Finisher"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNc3BBY2tCcjVmbmNhdWM4bzNmV3NYS1dhVUlfaHFGRmgyYVFpbXF4MjZiMXhkZWRlSnB0OW5vRzdfZU50TmJyYjRJZlNFQmlrSWRxRVQtQTNKcVRicHRoWkNlUjBzbHdmZVg0R0Q3NWhGMWpWTUlKSlFJcE5RR3hWY1EzOGhqZw?oc=5",
+      "published_at": "2027-01-01T02:31:00+08:00"
     },
     {
       "id": "b88ce4b092e4",
