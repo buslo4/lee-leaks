@@ -1,9 +1,9 @@
 {
   "version": "7.3",
-  "updated_at": "2027-01-02T17:30:34.955708+08:00",
+  "updated_at": "2027-01-02T18:27:33.877341+08:00",
   "last_x_sync": "",
   "last_meta_sync": "",
-  "status": "已保留最新廣東話情報（本輪短暫限流，下輪自動重試）",
+  "status": "v7.3 高峰 15 分鐘高頻追蹤、每日自動換新日報、過濾低評分雜訊正常",
   "rejected_ids": [
     "5a0872408a17",
     "a79d8fcf8488",
@@ -36,7 +36,8 @@
     "de4a3fcc196e",
     "ef165523c6c0",
     "f558f04f521d",
-    "1b02b8901745"
+    "1b02b8901745",
+    "8636eb485e16"
   ],
   "events": [
     {
@@ -60,12 +61,26 @@
   "daily_brief": {
     "date": "2027-01-02",
     "bullets": [
-      "FC 27 啱啱推出全新 Running Riot 活動，一次過加入 41 位新球員卡，仲有元旦同新年挑戰 SBC 等緊大家去清！",
-      "仲剩返大約一日半時間咋！各位玩家記得喺 1 月 4 號凌晨 2 點前，快手清咗 88 冬季百搭高迪（Jules Koundé）SBC 呀。",
-      "冰凍後防進化第 3 階段已經正式開跑，大家快啲揀定心水後衛升級，同時記得把握機會極速打爆第 3 球季 SP 拎盡獎勵。"
+      "今日焦點有全新 Running Riot 活動登場，加入咗 41 位新球員卡，仲有 Ultimate Gauntlet 7 畀大家解任務拎免費 Ivan Toney 同豐富獎勵！",
+      "大家要加緊留意，88 冬季百搭高迪 SBC 淨係剩番大約一日半就到期，還未做嘅玩家記得把握最後機會極速清走佢！",
+      "市場同進化方面，冰凍後防進化第 3 階段已經正式上線，揀啱心水後衛升級之餘，亦要趁 TOTY 藍斯球星登場前努力打爆第三球季 SP！"
     ]
   },
   "items": [
+    {
+      "id": "0ea9a3c2fbf0",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 Ultimate Gauntlet 7 攻略：拎 Ivan Toney 全獎勵",
+      "summary": "FC 27 UT 推出 Ultimate Gauntlet 7 活動！玩家完成指定任務即可免費獲得前鋒 Ivan Toney 及豐富包包獎勵。本文詳細列出所有任務條件與技巧，幫你用最快時間完成任務，輕鬆補強陣容實力！",
+      "players": [
+        "Ivan Toney",
+        "Ultimate Gauntlet"
+      ],
+      "source": "Google News (FC 27 SBC & Evo)",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPUWkzU21NQjdteEw5NFhNUVNycWJUZ0RiVVFCVjFXOXVLVnNxaDc1M2lGY0R3bWctMF9meTM4YnZYQjRQRkg2QnpjWmp6MmwyZzVRcWZ4by1aVlgya1RadjJuUE1ncHZxN3ExMXY1bkpuM2ZfenIxUDdsLWNlT2UtR0g4QVFJMGJKaHloLTBtQkY4X2hmRUFvTkFaQkcyTlRlTG0xUWVTTjdyVGJ4M3dQQkRuMmFEbm1KT28yRmNWX1FwYW1CWjNGRENqX29kU0NlR0JDR2FVa1TSAd4BQVVfeXFMUGt0MXdZeTZEZE9rVE04TE5yX2hZRmJCVHdqY3ZseTZqMDhQNU50aTRQaUM1WnpFZHM3enU1eFZoZUd5RGF4MVFZX0RRWXh0bU5fQUtOVFpfbmhGMWJ4UlpEZjZlRXhyRDJxYzlBNHJ4MFpUSXBCenprNk85ODBNRWd5clJQRHZZX2Z6YXhXRlBCOXJEOEtmdVN3ak5jWGRxZnByWDV5cm1nR2xPRl9ZT2hOdkdhZGZxSzRYQXhfZS00MHFnczRXS2hzbHNaUjg5V1NYeEMwSlV4VV9ZOUlB?oc=5",
+      "published_at": "2027-01-02T15:44:31+08:00"
+    },
     {
       "id": "1e88018e60e1",
       "category": "進化",
@@ -133,6 +148,19 @@
       "published_at": "2027-01-02T06:25:49+08:00"
     },
     {
+      "id": "43c24abf6b69",
+      "category": "活動",
+      "reliability": "官宣",
+      "title": "FC 27 Ultimate Gauntlet 7 獎勵同任務要求一覽",
+      "summary": "UT 最新 Ultimate Gauntlet 7 活動正式上線，本文整理晒全部任務要求同對應卡包獎勵。想用最短時間攞盡免費資源同升級卡嘅玩家，記得睇晒攻略提早準備好隊伍陣容！",
+      "players": [
+        "Ultimate Gauntlet"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBiV19Jb1FoYVAyZHBtX1RrSzBHbE5KWURnYnlJbnNQVkliWmV5RVg3bkwxeW1aZmZqdkJUamJRN0F1dDdRcmNOcXRadnVSUlhjdzFNS0tVT2hUVzZFRkJhQ0RCTzJWcHI1TTZ5My1MRGN0OUJOdlZidTlkN3o?oc=5",
+      "published_at": "2027-01-02T04:20:00+08:00"
+    },
+    {
       "id": "6114369ab272",
       "category": "SBC",
       "reliability": "官宣",
@@ -171,6 +199,19 @@
       "source": "Google News (FC 27 SBC & Evo)",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWEhRcXNmSnNydkdCeXNaVGdhb3dacjBPQi1OTHhjREZVTzZDb3dVQlNoVG5qRm8wZ2I4R1FvTkpodGtMUHg0eWtvTkcyMHBuU3pKX3pUSllqOWE4ekRtQnRYQ2lxRGRaMFg5cGJVSk9aLTlPd201Z25CaktRdlJ0dGpOTWVLUQ?oc=5",
       "published_at": "2027-01-02T02:59:16+08:00"
+    },
+    {
+      "id": "5620790d6034",
+      "category": "進化",
+      "reliability": "官宣",
+      "title": "FC 27 Second Wind 進化指南：平民神卡最佳球員推介",
+      "summary": "FC 27 推出全新「Second Wind」進化（Evo）！呢個進化能顯著提升球員體力和關鍵數值，特別適合替補同低分卡。內文嚴選最值得進化的熱門球員，幫你用最低成本造出頂級即戰力！",
+      "players": [
+        "Second Wind"
+      ],
+      "source": "Google News (FC 27 Leaks)",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUWZ3dGdtcTFjYkI2YWlJOV9iZXdsMEdxT3gyU3ozazZyNXY2cFh3Rlhiazhtb1BkNUlpVV9BYTNKdGE5UUw1cFNrNWh6ZWFxQ0VnVEMzeWlaZGFSX3U0OVp6SkRQdC1FaU54MVFrRFJVSFdLTEhWVE5ORThnWVBGZDRjcw?oc=5",
+      "published_at": "2027-01-02T02:59:00+08:00"
     },
     {
       "id": "e13371264202",
